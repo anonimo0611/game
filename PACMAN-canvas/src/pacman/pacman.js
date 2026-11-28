@@ -77,8 +77,8 @@ class Player extends PacMan {
 		const {tile}= this
 		for (let i=0; i<steps; i++) {
 			const step = roundTo(this.speed/steps)
-			Maze.hasDot(tile) && this.#eatDot(tile)
 			if (this.mover.update(step)) break
+			Maze.hasDot(tile) && this.#eatDot(tile)
 		}
 	}
 	#eatDot(/**@type {Tile}*/t) {

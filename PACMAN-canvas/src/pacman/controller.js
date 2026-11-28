@@ -53,13 +53,17 @@ export function createMover(actor) {
 	 * @returns {boolean} True if the actor stopped at a wall.
 	 */
 	function update(step) {
-		// turn around
-		if (actor.dir == actor.revOrient) {
-			actor.alignDir()
+		// Set the tile speed
+		if (actor.justArrivedAtTile(step)) {
 			_speed = getSpeed()
 		}
 
-		// turn corner
+		// Turn around
+		if (actor.dir == actor.revOrient) {
+			actor.alignDir()
+		}
+
+		// Turn corner
 		if (canTurn() && nextDir) {
 			turning ||= true
 			actor.orient = nextDir
@@ -67,12 +71,7 @@ export function createMover(actor) {
 		}
 		actor.setNextPos(step)
 
-		// set tile speed
-		if (actor.justArrivedAtTile(step)) {
-			_speed = getSpeed()
-		}
-
-		// finish cornering
+		// Finish cornering
 		if (turning && actor.passedTileCenter) {
 			turning  = false
 			nextDir  = nextTurn
@@ -80,7 +79,7 @@ export function createMover(actor) {
 			actor.alignDir()
 		}
 
-		// stop at the wall
+		// Stop at the wall
 		if (onWall()) {
 			nextDir = null
 			actor.snapToTileCenter()
