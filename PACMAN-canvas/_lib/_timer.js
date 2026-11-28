@@ -6,7 +6,7 @@ const TICK_MS   = 1000/60
 const TICK_US   = 16667
 const THRESHOLD = 33 // ms
 
-/** @type {Map<any,TimerData>} */
+/** @type {Map<unknown,TimerData>} */
 const TimerMap = new Map()
 
 let _ticker  = /**@type {?TickerCore}*/(null)
@@ -112,7 +112,7 @@ const Timer = {
 	/**
 	 * @param {number}    timeout
 	 * @param {()=> void} callback
-	 * @param {{key?:unknown,ignoreFrozen?:boolean}} otps
+	 * @param {{key?:unknown,ignoreFrozen?:boolean}} opts
 	 */
 	set(timeout, callback, {key,ignoreFrozen=false}={}) {
 		if (!Ticker.running) Ticker.set()
