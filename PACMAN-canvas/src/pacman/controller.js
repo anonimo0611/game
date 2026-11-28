@@ -63,13 +63,13 @@ export function createMover(actor) {
 			actor.alignDir()
 		}
 
-		// Turn corner
+		// Move / Turn corner
+		actor.setNextPos(step)
 		if (canTurn() && nextDir) {
 			turning ||= true
 			actor.orient = nextDir
 			actor.setNextPos(step, nextDir)
 		}
-		actor.setNextPos(step)
 
 		// Finish cornering
 		if (turning && actor.passedTileCenter) {
