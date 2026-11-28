@@ -63,10 +63,10 @@ class TickerCore {
 			this.lstTS = ts
 			this.acc = dt = 0
 		}
-		this.acc += (dt*1000)+.5|0
+		this.acc += (dt*1000)|0
 		this.lstTS = ts
 
-		while(this.acc >= TICK_US-600) {
+		while(this.acc >= TICK_US-500) {
 			this.tick()
 			this.acc -= TICK_US
 		}
