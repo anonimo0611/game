@@ -1,5 +1,6 @@
-//---- Dictionary ----
+//---- Types ----
 
+type ValueOf<T> = T[keyof T]
 type Maybe<T> = T | undefined
 interface PrimitiveMap {
     string:  string;
@@ -38,7 +39,7 @@ type PathNode = {tile:Vec2, dir:Direction, stopped:boolean}
 
 //---- Points ----
 
-type PointType = typeof PointType[keyof typeof PointType]
+type PointType = ValueOf<typeof PointType>
 type PointVal  = 100|200|300|400|500|700|800|1000|1600|2000|3000|5000
 type FloatingPtsData = {
 	pts: {type:PointType, value:PointVal};
