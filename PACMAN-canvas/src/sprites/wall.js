@@ -5,9 +5,10 @@ const LW = max(1, 3*SF|0) // Line  Width
 const LO = max(2, 4*SF|0) // Line  Offset
 const OO = max(1, 2*SF|0) // Outer Offset
 
-const Ctxs = /** @type {const}*/({
-	Blue:  canvas2D(null, BW, BH).ctx,
-	White: canvas2D(null, BW, BH).ctx
+const Type = asEnum('Blue','White')
+const Ctxs = freeze({
+	[Type.Blue]:  canvas2D(null, BW, BH).ctx,
+	[Type.White]: canvas2D(null, BW, BH).ctx,
 })
 const Corner = /**@type {const}*/({
 	Type:  {Convex:0, Concave:1, Pocket:2, Outer:3, Max:4},
@@ -28,8 +29,8 @@ export const Wall = new class WallRenderer {
 			Wall.#drawHouse(ctx)
 		})
 	}
-	/** @param {'Blue'|'White'} type */
-	draw(type='Blue') {
+	/** @param {keyof typeof Type} type */
+	draw(type=Type.Blue) {
 		Bg.clear()
 		Bg.drawImage(Ctxs[type].canvas, 0,0)
 		Wall.#drawDoor()
@@ -38,7 +39,7 @@ export const Wall = new class WallRenderer {
 		let cnt = 0
 		;(function redraw() {
 			if (++cnt > 8) return Timer.set(500, cb)
-			Wall.draw(cnt % 2 ? 'White' : 'Blue')
+			Wall.draw(cnt % 2 ? Type.White : Type.Blue)
 			Timer.set(250, redraw)
 		})()
 	}
