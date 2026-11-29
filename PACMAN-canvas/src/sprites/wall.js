@@ -1,17 +1,17 @@
-const HC = COLS/2|0
+const HC = COLS/2
 const HT = TILE_SIZE/2
 const SF = screen.height/1080 // Scale Factor
-const LW = max(1, 3*SF|0)  // Line  Width
-const LO = max(2, 4*SF|0)  // Line  Offset
-const OO = max(1, 2*SF|0)  // Outer Offset
+const LW = max(1, 3*SF|0) // Line  Width
+const LO = max(2, 4*SF|0) // Line  Offset
+const OO = max(1, 2*SF|0) // Outer Offset
 
-const Ctxs = freeze({
-	Blue:  canvas2D(null, BW,BH).ctx,
-	White: canvas2D(null, BW,BH).ctx,
+const Ctxs = /** @type {const}*/({
+	Blue:  canvas2D(null, BW, BH).ctx,
+	White: canvas2D(null, BW, BH).ctx
 })
 const Corner = /**@type {const}*/({
+	Type:  {Convex:0, Concave:1, Pocket:2, Outer:3, Max:4},
 	Chars: '12345678abcdABCD',
-	Type: {Convex:0, Concave:1, Pocket:2, Outer:3, Max:4},
 })
 
 import {State} from '../state.js'
@@ -28,17 +28,18 @@ export const Wall = new class WallRenderer {
 			Wall.#drawHouse(ctx)
 		})
 	}
-	draw(ctx=Ctxs.Blue) {
+	/** @param {'Blue'|'White'} type */
+	draw(type='Blue') {
 		Bg.clear()
-		Bg.drawImage(ctx.canvas, 0,0)
+		Bg.drawImage(Ctxs[type].canvas, 0,0)
 		Wall.#drawDoor()
 	}
 	setFlashing(cb=()=>{}) {
 		let cnt = 0
 		;(function redraw() {
 			if (++cnt > 8) return Timer.set(500, cb)
-			Wall.draw(cnt % 2 ? Ctxs.White : Ctxs.Blue)
-			Timer.set(235, redraw)
+			Wall.draw(cnt % 2 ? 'White' : 'Blue')
+			Timer.set(250, redraw)
 		})()
 	}
 	#drawDoor() {
