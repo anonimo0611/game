@@ -6,6 +6,9 @@ class Vec2 {
 	static get Down()  {return vec2( 0, 1)}
 	static get Left()  {return vec2(-1, 0)}
 
+	static #tmpX = 0
+	static #tmpY = 0
+
 	void() {}
 	toString() {return /**@type {const}*/(`{x:${this.x}, y:${this.y}}`)}
 
@@ -25,7 +28,10 @@ class Vec2 {
 
 	 * @param {void|number|xyTuple|Pos} [v1]
 	 * @param {number} [v2]
-	 */static new = (v1,v2)=> new Vec2(...Vec2.#parseXY(v1,v2))
+	 */static new = (v1, v2)=> {
+		Vec2.#parseXY(v1, v2)
+		return new Vec2(Vec2.#tmpX, Vec2.#tmpY)
+	 }
 
 	/**
 	 * @param {number}  x
@@ -35,13 +41,19 @@ class Vec2 {
 	/**
 	 * @param {void|number|xyTuple|Pos} [v1]
 	 * @param {number} [v2]
-	 * @returns {[x:number, y:number]}
 	 */static #parseXY(v1=0, v2) {
-		if (v1 instanceof Array) return [v1[0], v1[1]]
-		if (typeof v1 == 'number'
-		 && typeof v2 == 'number') return [v1, v2]
-		if (typeof v1 == 'object') return [v1.x, v1.y]
-		return [v1, v2 ?? v1]
+		if (v1 instanceof Array) {
+			this.#tmpX = v1[0]
+			this.#tmpY = v1[1]
+			return
+		}
+		if (typeof v1 === 'object' && v1 !== null) {
+			this.#tmpX = v1.x
+			this.#tmpY = v1.y
+			return
+		}
+		this.#tmpX = v1
+		this.#tmpY = v2 ?? v1
 	}
 
 	/**
@@ -118,8 +130,8 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	eq(v1, v2) {
-		const [x,y]= Vec2.#parseXY(v1, v2)
-		return Vec2.eq(this, {x,y})
+		Vec2.#parseXY(v1, v2)
+		return Vec2.eq(this, {x:Vec2.#tmpX, y:Vec2.#tmpY})
 	}
 
 	/**
@@ -140,9 +152,9 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	set(v1, v2) {
-		const [x,y]= Vec2.#parseXY(v1, v2)
-		this.x = x
-		this.y = y
+		Vec2.#parseXY(v1, v2)
+		this.x = Vec2.#tmpX
+		this.y = Vec2.#tmpY
 		return this
 	}
 	setX(/**@type {number}*/x) {this.x  = x;return this}
@@ -172,9 +184,9 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	add(v1, v2) {
-		const [x,y]= Vec2.#parseXY(v1, v2)
-		this.x += x
-		this.y += y
+		Vec2.#parseXY(v1, v2)
+		this.x += Vec2.#tmpX
+		this.y += Vec2.#tmpY
 		return this
 	}
 
@@ -200,9 +212,9 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	sub(v1, v2) {
-		const [x,y]= Vec2.#parseXY(v1, v2)
-		this.x -= x
-		this.y -= y
+		Vec2.#parseXY(v1, v2)
+		this.x -= Vec2.#tmpX
+		this.y -= Vec2.#tmpY
 		return this
 	}
 
