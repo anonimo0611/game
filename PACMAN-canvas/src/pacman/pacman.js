@@ -93,8 +93,9 @@ class Player extends PacMan {
 	}
 	#playEatingSE() {
 		const duration = (TS/this.speed)*Ticker.Interval*.5
-		const idx = (this.#eatingSoundToggle ^= 1) ? 0 : 1
-		Sound[`playEatsDot${idx}`]({duration})
+		;(this.#eatingSoundToggle ^= 1)
+			? Sound.playEatsDot0({duration})
+			: Sound.playEatsDot1({duration})
 	}
 }
 export let player = new Player
