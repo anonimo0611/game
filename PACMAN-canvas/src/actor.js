@@ -5,6 +5,7 @@ export class Actor {
 	/** @readonly */
 	static CHEAT_ALPHA = 0.75
 
+	/** @readonly */
 	pos = Vec2.Zero
 	orient  = DirL
 	#movDir = DirL
@@ -63,7 +64,7 @@ export class Actor {
 	}
 
 	snapToTileCenter() {
-		this.pos = this.tile.mul(TS)
+		this.pos.set(this.tile.mul(TS))
 	}
 	snapToAxis(dir=this.dir) {
 		Vec2[dir].y
@@ -91,7 +92,7 @@ export class Actor {
 		this.setNextPos(this.speed, this.dir=dir)
 	}
 	setNextPos(speed=this.speed, dir=this.dir) {
-		this.pos = Vec2[dir].mul(speed).add(this)
+		this.pos.set(Vec2[dir].mul(speed).add(this))
 		this.#wrapXAxis()
 	}
 
