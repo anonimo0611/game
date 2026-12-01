@@ -165,11 +165,10 @@ export class Ghost extends Actor {
 	#moveSteps(steps=1) {
 		for (let i=0; i<steps; i++) {
 			this.#tickMove(this.speed/steps)
-			this.collidesWith()
-			if (this.passedTileCenter) {
-				this.#setNextDir()
-				this.#makeTurn()
-			}
+			if (this.collidesWith())
+				break
+			if (this.passedTileCenter)
+				this.#updateDir()
 		}
 	}
 	#tickMove(spd=this.speed) {
@@ -177,13 +176,14 @@ export class Ghost extends Actor {
 			? this.setNextPos(spd)
 			: this.#enterHouse()
 	}
-	#setNextDir() {
+	#updateDir() {
 		if (this.#revSig) {
 			this.#revSig = false
 			this.orient  = this.revDir
 		}
-		if (this.dirAligned)
-			this.orient = this.getNextDir()
+		this.dirAligned
+			? (this.orient = this.getNextDir())
+			: !this.hasAdjWall(this.orient) && this.alignDir()
 	}
 	getNextDir(
 		currDir = this.dir,
@@ -206,14 +206,6 @@ export class Ghost extends Actor {
 		const ignore = (this.isFrightened || this.isEscaping)
 		return (Cfg.unrestricted || ignore)
 			? false : Maze.GhostNoEntryTiles.has(xy+dir)
-	}
-	#makeTurn() {
-		if (this.dirAligned == false
-		 && this.hasAdjWall(this.orient) == false) {
-			this.alignDir()
-			return true
-		}
-		return false
 	}
 	collidesWith(
 		pos     = player.pos,
