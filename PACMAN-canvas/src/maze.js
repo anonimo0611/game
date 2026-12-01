@@ -148,9 +148,9 @@ export const Maze = freeze({
 			? vec2(t.x>COLS/2 && b.x>COLS/2? 21:6, 15) : b,
 
 	/**
-	 * @param {number} col
-	 * @param {number} row
-	 * @returns {number} Number of remaining dots
+	 * @param  {number} col
+	 * @param  {number} row
+	 * @return {number} Number of remaining dots
 	 */
 	clearDot(col, row) {
 		DotSet.delete(row*COLS+col)

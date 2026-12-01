@@ -49,8 +49,8 @@ export function createMover(actor) {
 	})
 
 	/**
-	 * @param   {number}  step
-	 * @returns {boolean} True if the actor stopped at a wall.
+	 * @param  {number}  step
+	 * @return {boolean} True if the actor stopped at a wall.
 	 */
 	function update(step) {
 		// Set the tile speed

@@ -175,6 +175,7 @@ export class Ghost extends Actor {
 			? this.setNextPos(spd)
 			: this.#enterHouse()
 	}
+	/** @return {boolean} Whether the ghost has turned a corner. */
 	#updateDir() {
 		if (this.#revSig) {
 			this.#revSig = false
