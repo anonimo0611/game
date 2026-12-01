@@ -7,6 +7,7 @@ export class Actor {
 
 	/** @readonly */
 	pos = Vec2.Zero
+
 	orient  = DirL
 	#movDir = DirL
 	#fader  = Fade.NULL
@@ -67,7 +68,7 @@ export class Actor {
 		this.pos.set(this.tile.mul(TS))
 	}
 	snapToAxis(dir=this.dir) {
-		Vec2[dir].y
+		(dir == DirU || dir == DirD)
 			? (this.x = this.tile.x * TS)
 			: (this.y = this.tile.y * TS)
 	}

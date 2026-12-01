@@ -164,10 +164,12 @@ export class Ghost extends Actor {
 	}
 	#moveSteps(steps=1) {
 		for (let i=0; i<steps; i++) {
-			this.#tickMove( roundTo(this.speed/steps) )
-			this.passedTileCenter && this.#setNextDir()
-			if (this.#makeTurn())    break
-			if (this.collidesWith()) break
+			this.#tickMove(this.speed/steps)
+			this.collidesWith()
+			if (this.passedTileCenter) {
+				this.#setNextDir()
+				this.#makeTurn()
+			}
 		}
 	}
 	#tickMove(spd=this.speed) {
@@ -207,7 +209,6 @@ export class Ghost extends Actor {
 	}
 	#makeTurn() {
 		if (this.dirAligned == false
-		 && this.passedTileCenter
 		 && this.hasAdjWall(this.orient) == false) {
 			this.alignDir()
 			return true
