@@ -182,12 +182,9 @@ export class Ghost extends Actor {
 		}
 		if (this.dirAligned) {
 			this.orient = this.getNextDir()
+			return false
 		}
-		return this.#makeTurn()
-	}
-	#makeTurn() {
-		return !this.dirAligned
-			&& !this.hasAdjWall(this.orient)
+		return !this.hasAdjWall(this.orient)
 			&& (this.alignDir(),true) || false
 	}
 	getNextDir(
