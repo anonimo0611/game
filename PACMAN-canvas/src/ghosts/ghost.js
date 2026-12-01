@@ -185,7 +185,7 @@ export class Ghost extends Actor {
 			return false
 		}
 		return !this.hasAdjWall(this.orient)
-			&& (this.alignDir(),true) || false
+			&& (this.alignDir(),true)
 	}
 	getNextDir(
 		currDir = this.dir,
