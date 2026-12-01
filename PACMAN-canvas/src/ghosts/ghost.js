@@ -165,11 +165,9 @@ export class Ghost extends Actor {
 	#moveSteps(steps=1) {
 		for (let i=0; i<steps; i++) {
 			this.#tickMove(this.speed/steps)
+			if (this.passedTileCenter
+			 && this.#updateDir())   break
 			if (this.collidesWith()) break
-			if (this.passedTileCenter) {
-				this.#setNextDir()
-				if (this.#makeTurn()) break
-			}
 		}
 	}
 	#tickMove(spd=this.speed) {
@@ -177,21 +175,20 @@ export class Ghost extends Actor {
 			? this.setNextPos(spd)
 			: this.#enterHouse()
 	}
-	#setNextDir() {
+	#updateDir() {
 		if (this.#revSig) {
 			this.#revSig = false
 			this.orient  = this.revDir
 		}
-		if (this.dirAligned)
+		if (this.dirAligned) {
 			this.orient = this.getNextDir()
+		}
+		return this.#makeTurn()
 	}
 	#makeTurn() {
-		if (!this.dirAligned
-		 && !this.hasAdjWall(this.orient)) {
-			this.alignDir()
-			return true
-		}
-		return false
+		return !this.dirAligned
+			&& !this.hasAdjWall(this.orient)
+			&& (this.alignDir(),true) || false
 	}
 	getNextDir(
 		currDir = this.dir,
