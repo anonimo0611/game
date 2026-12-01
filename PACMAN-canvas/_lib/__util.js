@@ -149,10 +149,10 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
 */const lerp = (start,end,ratio)=> start + (end-start) * clamp(ratio,0,1)
 
 /**
- @param {number} min
- @param {number} max
- @param {number} val
- @returns {number} 0.0-1.0
+ @param  {number} min
+ @param  {number} max
+ @param  {number} val
+ @return {number} 0.0-1.0
 */const norm = (min,max,val)=> (max === min)? 0 : (val-min)/(max-min)
 
 /**
@@ -168,8 +168,8 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
 
 /**
  @template T
- @param {readonly T[]} array
- @returns {T}
+ @param  {readonly T[]} array
+ @return {T}
 */const randChoice = array=> array[randInt(0, array.length-1)]
 
 /**
@@ -181,9 +181,9 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
 	(pos1.x-pos2.x)**2 + (pos1.y-pos2.y)**2 <= (r1+r2)**2
 
 /**
- @param {number} rad
- @param {number} r
- @returns {{pos:Vec2,vals:[x:number, y:number]}}
+ @param  {number} rad
+ @param  {number} r
+ @return {{pos:Vec2,vals:[x:number, y:number]}}
 */const getPointOnCircle = (rad, r, cx=0, cy=0)=> {
 	const  [x,y] = [cos(rad)*r+cx, sin(rad)*r+cy]
 	return {pos:vec2(x,y),vals:[x,y]}

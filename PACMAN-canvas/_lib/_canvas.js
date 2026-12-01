@@ -51,13 +51,13 @@ class EnhancedCtx2D extends CanvasRenderingContext2D {
 
 	/**
 	 * @overload
-	 * @param   {number}  x
-	 * @param   {number} [y]
-	 * @returns {this}
+	 * @param  {number}  x
+	 * @param  {number} [y]
+	 * @return {this}
 
 	 * @overload
-	 * @param   {Pos} pos
-	 * @returns {this}
+	 * @param  {Pos} pos
+	 * @return {this}
 
 	 * @param {number|Pos} v1
 	 * @param {number} [v2]
@@ -212,9 +212,9 @@ class Fade {
 	get running() {return this.#et < (this.#delay+this.#dur)}
 
 	/**
-	 * @param   {number} maxAlpha  maximum opacity
-	 * @param   {number} deltaTime elapsed time since last update(in ms)
-	 * @returns {boolean} Whether the fade animation is currently active
+	 * @param  {number} maxAlpha  maximum opacity
+	 * @param  {number} deltaTime elapsed time since last update(in ms)
+	 * @return {boolean} Whether the fade animation is currently active
 	 */
 	update(maxAlpha=1, deltaTime=1000/60) {
 		this.#et += deltaTime

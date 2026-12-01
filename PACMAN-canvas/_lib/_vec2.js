@@ -16,15 +16,15 @@ class Vec2 {
 	 * @overload
 	 * @param   {number}  x
 	 * @param   {number} [y]
-	 * @returns {Vec2}
+	 * @return  {Vec2}
 
 	 * @overload
 	 * @param   {Pos} pos
-	 * @returns {Vec2}
+	 * @return  {Vec2}
 
 	 * @overload
 	 * @param   {xyTuple} xyTuple
-	 * @returns {Vec2}
+	 * @return  {Vec2}
 
 	 * @param {void|number|xyTuple|Pos} [v1]
 	 * @param {number} [v2]
@@ -114,17 +114,17 @@ class Vec2 {
 
 	/**
 	 * @overload
-	 * @param   {number} x
-	 * @param   {number} y
-	 * @returns {boolean}
+	 * @param  {number} x
+	 * @param  {number} y
+	 * @return {boolean}
 
 	 * @overload
-	 * @param   {Pos} pos
-	 * @returns {boolean}
+	 * @param  {Pos} pos
+	 * @return {boolean}
 
 	 * @overload
-	 * @param   {xyTuple} xyTuple
-	 * @returns {boolean}
+	 * @param  {xyTuple} xyTuple
+	 * @return {boolean}
 
 	 * @param {number|xyTuple|Pos} v1
 	 * @param {number} [v2]
@@ -136,17 +136,17 @@ class Vec2 {
 
 	/**
 	 * @overload
-	 * @param   {number}  x
-	 * @param   {number} [y]
-	 * @returns {Vec2}
+	 * @param  {number}  x
+	 * @param  {number} [y]
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {Pos} pos
-	 * @returns {Vec2}
+	 * @param  {Pos} pos
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {xyTuple} xyTuple
-	 * @returns {Vec2}
+	 * @param  {xyTuple} xyTuple
+	 * @return {Vec2}
 
 	 * @param {number|xyTuple|Pos} v1
 	 * @param {number} [v2]
@@ -164,21 +164,21 @@ class Vec2 {
 
 	/**
 	 * @overload
-	 * @param   {number}  x
-	 * @param   {number} [y]
-	 * @returns {Vec2}
+	 * @param  {number}  x
+	 * @param  {number} [y]
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {Pos} pos
-	 * @returns {Vec2}
+	 * @param  {Pos} pos
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {Pos|number} numOrPos
-	 * @returns {Vec2}
+	 * @param  {Pos|number} numOrPos
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {xyTuple} xyTuple
-	 * @returns {Vec2}
+	 * @param  {xyTuple} xyTuple
+	 * @return {Vec2}
 
 	 * @param {number|xyTuple|Pos} v1
 	 * @param {number} [v2]
@@ -192,21 +192,21 @@ class Vec2 {
 
 	/**
 	 * @overload
-	 * @param   {number}  x
-	 * @param   {number} [y]
-	 * @returns {Vec2}
+	 * @param  {number}  x
+	 * @param  {number} [y]
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {Pos} pos
-	 * @returns {Vec2}
+	 * @param  {Pos} pos
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {Pos|number} numOrPos
-	 * @returns {Vec2}
+	 * @param  {Pos|number} numOrPos
+	 * @return {Vec2}
 
 	 * @overload
-	 * @param   {xyTuple} xyTuple
-	 * @returns {Vec2}
+	 * @param  {xyTuple} xyTuple
+	 * @return {Vec2}
 
 	 * @param {number|xyTuple|Pos} v1
 	 * @param {number} [v2]

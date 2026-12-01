@@ -35,7 +35,7 @@ class Menu {
 	get index()  {return this.selectedItem.index}
 	set index(i) {this.select(i)}
 
-	/** @returns {MenuItem} */
+	/** @return {MenuItem} */
 	get selectedItem() {
 		return this.menu.querySelector('.selected') || this.items[0]
 	}
