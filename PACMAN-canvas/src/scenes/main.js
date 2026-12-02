@@ -3,7 +3,7 @@ import {Maze}   from '@/maze.js'
 import {Score}  from '@/score.js'
 import {Actors} from '@/actors.js'
 
-export const Scene = {
+export default {
 	update() {
 		Fruits.update()
 		Maze.PowDots.update()

@@ -21,14 +21,18 @@ const onCutsceneBtnClick =
 $('button.at').on({click:State.setAttract})
 $('button.cs').on({click:onCutsceneBtnClick})
 
-/** Attract mode will begin after a period of inactivity. */
-export const updateTimer = ()=> {
-	if (!State.isTitle) return
-	(!Env.window.isActive || Env.isCaptured)
-		? Ticker.resetCount()
-		: Ticker.elapsedTime > 1e3*30 && State.setAttract()
-}
-export const Scene = {
-	draw()   {SceneDict[State.current]?.draw()},
-	update() {SceneDict[State.current]?.update()},
+export default {
+	update() {
+		SceneDict[State.current]?.update()
+	},
+	draw() {
+		SceneDict[State.current]?.draw()
+	},
+	/** Attract mode will begin after a period of inactivity. */
+	updateTimer() {
+		if (!State.isTitle) return
+		(!Env.window.isActive || Env.isCaptured)
+			? Ticker.resetCount()
+			: Ticker.elapsedTime > 1e3*30 && State.setAttract()
+	},
 }

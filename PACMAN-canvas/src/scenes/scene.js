@@ -2,13 +2,11 @@ import {State}    from '@/state.js'
 import {PtsMgr}   from '@/points.js'
 import {Message}  from '@/message.js'
 import {Cutscene} from './cutscene.js'
-import * as Main  from './main.js'
-import * as Demo  from './demo.js'
 
-const Scenes = [
-	Main.Scene,
-	Demo.Scene,
-]
+import Main from './main.js'
+import Demo from './demo.js'
+const Scenes = freeze([Main,Demo])
+
 export const Scene = {
 	get shouldPlayCutscene() {
 		return Cutscene.getNum() > 0
