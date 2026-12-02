@@ -1,7 +1,7 @@
 const U='Up', R='Right', D='Down', L='Left'
 const Dirs = asEnum(U,R,D,L)
 const Keys = freeze({...Dirs,W:U,A:L,S:D,D:R})
-const Axis = freeze({Left:0,Right:0,Up:1,Down:1})
+const Axis = freeze({[L]:0,[R]:0,[U]:1,[D]:1})
 
 export {U,R,D,L}
 export const Dir = /**@type {const}*/({
@@ -9,8 +9,9 @@ export const Dir = /**@type {const}*/({
 	NULL:     /**@type {?Direction}*/(null),
 	Rotation: {Right:0|0, Down:PI/2, Left:PI, Up:-PI/2},
 	Opposite: {Up:D, Right:L, Down:U, Left:R},
+	Vec: {[U]:{x:0,y:-1}, [R]:{x:1,y:0}, [D]:{x:0,y:1}, [L]:{x:-1,y:0}},
 
-	sameAxis:(
+	sameAxis: (
 	/** @type {Direction} */dir1,
 	/** @type {Direction} */dir2
 	)=> Axis[dir1] == Axis[dir2],
