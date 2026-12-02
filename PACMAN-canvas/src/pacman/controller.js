@@ -29,7 +29,7 @@ export function createMover(actor) {
 
 	$win.offon('keydown.PacSteer', e=> {
 		const dir = Dir.from(e, {wasd:true})
-		if (!dir || keyRepeated(e) || Env.isCaptured)
+		if (!dir || Env.isCaptured || keyRepeated(e))
 			return
 
 		if (!State.isInGame && Vec2[dir].x)
@@ -42,7 +42,7 @@ export function createMover(actor) {
 			return void (nextDir = dir)
 
 		actor.orient = dir
-		nextDir = (dir == actor.revDir)? null : dir
+		nextDir = Dir.sameAxis(dir, actor.dir)? null : dir
 
 		if (actor.passedTileCenter)
 			actor.setMoveDir(actor.revDir)
