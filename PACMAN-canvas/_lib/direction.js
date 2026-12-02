@@ -6,11 +6,13 @@ const Axis = freeze({[L]:0,[R]:0,[U]:1,[D]:1})
 export {U,R,D,L}
 export const Dir = /**@type {const}*/({
 	U,R,D,L,
-	NULL:     /**@type {?Direction}*/(null),
-	Opposite: {Up:D, Right:L, Down:U, Left:R},
-	Rotation: {Right:0|0, Down:PI/2, Left:PI, Up:-PI/2},
-	Vec: {[U]:{x:0,y:-1}, [R]:{x:1,y:0}, [D]:{x:0,y:1}, [L]:{x:-1,y:0}},
-
+	NULL: /**@type {?Direction}*/(null),
+	Opposite: {[U]: D,    [R]: L,  [D]: U,    [L]: R},
+	Rotation: {[U]:-PI/2, [R]:0|0, [D]: PI/2, [L]: PI},
+	Vec: {
+		[U]:{x:0, y:-1}, [R]:{x: 1, y:0},
+		[D]:{x:0, y: 1}, [L]:{x:-1, y:0}
+	},
 	/**
 	 * @param {Direction} dir1
 	 * @param {Direction} dir2
