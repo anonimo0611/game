@@ -113,12 +113,12 @@ export class Ghost extends Actor {
 		)
 	}
 	/** @return {boolean} Deactivate global dot counter */
-	leaveHouse(isGlobal=false) {
+	leaveHouse(byGlobalCount=false) {
 		player.resetTimer()
 		this.#started ||= true
 		if (this.state.isIdle)
 			this.state.setGoingOut()
-		return isGlobal && this.is(GhostType.Guzuta)
+		return byGlobalCount && this.is(GhostType.Guzuta)
 	}
 	#goingOut({init,speed,y,center:{x:cx}}=this) {
 		if (cx > BW/2+speed
