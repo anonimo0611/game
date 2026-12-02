@@ -32,7 +32,7 @@ export function createMover(actor) {
 		if (!dir || Env.isCaptured || keyRepeated(e))
 			return
 
-		if (!State.isInGame && Vec2[dir].x)
+		if (!State.isInGame && Dir.Vec[dir].x)
 			return void (actor.dir = dir)
 
 		if (turning)
