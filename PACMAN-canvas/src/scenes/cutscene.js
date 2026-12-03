@@ -32,6 +32,10 @@ export class Cutscene {
 		Ghosts.initialize()
 		Sound.playCutscene({loop:(num == 2) ? 0:1})
 	}
+	update() {
+		this.updatePac()
+		this.updateAka()
+	}
 	updatePac() {
 		this.pacman.x += this.pacvx
 		this.pacman.update()
@@ -49,8 +53,7 @@ export class Cutscene {
 		this.akabei.sprite.draw({animIdx,center, ...data})
 	}
 	draw() {
-		State.wasFlashing
-			&& Fruits.drawLevelCounter()
+		State.wasFlashing && Fruits.drawLevelCounter()
 	}
 	end() {
 		Cutscene.#scene = null
@@ -149,10 +152,6 @@ class Scene3 extends Cutscene {
 		super(3)
 		this.pacman.x = BW + TS*6
 		this.akabei.x = BW + TS*13
-	}
-	update() {
-		this.updatePac()
-		this.updateAka()
 	}
 	updateAka() {
 		const {akabei:aka}= this
