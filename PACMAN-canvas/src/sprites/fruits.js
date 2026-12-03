@@ -247,16 +247,16 @@ export const MAX = drawFns.length
 
 /**
  * @param {Ctx2D}  ctx
- * @param {number} idx
+ * @param {number} type
  * @param {number} size
  */
-export function draw(ctx, idx, size, x=size/2, y=size/2) {
+export function draw(ctx, type, size, x=size/2, y=size/2) {
 	ctx.save()
 	ctx.translate(x, y-(size*0.05))
 	ctx.lineWidth = 1
 	ctx.lineCap = ctx.lineJoin = 'round'
 	ctx.scale(size/LOGIC_SIZE)
-	drawFns[clamp(0, idx, MAX-1)](ctx)
+	drawFns[clamp(0, type, MAX-1)](ctx)
 	ctx.restore()
 }
 
