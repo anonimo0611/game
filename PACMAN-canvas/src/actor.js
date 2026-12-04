@@ -53,8 +53,8 @@ export class Actor {
 	updateFade() {this.#fader?.update(this.maxAlpha)}
 
 	/** @protected */
-	drawCenterDot({r=3, color='red'}={}) {
-		Fg.fillCircle(...this.center.vals, r, color)
+	drawCenterDot({radius=3, color='red'}={}) {
+		Fg.fillCircle(...this.center.vals, radius, color)
 	}
 
 	centering() {
@@ -65,7 +65,7 @@ export class Actor {
 	}
 
 	snapToTileCenter() {
-		this.pos.set(this.tile.mul(TS))
+		this.pos.set( this.tile.mul(TS) )
 	}
 	snapToAxis(dir=this.dir) {
 		Dir.Vec[dir].y
@@ -93,7 +93,7 @@ export class Actor {
 		this.setNextPos(this.speed, this.dir=dir)
 	}
 	setNextPos(speed=this.speed, dir=this.dir) {
-		this.pos.set(Vec2[dir].mul(speed).add(this))
+		this.pos.set( Vec2[dir].mul(speed).add(this) )
 		this.#wrapXAxis()
 	}
 
