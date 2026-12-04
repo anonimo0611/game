@@ -64,7 +64,7 @@ export const Wall = new class WallRenderer {
 
 	/**
 	 * @param {Ctx2D} ctx
-	 * @param {{type:number, idx:number, pos:Pos}} _
+	 * @param {{idx:number, type:number, pos:Pos}} _
 	 */
 	#drawCorner(ctx, {idx,type,pos:{x,y}}) {
 		const {Type}= Corner, radii = []
