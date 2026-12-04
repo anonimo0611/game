@@ -44,7 +44,7 @@ export class Cutscene {
 		this.akabei.x += this.akavx * rate
 		Ghosts.update()
 	}
-	drawPac(radius=this.pacman.sprite.r) {
+	drawPac(radius=this.pacman.sprite.radius) {
 		const {pacman:{center,orient}}= this
 		this.pacman.sprite.draw({center,orient,radius})
 	}
@@ -91,7 +91,7 @@ class Scene1 extends Cutscene {
 	}
 	draw() {
 		const isFrightened = (this.akavx > 0)
-		const {pacman:{dir,sprite:{r}}}= this
+		const {pacman:{dir,sprite:{radius:r}}}= this
 		this.drawAka({isFrightened})
 		this.drawPac((dir == DirL ? 1:4)*r)
 		super.draw()
