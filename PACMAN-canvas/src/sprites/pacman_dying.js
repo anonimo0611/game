@@ -5,21 +5,21 @@ const TOTAL_DUR = SPLIT_DUR+BURST_DUR+30
 import * as Spr from './pacman.js'
 export class Dying {
 	/** @readonly */ctx
-	/** @readonly */r
+	/** @readonly */radius
 	#fadeOut = Fade.out(300);
 	#cnt; #cb; #innerR; #outerR; #arcAng;
 
 	/**
-	 * @param {{ctx:Ctx2D,r:number}} _
+	 * @param {{ctx:Ctx2D,radius:number}} _
 	 * @param {()=> void} [cb]
 	 */
-	constructor({ctx,r}, cb) {
+	constructor({ctx,radius}, cb) {
 		this.ctx     = ctx
 		this.#cb     = cb
 		this.#cnt    = this.#arcAng = 0
-		this.r       = r
-		this.#innerR = r/4
-		this.#outerR = r/2
+		this.radius  = radius
+		this.#innerR = radius/4
+		this.#outerR = radius/2
 	}
 	get isSplitting() {
 		return this.#arcAng < PI-PI/SPLIT_DUR
@@ -35,15 +35,15 @@ export class Dying {
 			: this.#updateRadialBurst()
 	}
 	#updateRadialBurst() {
-		if (this.#outerR <= this.r) {
-			this.#innerR += this.r*0.4/BURST_DUR
-			this.#outerR += this.r*1.0/BURST_DUR
+		if (this.#outerR <= this.radius) {
+			this.#innerR += this.radius*0.4/BURST_DUR
+			this.#outerR += this.radius*1.0/BURST_DUR
 			return
 		}
 		this.#fadeOut.update()
 	}
-	draw({x=0,y=0,radius:r=this.r}={}) {
-		const {ctx,r:defaultR}= this
+	draw({x=0,y=0,radius:r=this.radius}={}) {
+		const {ctx,radius:defaultR}= this
 		ctx.save()
 		ctx.translate(x,y)
 		ctx.scale(r/defaultR*Spr.SCALE_FACTOR)
@@ -55,7 +55,7 @@ export class Dying {
 		ctx.restore()
 	}
 	#drawSplittingBody() {
-		const {ctx,r}= this
+		const {ctx,radius:r}= this
 		const angle = this.#arcAng
 		ctx.beginPath()
 		ctx.moveTo(0, r*Spr.MOUTH_DEPTH_FACTOR)

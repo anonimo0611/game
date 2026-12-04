@@ -10,7 +10,7 @@ export const MOUTH_DEPTH_FACTOR = 0.3
 
 export default class PacmanSprite {
 	/** @readonly */ctx
-	/** @readonly */r
+	/** @readonly */radius
 	#mPhase = 0
 	#mAngle = 0
 	#dyingSpr = /**@type {?Dying}*/(null)
@@ -22,7 +22,7 @@ export default class PacmanSprite {
 	 */
 	constructor(ctx, radius, initOpening=0) {
 		this.ctx = ctx
-		this.r = radius
+		this.radius  = radius
 		this.#mAngle = lerp(0, OPEN_MAX, initOpening)
 	}
 	update({closed=false,hidden=false,onWall=false}={}, speed=1) {
@@ -46,7 +46,7 @@ export default class PacmanSprite {
 		alpha  = 1,
 		hidden = false,
 		closed = false,
-		radius = this.r}={}
+		radius = this.radius}={}
 	) {
 		if (hidden) {
 			return
