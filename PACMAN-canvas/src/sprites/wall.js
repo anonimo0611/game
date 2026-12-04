@@ -64,13 +64,13 @@ export const Wall = new class WallRenderer {
 
 	/**
 	 * @param {Ctx2D} ctx
-	 * @param {{type:number, cIdx:number, pos:Pos}} _
+	 * @param {{type:number, idx:number, pos:Pos}} _
 	 */
-	#drawCorner(ctx, {cIdx,type,pos:{x,y}}) {
+	#drawCorner(ctx, {idx,type,pos:{x,y}}) {
 		const {Type}= Corner, radii = []
 		ctx.save()
 		ctx.translate(x+HT, y+HT)
-		ctx.rotate(cIdx*PI/2)
+		ctx.rotate(idx*PI/2)
 		switch(type) {
 		case Type.Outer:  radii.push(HT+LO,TS-OO);break
 		case Type.Convex: radii.push(HT-LO);      break
@@ -99,16 +99,16 @@ export const Wall = new class WallRenderer {
 		const [x,y]= [col*TS, row*TS]
 		const char = Maze.Map[row*COLS+col]
 		const ofst = /[#VH=]/.test(char) ? -LO : +LO
-		const rIdx = Corner.Chars.indexOf(char)
+		const cIdx = Corner.Chars.indexOf(char)
 
 		switch(char.toUpperCase()) {
 		case '#':
 		case 'V': ctx.strokeLine(x+HT+ofst, y, x+HT+ofst, y+TS);break
 		case 'H': ctx.strokeLine(x, y+HT+ofst, x+TS, y+HT+ofst);break
 		}
-		if (rIdx >= 0) {
-			const i = rIdx, {Max:m}= Corner.Type
-			Wall.#drawCorner(ctx, {cIdx:i%m,type:i/m|0,pos:{x,y}})
+		if (cIdx >= 0) {
+			const i = cIdx, {Max:m}= Corner.Type
+			Wall.#drawCorner(ctx, {idx:i%m,type:i/m|0,pos:{x,y}})
 		}
 		if (char == '#' || col == 0 && +char) {
 			ctx.strokeLine(x+OO, y, x+OO, y+TS)
