@@ -75,8 +75,8 @@ class Player extends PacMan {
 	}
 	#moveSteps(steps=1) {
 		for (let i=0; i<steps; i++) {
-			this.mover.update(this.speed/steps)
 			this.#eatDot(this.tile)
+			this.mover.update(this.speed/steps)
 		}
 	}
 	#eatDot(/**@type {Tile}*/t) {
