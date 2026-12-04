@@ -62,7 +62,7 @@ HouseOuter = new Rect(14-5, 15-3, 10, 7).freeze()
 			if (!DotSymbols.has(s)) return
 			const [x,y]= [i%COLS,i/COLS|0]
 			clearDot(x,y), DotSet.add(i)
-			&& (!powChk.checked || s == '.')
+			;(!powChk.checked || s == '.')
 				? drawDot(Bg, x,y)
 				: PowSet.add(i)
 		})
@@ -166,7 +166,7 @@ export const Maze = freeze({
 	 */
 	drawDot(ctx, col, row, isPow=false, isVisible=true) {
 		if (!isVisible) return
-		const radius = [DOT_RADIUS,POW_RADIUS][+isPow]
+		const radius = isPow? POW_RADIUS : DOT_RADIUS
 		ctx.fillCircle(col*TS+TS/2, row*TS+TS/2, radius, Color.Cookie)
 	},
 })
