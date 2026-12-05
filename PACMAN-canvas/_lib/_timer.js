@@ -3,7 +3,7 @@ const {Ticker,Timer}= function() {
 //-- begin --
 
 const TICK_MS   = 1000/60
-const EPSILON   = 0.5 // ms
+const EPSILON   = 1 // ms
 const THRESHOLD = 200 // ms
 
 /** @type {Map<unknown,TimerData>} */
