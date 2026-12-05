@@ -23,8 +23,8 @@ const Ticker = {
 	get running()     {return _ticker instanceof TickerCore},
 	get elapsedTime() {return _fCount*TICK_MS},
 
-	/** @param {Scene} [scene] */
-	set(scene) {new TickerCore(scene)},
+	/** @param {Scene} [s] */
+	set(s) {new TickerCore(s)},
 
 	/** @param {boolean} [force] */
 	pause(force) {return _paused = !!(force? force : !_paused)},
@@ -43,12 +43,15 @@ const Ticker = {
 }
 
 class TickerCore {
-	/**  @param {Scene} [scene] */
+	acc   = 0;
+	rAFId = 0;
+	lstTS = performance.now();
+	update; draw;
+
+	/** @param {Scene} [scene] */
 	constructor(scene) {
 		_ticker?.stop()
-		_ticker     = this
-		this.acc    = 0
-		this.lstTS  = performance.now()
+		_ticker = this
 		this.update = scene?.update
 		this.draw   = scene?.draw
 		this.rAFId  = requestAnimationFrame(this.loop)
