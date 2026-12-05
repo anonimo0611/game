@@ -13,7 +13,7 @@ export class Attract {
 	static draw()   {Attract.#instance?.draw()}
 	static update() {Attract.#instance?.update()}
 
-	ghsSpr = new GhostSpr(Fg,TS*2)
+	ghsSpr = new GhostSpr(Fg,AS)
 	subAct = new EnergizerAct
 
 	/** @private */

@@ -4,7 +4,6 @@ import  Sprite from '@/sprites/pacman.js'
 
 export const Lives = function() {
 	let   left   = 0
-	const SIZE   = TS*2
 	const sprite = new Sprite(HUD, TS*.8, .5)
 	State.on({
 		Title:   ()=> set(lives.valueAsNumber-1),
@@ -12,14 +11,14 @@ export const Lives = function() {
 		Ready:   ()=> set(left+(State.wasNewLevel? 0:-1)),
 	})
 	function set(/**@type {number}*/v) {
-		left = clamp(v, 0, +lives.max);draw()
+		left = clamp(v, 0, +lives.max); draw()
 	}
 	function draw() {
 		HUD.save()
-		HUD.translate(SIZE+TS, BH-TS)
-		HUD.clearRect(-TS,-TS, SIZE*(+lives.max), SIZE)
+		HUD.translate(AS+TS, BH-TS)
+		HUD.clearRect(-TS,-TS, AS*(+lives.max), AS)
 		for (const i of range(0,left))
-			sprite.draw({center:{x:SIZE*i}})
+			sprite.draw({center:{x:AS*i}})
 		HUD.restore()
 	}
 	$(lives).on({input:()=> set(lives.valueAsNumber-1)})

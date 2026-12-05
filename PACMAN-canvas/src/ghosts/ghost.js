@@ -18,7 +18,7 @@ export class Ghost extends Actor {
 	/** @readonly */init
 	/** @readonly */state
 	/** @readonly */path   = new Sys.Paths()
-	/** @readonly */sprite = new Sprite(Fg,TS*2)
+	/** @readonly */sprite = new Sprite(Fg,AS)
 
 	#fleeTmr    = -1
 	#revSig     = false

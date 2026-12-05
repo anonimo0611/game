@@ -1,5 +1,5 @@
 const StakeSize = Vec2.fixed(TS*.18, TS*.7)
-const STAKE_X   = BW/2 + TS*2 - StakeSize.x/2
+const STAKE_X   = BW/2 + AS - StakeSize.x/2
 const AKA_COLOR = Color.Ghosts[GhostType.Akabei]
 
 import {LOGIC_SIZE} from './ghost.js'
@@ -39,7 +39,7 @@ export class SnagSprite {
 		const ls = (animIdx? -25 : -36) // Left side
 		ctx.save()
 		ctx.translate(x, y)
-		ctx.scale(TS*2*scale/LOGIC_SIZE)
+		ctx.scale(AS*scale/LOGIC_SIZE)
 		ctx.beginPath()
 		ctx.moveTo(-11, -20)
 		ctx.quadraticCurveTo(v1, 9, v2, 9)

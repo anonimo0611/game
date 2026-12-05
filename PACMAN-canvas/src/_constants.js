@@ -8,6 +8,9 @@ TILE_SIZE = int(screen.height/ROWS),
 /** Shorthand of TILE_SIZE */
 TS = TILE_SIZE,
 
+/** Actor size */
+AS = TILE_SIZE * 2,
+
 /** Board width */
 BW = COLS*TILE_SIZE,
 

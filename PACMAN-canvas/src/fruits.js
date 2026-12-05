@@ -10,12 +10,11 @@ import {player,onPlayerDotEaten} from '@actors'
 
 const
 LEVEL_COLS = 7,
-SIZE       = TS*2,
 FADE_TIME  = 300,
-SprCache   = Spr.cache(SIZE),
+SprCache   = Spr.cache(AS),
 AppearDots = new Set([70,170]),
 TargetPos  = new Vec2(BW/2, TS*18.5).fixed,
-LevelsRect = new Rect(SIZE*6, BH-SIZE, LEVEL_COLS*SIZE, SIZE).freeze(),
+LevelsRect = new Rect(AS*6, BH-AS, LEVEL_COLS*AS, AS).freeze(),
 
 /** 0:Cherry, 1:Strwb, 2:Orange, 3:Apple, 4:Melon, 5:Gala, 6:Bell, 7:Key */
 FruitTable = /**@type {const}*/([0,1,2,2,3,3,4,4,5,5,6,6,7]),
@@ -85,7 +84,7 @@ export const Fruits = new class FruitGroup {
 		HUD.clearRect(x,y,w,h)
 		HUD.translate(x,y)
 		for (const i of range(startLevel, Game.level))
-			Spr.draw(HUD, Types.get(i), SIZE, w-TS-SIZE*(i-startLevel))
+			Spr.draw(HUD, Types.get(i), AS, w-TS-AS*(i-startLevel))
 		HUD.restore()
 	}
 	#setImages() {
