@@ -1,29 +1,22 @@
 export class Rect {
-	/**
-	 * @param {number} x
-	 * @param {number} y
-	 * @param {number} width
-	 * @param {number} height
-	 */
-	constructor(x,y,width,height) {
+	/** @readonly */x
+	/** @readonly */y
+	/** @readonly */w
+	/** @readonly */h
+	/** @readonly */vals
+	/** @param {RectData} vals */
+	constructor({x,y,w,h}) {
 		this.x = x
 		this.y = y
-		this.w = width
-		this.h = height
+		this.w = w
+		this.h = h
+		this.vals = /**@type {RectTuple}*/([x,y,w,h])
 	}
-	freeze() {
-		return freeze(this)
-	}
-
 	/** @param {Pos} pos */
 	contains(pos) {
-		const {x,y,w,h}= this
 		return (
-			(pos.x >= x && pos.x < x+w) &&
-			(pos.y >= y && pos.y < y+h)
+			(pos.x >= this.x && pos.x < this.x+this.w) &&
+			(pos.y >= this.y && pos.y < this.y+this.h)
 		)
 	}
-
-	/** @return {readonly [x:number, y:number, w:number, h:number]} */
-	get vals() {return [this.x, this.y, this.w, this.h]}
 }

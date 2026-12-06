@@ -33,9 +33,14 @@ type TimerSeq = readonly [
 
 interface Pos  {readonly x:number, readonly y:number}
 interface Tile {readonly x:number, readonly y:number}
-type TileIdx  = number
-type xyTuple  = Readonly<[x:number, y:number]>
-type PathNode = {tile:Vec2, dir:Direction, stopped:boolean}
+type TileIdx   = number
+type xyTuple   = Readonly<[x:number, y:number]>
+type PathNode  = {tile:Vec2, dir:Direction, stopped:boolean}
+
+//---- Rect ----
+
+type RectData  = readonly {x:number,y:number,w:number,h:number}
+type RectTuple = readonly [x:number,y:number,w:number,h:number]
 
 //---- Points ----
 

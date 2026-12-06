@@ -1,10 +1,9 @@
 import {Dir,L,R} from './direction.js'
-export const Confirm = new class ConfirmCore {
-	#opened = false
-	get opened() {return this.#opened}
+export const Confirm = function() {
+	let _opened = false
 
 	/** @param {JQKeyboardEvent} e */
-	#onKeydown = e=> {
+	function onKeydown(e) {
 		const btns = $('#confirm button').get()
 		if (e.key == 'Escape') {
 			e.preventDefault()
@@ -15,7 +14,8 @@ export const Confirm = new class ConfirmCore {
 			Dir.from(e) == [R,L][i] && btns[1^i]?.focus()
 		}
 	}
-	#appendDialog() {
+
+	function appendDialog() {
 		const temp = reqElem('#confirm_t',HTMLTemplateElement)
 		document.body.append(temp.content.cloneNode(true))
 		return $(reqElem('#confirm',HTMLDialogElement))
@@ -29,11 +29,11 @@ export const Confirm = new class ConfirmCore {
 	 * @param {0|1} [cancelIdx] - Button to assign when canceling; 0=left(default), 1=right
 	 * @param {0|1} [autoFocus] - 0=left, 1=right; The default is the same as `cancelIdx`
 	 */
-	open(content, [lTxt,lCb], [rTxt,rCb], cancelIdx=0, autoFocus=cancelIdx) {
-		if (this.opened) return
-		this.#opened = true
+	function open(content, [lTxt,lCb], [rTxt,rCb], cancelIdx=0, autoFocus=cancelIdx) {
+		if (_opened) return
+		_opened = true
 		const
-		$dialog = this.#appendDialog()
+		$dialog = appendDialog()
 		$dialog.find('.content').text(content)
 		$dialog.find('button').each((i,btn)=> {
 			if (i == autoFocus) btn.autofocus = true
@@ -44,13 +44,14 @@ export const Confirm = new class ConfirmCore {
 				setTimeout(()=> {
 					$dialog.remove()
 					;[lCb,rCb][i]?.()
-					Confirm.#opened = false
+					_opened = false
 				}, +$dialog.css('--delay') || 0)
 			}
 		})
 		$dialog.on({
-			keydown:this.#onKeydown,
+			keydown:onKeydown,
 			pointerdown:e=> e.preventDefault()
 		})[0].showModal()
 	}
-}
+	return {open, get opened() {return _opened}}
+}()
