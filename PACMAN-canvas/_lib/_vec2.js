@@ -1,13 +1,18 @@
 'use strict'
+
 class Vec2 {
+	/** @readonly */
+	static Dirs = /**@type {const}*/({
+		Up:  {x:0, y:-1}, Right:{x: 1, y:0},
+		Down:{x:0, y: 1}, Left: {x:-1, y:0}
+	})
+	static #tmpX = 0
+	static #tmpY = 0
 	static get Zero()  {return vec2( 0, 0)}
 	static get Up()    {return vec2( 0,-1)}
 	static get Right() {return vec2( 1, 0)}
 	static get Down()  {return vec2( 0, 1)}
 	static get Left()  {return vec2(-1, 0)}
-
-	static #tmpX = 0
-	static #tmpY = 0
 
 	void() {}
 	toString() {return /**@type {const}*/(`{x:${this.x}, y:${this.y}}`)}
@@ -29,7 +34,7 @@ class Vec2 {
 	 * @param {void|number|xyTuple|Pos} [v1]
 	 * @param {number} [v2]
 	 */static new = (v1, v2)=> {
-		Vec2.#parseXY(v1, v2)
+		Vec2.#setTmp(v1, v2)
 		return new Vec2(Vec2.#tmpX, Vec2.#tmpY)
 	 }
 
@@ -41,7 +46,7 @@ class Vec2 {
 	/**
 	 * @param {void|number|xyTuple|Pos} [v1]
 	 * @param {number} [v2]
-	 */static #parseXY(v1=0, v2) {
+	 */static #setTmp(v1=0, v2) {
 		if (v1 instanceof Array) {
 			this.#tmpX = v1[0]
 			this.#tmpY = v1[1]
@@ -130,7 +135,7 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	eq(v1, v2) {
-		Vec2.#parseXY(v1, v2)
+		Vec2.#setTmp(v1, v2)
 		return Vec2.eq(this, {x:Vec2.#tmpX, y:Vec2.#tmpY})
 	}
 
@@ -152,7 +157,7 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	set(v1, v2) {
-		Vec2.#parseXY(v1, v2)
+		Vec2.#setTmp(v1, v2)
 		this.x = Vec2.#tmpX
 		this.y = Vec2.#tmpY
 		return this
@@ -184,9 +189,17 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	add(v1, v2) {
-		Vec2.#parseXY(v1, v2)
+		Vec2.#setTmp(v1, v2)
 		this.x += Vec2.#tmpX
 		this.y += Vec2.#tmpY
+		return this
+	}
+
+	/** @param {Direction} dir */
+	addDir(dir, mag=1) {
+		const d = Vec2.Dirs[dir]
+		this.x += d.x * mag
+		this.y += d.y * mag
 		return this
 	}
 
@@ -212,7 +225,7 @@ class Vec2 {
 	 * @param {number} [v2]
 	 */
 	sub(v1, v2) {
-		Vec2.#parseXY(v1, v2)
+		Vec2.#setTmp(v1, v2)
 		this.x -= Vec2.#tmpX
 		this.y -= Vec2.#tmpY
 		return this

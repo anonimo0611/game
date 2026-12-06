@@ -23,8 +23,8 @@ const Ticker = {
 	get running()     {return _ticker instanceof TickerCore},
 	get elapsedTime() {return _fCount*TICK_MS},
 
-	/** @param {Scene} [s] */
-	set(s) {new TickerCore(s)},
+	/** @param {Scene} [scene] */
+	set(scene) {new TickerCore(scene)},
 
 	/** @param {boolean} [force] */
 	pause(force) {return _paused = !!(force? force : !_paused)},

@@ -142,7 +142,7 @@ export class Slide extends Menu {
 	}
 	#select(/**@type {?Direction}*/dir) {
 		if (!dir) return
-		const v = Vec2[dir], idx = this.index+(v.x || -v.y)
+		const v = Vec2.Dirs[dir], idx = this.index+(v.x || -v.y)
 		this.isInRange(idx) && this.select(idx)
 	}
 	#setWidth(btnW=0) {

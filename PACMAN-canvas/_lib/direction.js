@@ -9,10 +9,7 @@ export const Dir = /**@type {const}*/({
 	NULL: /**@type {?Direction}*/(null),
 	Opposite: {[U]: D,    [R]: L,  [D]: U,    [L]: R},
 	Rotation: {[U]:-PI/2, [R]:0|0, [D]: PI/2, [L]: PI},
-	Vec: {
-		[U]:{x:0, y:-1}, [R]:{x: 1, y:0},
-		[D]:{x:0, y: 1}, [L]:{x:-1, y:0}
-	},
+
 	/**
 	 * @param {Direction} dir1
 	 * @param {Direction} dir2
