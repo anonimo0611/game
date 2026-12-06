@@ -121,7 +121,7 @@ export default class GhostSprite {
 	}
 	/** @param {Horizontal} LorR */
 	#drawEyesHoriz(LorR) {
-		const {ctx}= this, vx = (Vec2[LorR].x < 0 ? -1:1)
+		const {ctx}= this, vx = (LorR == Left ? -1:1)
 		for (const i of [0,1]) {
 			ctx.beginPath()
 			ctx.ellipse([-16.5*vx, 23*vx][i], -11, 13, 17, 0, 0, PI*2)
