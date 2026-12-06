@@ -3,7 +3,7 @@ import GhostSprite from '@src/sprites/ghost.js'
 
 export const Pv = canvas2D('preview').ctx
 export const AnimMenu  = new DorpDown('animMenu')
-export const $dirBtns  = $('.dirButtons input')
+export const $dirBtns  = $('input[name=orient]')
 export const sizeRng   = reqInput ('#sizeRng')
 export const brightRng = reqInput ('#brightRng')
 export const resetBtn  = reqButton('#resetBtn')

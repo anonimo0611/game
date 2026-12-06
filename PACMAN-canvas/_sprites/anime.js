@@ -66,7 +66,7 @@ class ActorPreview {
 	onKeydown = (/**@type {JQKeyboardEvent}*/e)=> {
 		const dir = Dir.from(e)
 		if (dir) {
-			const vx  = Vec2[dir].x
+			const vx  = Vec2.Dirs[dir].x
 			const len = +$dirBtns.length
 			const idx = +$dirBtns.filter(':enabled:checked').data('idx')
 			AnimMenu.closed
