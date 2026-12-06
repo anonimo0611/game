@@ -61,7 +61,7 @@ export class Ghost extends Actor {
 	get isChasing()    {return Ghosts.isChasing    && this.isNormal}
 	get isScattering() {return Ghosts.isScattering && this.isNormal}
 
-	/** @return {Pos} */
+	/** @return {Tile} */
 	get baseTargetTile() {
 		return this.state.isEscaping
 			? Maze.House.EntryTile
