@@ -76,7 +76,7 @@ export class Paths {
 			if (tile == endTile) {
 				stopped && g.isChasingPac
 				? curr.set(p.pos)
-				: curr.add( Vec2[dir].mul(stopped? 0 : TS/2-distance) )
+				: curr.addDir(dir, stopped? 0 : TS/2-distance)
 			}
 			if (abs(curr.x - last.x) > TS*3) {
 				Fg.lineTo((curr.x < last.x ? BW+TS : -TS), curr.y)

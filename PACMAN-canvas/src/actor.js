@@ -41,7 +41,7 @@ export class Actor {
 	get inTunSide()  {return Maze.Tunnel.findSide(this.center)}
 
 	get tilePixel() {
-		const dot = this.center.dot(Dir.Vec[this.dir])
+		const dot = this.center.dot(Vec2.Dirs[this.dir])
 		return (dot % TS + TS) % TS
 	}
 	get passedTileCenter() {
@@ -68,7 +68,7 @@ export class Actor {
 		this.pos.set( this.tile.mul(TS) )
 	}
 	snapToAxis(dir=this.dir) {
-		Dir.Vec[dir].y
+		Vec2.Dirs[dir].y
 			? (this.x = this.tile.x * TS)
 			: (this.y = this.tile.y * TS)
 	}
@@ -93,7 +93,7 @@ export class Actor {
 		this.setNextPos(this.speed, this.dir=dir)
 	}
 	setNextPos(speed=this.speed, dir=this.dir) {
-		this.pos.set( Vec2[dir].mul(speed).add(this) )
+		this.pos.addDir(dir, speed)
 		this.#wrapXAxis()
 	}
 

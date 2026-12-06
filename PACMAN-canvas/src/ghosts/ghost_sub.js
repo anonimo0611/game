@@ -2,11 +2,18 @@ import {Maze}  from '@/maze.js'
 import {State} from '@/state.js'
 import {player,Ghosts,Ghost} from '@actors'
 
+export const ScatterTiles =
+	/**@type {const}*/([
+		{x: 24,  y:  0}, // Akabei
+		{x:  3,  y:  0}, // Pinky
+		{x: 27,  y: 33}, // Aosuke
+		{x:  0,  y: 33}, // Guzuta
+	])
+
 class Akabei extends Ghost {
 	constructor() {
 		super({dir:DirL, type:0, tile:[13.5, 12]})
 	}
-	get scatterTile()  {return vec2(COLS-4, 0)}
 	get chaseSpeed()   {return Ghosts.CruiseElroy.speed}
 	get isAngry()      {return Ghosts.CruiseElroy.angry}
 	get isChasing()    {return this.isNormal && !this.isScattering}
@@ -18,7 +25,6 @@ class Pinky extends Ghost {
 		super({dir:DirD, type:1, tile:[13.5, 15]})
 	}
 	get chaseOffset() {return 4*TS}
-	get scatterTile() {return vec2(3, 0)}
 	get chasePos() {
 		const pos = player.offsetTarget(this.chaseOffset)
 		// Modified Pinky's targeting scheme:
@@ -36,7 +42,6 @@ class Aosuke extends Ghost {
 		super({dir:DirU, type:2, tile:[11.5, 15], align:-1})
 	}
 	get chaseOffset() {return 2*TS}
-	get scatterTile() {return vec2(COLS-1, ROWS-1)}
 	get chasePos() {
 		const  Aka = Ghosts.of(GhostType.Akabei)
 		const  pos = player.offsetTarget(this.chaseOffset)
@@ -48,11 +53,10 @@ class Guzuta extends Ghost {
 	constructor() {
 		super({dir:DirU, type:3, tile:[15.5, 15], align:+1})
 	}
-	get scatterTile() {return vec2(0, ROWS-1)}
 	get chasePos() {
 		const {center,pos}= player
 		return Vec2.sqrMag(this,pos) < (TS*GUZUTA_THRESHOLD)**2
-			? this.scatterTile.add(.5).mul(TS) : center
+			? Vec2.add(ScatterTiles[this.type], .5).mul(TS) : center
 	}
 } export const GUZUTA_THRESHOLD = 8
 

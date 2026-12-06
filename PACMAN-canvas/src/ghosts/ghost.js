@@ -8,7 +8,7 @@ import  Sprite from '@/sprites/ghost.js'
 import {Actor,player,Ghosts} from '@actors'
 
 import * as Sys from './_system.js'
-import {Spd,Events,PtsMgr} from './_system.js'
+import {Spd,Events,PtsMgr,ScatterTiles} from './_system.js'
 
 const {U,R,D,L}= Dir
 const TurnPriority = freeze([U,L,D,R])
@@ -49,24 +49,24 @@ export class Ghost extends Actor {
 	get isStarted()    {return this.#started}
 	get isFrightened() {return this.#frightened}
 	get isEscaping()   {return this.state.isEyes}
-	get isChasingPac() {return this.getTargetTile().eq(player.tile)}
+	get isChasingPac() {return Vec2.eq(this.getTargetTile(),player.tile)}
 
 	// Getters in this section can be overridden.
 	get chaseOffset()  {return 0}
 	get chaseSpeed()   {return Spd.Base}
 	get chasePos()     {return player.center}
 	get chasingTile()  {return this.chasePos.divInt(TS)}
-	get scatterTile()  {return Vec2.Zero}
 	get isAngry()      {return false}
 	get isNormal()     {return !this.isFrightened  && this.state.isRoaming}
 	get isChasing()    {return Ghosts.isChasing    && this.isNormal}
 	get isScattering() {return Ghosts.isScattering && this.isNormal}
 
+	/** @return {Pos} */
 	get baseTargetTile() {
 		return this.state.isEscaping
 			? Maze.House.EntryTile
 			: this.isScattering
-				? this.scatterTile
+				? ScatterTiles[this.type]
 				: this.chasingTile
 	}
 	get speed() {

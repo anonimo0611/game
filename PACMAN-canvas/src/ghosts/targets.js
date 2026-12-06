@@ -27,9 +27,9 @@ export const Targets = new class TargetVisualizer {
 	/** @param {Ghost} g */
 	#getTargetPos = g=>
 		(g.state.isGoingOut || g.isEscaping)
-			? Maze.House.EntryTile.add(.5).mul(TS)
+			? vec2(Maze.House.EntryTile).add(.5).mul(TS)
 			: g.isScattering
-				? g.baseTargetTile.add(.5).mul(TS)
+				? vec2(g.baseTargetTile).add(.5).mul(TS)
 				: g.chasePos
 
 	/** @param {Ghost} g */

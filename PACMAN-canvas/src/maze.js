@@ -72,8 +72,8 @@ HouseOuter = new Rect(14-5, 15-3, 10, 7).freeze()
 }
 
 class House {
+	EntryTile = freeze({x:13, y:12})
 	MID_Y = (this.EntryTile.y+3.5)*TS
-	get EntryTile() {return vec2(13, 12)}
 
 	/** @param {Tile} t */
 	isIn = t=> HouseInner.contains(t)

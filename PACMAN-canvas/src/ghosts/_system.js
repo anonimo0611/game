@@ -9,6 +9,7 @@ import {PtsMgr}  from '@/points.js'
 import {Paths}   from './paths.js'
 import {Targets} from './targets.js'
 import {Ghost,player,onPlayerDotEaten} from '@actors'
+export {ScatterTiles} from './ghost_sub.js'
 export {Paths,PtsMgr,GhsSpd as Spd}
 
 const ghosts = /**@type {Ghost[]}*/([])
