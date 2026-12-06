@@ -14,7 +14,7 @@ FADE_TIME  = 300,
 SprCache   = Spr.cache(AS),
 AppearDots = new Set([70,170]),
 TargetPos  = new Vec2(BW/2, TS*18.5).fixed,
-LevelsRect = new Rect(AS*6, BH-AS, LEVEL_COLS*AS, AS).freeze(),
+LevelsRect = new Rect({x:AS*6, y:BH-AS, w:LEVEL_COLS*AS, h:AS}),
 
 /** 0:Cherry, 1:Strwb, 2:Orange, 3:Apple, 4:Melon, 5:Gala, 6:Bell, 7:Key */
 FruitTable = /**@type {const}*/([0,1,2,2,3,3,4,4,5,5,6,6,7]),
