@@ -142,7 +142,7 @@ export const Maze = freeze({
 	 * and the ghost is around the house, guide them outside of the area
 	 * @param  {Ghost} ghost
 	 * @param  {Tile}  t
-	 * @return {Pos}
+	 * @return {Tile}
 	 */
 	getGhostExitTile: ({baseTargetTile:b}, t)=>
 		!Cfg.unrestricted && b.y < 10 && HouseOuter.contains(t)
