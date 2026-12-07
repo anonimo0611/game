@@ -56,11 +56,11 @@ class TickerCore {
 		this.draw   = scene?.draw
 		this.rAFId  = requestAnimationFrame(this.loop)
 	}
-	loop = (ts=this.lstTS)=> {
+	loop = (ts=performance.now())=> {
 		this.rAFId = requestAnimationFrame(this.loop)
 		let dt = ts - this.lstTS
+		if (dt < 0) dt = 0
 		if (dt > THRESHOLD) {
-			this.lstTS = ts
 			this.acc = dt = 0
 		}
 		this.acc += dt
@@ -68,6 +68,8 @@ class TickerCore {
 		while(this.acc >= TICK_MS-EPSILON) {
 			this.tick()
 			this.acc -= TICK_MS
+			if (this.acc < 0)
+				this.acc = 0
 		}
 		this.draw?.()
 	}
