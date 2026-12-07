@@ -1,7 +1,7 @@
 const LOGIC_DEGIT_HEIGHT = 8
 const FruitGhostCtxs = freeze([
-	canvas2D(null).ctx,
-	canvas2D(null).ctx
+	canvas2D(null).ctx, // Fruit
+	canvas2D(null).ctx  // Ghost
 ])
 
 const NarrowOnePath = path2D('M0,0 L0,6')
