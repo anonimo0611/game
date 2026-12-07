@@ -3,8 +3,8 @@ const {Ticker,Timer}= function() {
 //-- begin --
 
 const TICK_MS   = 1000/60
-const EPSILON   = 1 // ms
-const THRESHOLD = 200 // ms
+const EPSILON   =  1 // ms
+const THRESHOLD = 33 // ms
 
 /** @type {Map<unknown,TimerData>} */
 const TimerMap = new Map()
@@ -61,7 +61,7 @@ class TickerCore {
 		let dt = ts - this.lstTS
 		if (dt < 0) dt = 0
 		if (dt > THRESHOLD) {
-			this.acc = dt = 0
+			dt = this.acc = TICK_MS
 		}
 		this.acc += dt
 		this.lstTS = ts
