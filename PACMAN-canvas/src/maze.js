@@ -102,10 +102,12 @@ export class PowBlinker {
 	get show() {return this.#show == 1}
 	update() {this.#show ^= +(Ticker.count % 15 == 0)}
 }
-class PowDots extends PowBlinker {
+class PowDots {
+	#blink = new PowBlinker()
+	update() {this.#blink.update()}
 	draw() {
 		PowSet.forEach(i=> {
-			if (!State.isInGame || Ticker.paused || this.show)
+			if (!State.isInGame || Ticker.paused || this.#blink.show)
 				drawDot(Fg, i%COLS, i/COLS|0, true)
 		})
 	}
