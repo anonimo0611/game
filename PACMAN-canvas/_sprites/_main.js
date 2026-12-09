@@ -128,15 +128,15 @@ function drawAkabei() {
 	{// Snagged clothing
 		const pos = Vec2.Zero, ratios = [0.3, 0.5 ,1]
 		for (let i=0; i<3; i++) {
-			draw(...pos.vals, {animIdx:+(i == 2)})
+			draw(pos.x, pos.y, {animIdx:+(i == 2)})
 			const nPos = pos.clone.add(AS*0.75, AS/4)
-			spr.drawSnaggedClothing(+(i == 2), ratios[i], {...nPos,scale})
+			spr.drawSnaggedClothing(+(i == 2), ratios[i], {x:nPos.x, y:nPos.y, scale})
 			pos.x += AS*1.2 + ((i+1)*GAP)
 		}
 	}
 	{// Stake and Scrap
 		const pos = vec2(AS*6.9, AS-TS/2)
-		spr.drawSnaggedStake({scale,...pos,isRipped:true})
+		spr.drawSnaggedStake({x:pos.x, y:pos.y, scale, isRipped:true})
 	}
 	draw(ofst(4.00),  0, {isRipped: true,orient:U})
 	draw(ofst(5.00),  0, {isRipped: true,orient:Dazed})
