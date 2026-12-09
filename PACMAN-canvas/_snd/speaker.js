@@ -1,11 +1,16 @@
-﻿export class SpeakerRenderer {
+﻿const WaveCurves = /**@type {const}*/([
+	// x, rX, rY, start,   end
+	[0.0, 12, 14, -PI/2.6, PI/2.6],
+	[4.5, 25, 25, -PI/2.9, PI/2.9],
+	[8.5, 37, 40, -PI/3.3, PI/3.3],
+])
+export class SpeakerRenderer {
 	/** @readonly */ctx
 	/** @readonly */color
-	/**
-	 * @param {Ctx2D}    ctx
-	 * @param {CvsStyle} color
-	 */
-	constructor(ctx, color='#FFF') {
+	constructor(
+	 /**@type {Ctx2D}*/   ctx,
+	 /**@type {CvsStyle}*/color='#FFF'
+	) {
 		this.ctx   = ctx
 		this.color = color
 	}
@@ -48,11 +53,7 @@
 		ctx.save()
 		ctx.lineCap = 'round'
 		ctx.lineWidth = 8
-		;[
-			[0.0, 12, 14, -PI/2.6, PI/2.6],
-			[4.5, 25, 25, -PI/2.9, PI/2.9],
-			[8.5, 37, 40, -PI/3.3, PI/3.3],
-		].forEach(([x,rX,rY,st,ed], idx)=> {
+		WaveCurves.forEach(([x,rX,rY,st,ed], idx)=> {
 			ctx.save()
 			ctx.setAlpha(step <= idx && vol/10 || 1)
 			ctx.beginPath()
