@@ -148,7 +148,7 @@ export const Maze = freeze({
 	 */
 	getGhostExitTile: ({baseTargetTile:b}, t)=>
 		!Cfg.unrestricted && b.y < 10 && HouseOuter.contains(t)
-			? {x:(t.x>COLS/2 && b.x>COLS/2? 21:6), y:15} : b,
+			? {x:(t.x>COLS/2 && b.x>COLS/2 ? 21:6), y:15} : b,
 
 	/**
 	 * @param  {number} col
