@@ -17,7 +17,7 @@ export default class GhostSubSprite {
 	}
 	drawMendedSeam(animIdx=0) {
 		const {ctx}= this, path = MendedSeamPath
-		const len = animIdx ? path.length-1 : path.length
+		const len = path.length + (animIdx ? -1:0)
 		ctx.lineWidth = 3
 		ctx.strokeStyle = 'white'
 		ctx.newLinePathArray(path, len).stroke()

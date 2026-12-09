@@ -124,9 +124,9 @@ export default class GhostSprite {
 		const {ctx}= this, vx = (LorR == Left ? -1:1)
 		for (let i=0; i<=1; i++) {
 			ctx.beginPath()
-			ctx.ellipse([-16.5*vx, 23*vx][i], -11, 13, 17, 0, 0, PI*2)
+			ctx.ellipse((!i ? -16.5*vx : 23*vx), -11, 13, 17, 0, 0, PI*2)
 			ctx.fill()
-			ctx.fillCircle([-9.5*vx, 29*vx][i], -8, 8, Color.GhostEye)
+			ctx.fillCircle((!i ? -9.5*vx : 29*vx), -8, 8, Color.GhostEye)
 		}
 	}
 	#drawEyesUp(isRipped=false) {
@@ -156,9 +156,10 @@ export default class GhostSprite {
 			ctx.fillRect(+15-size/2, -size*1.5, size, size)
 		}
 		// Mouth
-		ctx.newLinePath(-36,17, -30, 9, -25, 9, -15,17, -11,17, -3,9)
-		ctx.addLinePath( +3, 9, +11,17, +15,17, +25, 9, +30, 9, 36,17)
-		ctx.stroke()
+		ctx.newLinePath(
+			-36,17, -30, 9, -25, 9, -15,17, -11,17, -3, 9,
+			 +3, 9, +11,17, +15,17, +25, 9, +30, 9, 36,17
+		).stroke()
 	}
 }
 
