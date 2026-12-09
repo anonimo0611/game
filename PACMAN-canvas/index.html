@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>PAC-MAN</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" href="res/Atari.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="res/PacfontGood.woff2" crossorigin>
 <link rel="stylesheet" href="styles/ui.css">
@@ -90,13 +90,16 @@
 			<button id="helpBtn" class="popover" value="#helpPanel">How to Play</button>
 		</div>
 		<button id="cfgBtn" class="popover" value="#cfgPanel" title="More configuration">
-			<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M6 8h20M6 16h20M6 24h20"/></svg>
+			<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+				<path d="M6 8h20M6 16h20M6 24h20"/>
+			</svg>
 		</button>
 	</div>
 	<ul id="cfgPanel" class="popover panel" data-caption="Configuration">
 		<li class="volCtrl">
 			<output for="volRngPanel volRngSpeaker">5</output>
-			<label>Volume:<input type="range" id="volRngPanel" class="volRng" value="5" step="1" min="0" max="10" data-links="volRngSpeaker"></label>
+			<label>Volume:<input type="range" id="volRngPanel" class="volRng"
+				value="5" step="1" min="0" max="10" data-links="volRngSpeaker"></label>
 		</li>
 		<li>
 			<output for="speed">1</output>
