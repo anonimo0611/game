@@ -18,8 +18,8 @@
 		ctx.translate(w/2)
 		ctx.scale(w/100, h/100)
 		ctx.fillPolygon(null,
-			[ -7, -35],[-31, -12],[-45, -12],
-			[-45, +12],[-31, +12],[ -7, +35])
+			 -7, -35, -31, -12, -45, -12,
+			-45, +12, -31, +12,  -7, +35)
 		steps == 0
 			? this.#drawMuteCross()
 			: this.#drawWaves(vol, steps)
