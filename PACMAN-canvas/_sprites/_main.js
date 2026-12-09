@@ -28,10 +28,10 @@ function drawGridLines() {
 	Fg.setLineDash([2,2])
 	Fg.beginPath()
 	for (let x=0; x<Cols+0; x++) {
-		Fg.setLinePath([ofst(x), 0], [ofst(x), AS*Rows])
+		Fg.setLinePath(ofst(x), 0, ofst(x), AS*Rows)
 	}
 	for (let y=0; y<Rows+1; y++) {
-		Fg.setLinePath([0, AS*y], [Cols*AS+GAP, AS*y])
+		Fg.setLinePath(0, AS*y, Cols*AS+GAP, AS*y)
 	}
 	Fg.lineWidth   = 2
 	Fg.strokeStyle = '#555'
