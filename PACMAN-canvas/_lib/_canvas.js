@@ -148,35 +148,57 @@ class EnhancedCtx2D extends CanvasRenderingContext2D {
 		return this
 	}
 
-	/** @param {xyTuple[]} path */
-	newLinePath(...path) {
-		this.beginPath()
-		this.setLinePath(...path)
-		return this
-	}
-
-	/** @param {xyTuple[]} path */
-	setLinePath(...path) {
-		path.forEach(([x,y], i)=> {
-			!i ? this.moveTo(x,y)
-			   : this.lineTo(x,y)
-		})
-		return this
-	}
-
-	/** @param {xyTuple[]} path */
-	addLinePath(...path) {
-		path.forEach(([x,y])=> this.lineTo(x,y))
-		return this
+	/**
+	 * @param {EnhancedCtx2D} ctx
+	 * @param {number} start
+	 * @param {ArrayLike<number>} path
+	 */
+	static #drawLines(ctx, start, path, len=path.length) {
+		for (let i=start; i+1<len; i+=2) {
+			const x = path[i]
+			const y = path[i+1]
+			i == start
+				? ctx.moveTo(x,y)
+				: ctx.lineTo(x,y)
+		}
+		return ctx
 	}
 
 	/**
-	 * @param {?CvsStyle} style
-	 * @param {xyTuple[]} path
+	 * @param {ArrayLike<number>} path
+	 * @param {number} [len]
 	 */
-	fillPolygon(style, ...path) {
+	newLinePathArray(path, len=path.length) {
+		this.beginPath()
+		EnhancedCtx2D.#drawLines(this, 0, path, len)
+		return this
+	}
+
+	/** @type {(...coords:number[])=> this} */
+	newLinePath() {
+		this.beginPath()
+		EnhancedCtx2D.#drawLines(this, 0, arguments)
+		return this
+	}
+
+	/** @type {(...coords:number[])=> this} */
+	setLinePath() {
+		EnhancedCtx2D.#drawLines(this, 0, arguments)
+		return this
+	}
+
+	/** @type {(...coords:number[])=> this} */
+	addLinePath() {
+		for (let i=0,args=arguments; i+1<args.length; i+=2)
+			this.lineTo(args[i], args[i+1])
+		return this
+	}
+
+	/** @type {(style:CvsStyle|null, ...coords:number[])=> this} */
+	fillPolygon(style) {
 		this.save()
-		this.newLinePath(...path)
+		this.beginPath()
+		EnhancedCtx2D.#drawLines(this, 1, arguments)
 		this.closePath()
 		style && (this.fillStyle = style)
 		this.fill()

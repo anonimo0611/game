@@ -1,5 +1,4 @@
 'use strict'
-
 class Vec2 {
 	/** @readonly */
 	static Dirs = /**@type {const}*/({
