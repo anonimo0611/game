@@ -122,7 +122,7 @@ export default class GhostSprite {
 	/** @param {Horizontal} LorR */
 	#drawEyesHoriz(LorR) {
 		const {ctx}= this, vx = (LorR == Left ? -1:1)
-		for (const i of [0,1]) {
+		for (let i=0; i<=1; i++) {
 			ctx.beginPath()
 			ctx.ellipse([-16.5*vx, 23*vx][i], -11, 13, 17, 0, 0, PI*2)
 			ctx.fill()
@@ -131,7 +131,7 @@ export default class GhostSprite {
 	}
 	#drawEyesUp(isRipped=false) {
 		const {ctx}= this, color=[Color.GhostEye,'#000'][+isRipped]
-		for (const vx of [-1,+1]) {
+		for (let vx=-1; vx<=1; vx+=2) {
 			ctx.beginPath()
 			ctx.ellipse(19.5*vx, -17, 13, 17, -8*vx*PI/180, -PI/4, -3*PI/4)
 			ctx.fill()
@@ -140,7 +140,7 @@ export default class GhostSprite {
 	}
 	#drawEyesDown() {
 		const {ctx}= this
-		for (const vx of [-1,+1]) {
+		for (let vx=-1; vx<=1; vx+=2) {
 			ctx.beginPath()
 			ctx.ellipse(19*vx, -3, 13, 17, 0, 140*PI/180, 40*PI/180)
 			ctx.fill()
@@ -156,8 +156,8 @@ export default class GhostSprite {
 			ctx.fillRect(+15-size/2, -size*1.5, size, size)
 		}
 		// Mouth
-		ctx.newLinePath([-36,17],[-30, 9],[-25, 9],[-15,17],[-11,17],[-3, 9])
-		ctx.addLinePath([ +3, 9],[+11,17],[+15,17],[+25, 9],[+30, 9],[36,17])
+		ctx.newLinePath(-36,17, -30, 9, -25, 9, -15,17, -11,17, -3,9)
+		ctx.addLinePath( +3, 9, +11,17, +15,17, +25, 9, +30, 9, 36,17)
 		ctx.stroke()
 	}
 }

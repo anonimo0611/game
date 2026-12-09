@@ -56,7 +56,7 @@ class Guzuta extends Ghost {
 	get chasePos() {
 		const {center,pos}= player
 		return Vec2.sqrMag(this,pos) < (TS*GUZUTA_THRESHOLD)**2
-			? Vec2.add(ScatterTiles[this.type], .5).mul(TS) : center
+			? vec2(ScatterTiles[this.type]).add(.5).mul(TS) : center
 	}
 } export const GUZUTA_THRESHOLD = 8
 

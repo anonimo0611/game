@@ -14,7 +14,7 @@ ctx=> {
 		ctx.restore()
 
 		// white shine
-		ctx.newLinePath([1.1,2.9],[2.1,3.9])
+		ctx.newLinePath(1.1,2.9, 2.1,3.9)
 		ctx.lineCap = 'round'
 		ctx.lineWidth = 1.05
 		ctx.strokeStyle = '#FFF'
@@ -44,14 +44,12 @@ ctx=> {
 	ctx.fill()
 	ctx.stroke()
 
-	;[//white spots
-		[-4,-1],[-3,2],[-2, 0],[-1,4],[0, 2],
-		[ 0, 0],[ 2,4],[ 2,-1],[ 3,1],[4,-2]
-	].forEach(([x,y])=> ctx.fillCircle(x,y, .55, '#FFF'))
+	for (const c of Spots.Strwb)
+		ctx.fillCircle(c[0],c[1], .55, '#FFF')
 
 	// green leaf
-	ctx.newLinePath([0,-4],[-3,-4],[0,-4],[-2,-3],[-1,-3],[0,-4])
-	ctx.addLinePath([0,-2],[ 0,-4],[1,-3],[ 2,-3],[ 0,-4],[3,-4])
+	ctx.newLinePath(0,-4, -3,-4, 0,-4, -2,-3, -1,-3, 0,-4)
+	ctx.addLinePath(0,-2,  0,-4, 1,-3,  2,-3,  0,-4, 3,-4)
 	ctx.closePath()
 	ctx.strokeStyle = '#0F0'
 	ctx.stroke()
@@ -132,7 +130,7 @@ ctx=> {
 	ctx.fillCircle(0, 1.7, 5.2, '#7BF331')
 
 	// stem
-	ctx.newLinePath([0,-3],[0,-5])
+	ctx.newLinePath(0,-3, 0,-5)
 	ctx.moveTo(2, -5)
 	ctx.quadraticCurveTo(-3,-5,-3,-6)
 	ctx.strokeStyle = '#69B4AF'
@@ -140,31 +138,29 @@ ctx=> {
 
 	// lines
 	ctx.translate(0, -0.5)
-	ctx.newLinePath([ 0.5,-2.0],[-4.0, 2.2],[0.5, 6.5])
-	ctx.setLinePath([-3.0,-1.0],[-1.0, 1.0])
-	ctx.setLinePath([-1.7, 6.4],[ 2.9, 2.1])
-	ctx.setLinePath([ 1.0, 7.0],[ 3.0, 5.0],[0,2.0],[3.0,-1.0])
-	ctx.setLinePath([ 1.0,-1.0],[ 4.0, 2.0])
+	ctx.newLinePath( 0.5,-2.0, -4.0,2.2, 0.5, 6.5)
+	ctx.setLinePath(-3.0,-1.0, -1.0, 1.0)
+	ctx.setLinePath(-1.7, 6.4,  2.9, 2.1)
+	ctx.setLinePath( 1.0, 7.0,  3.0, 5.0, 0,2.0, 3.0,-1.0)
+	ctx.setLinePath( 1.0,-1.0,  4.0, 2.0)
 	ctx.lineWidth = 0.3
 	ctx.strokeStyle = '#5B8F8C'
 	ctx.stroke()
 
-	;[//white spots
-		[ 0.0,-2.3],[-2,-1.2],[-4, 0.8],[-3.6, 3.2],[1, 0],
-		[-1.3, 2.0],[-1, 4.5],[ 3, 2.5],[ 1.0, 4.5]
-	].forEach(([x,y])=> ctx.fillCircle(x,y, 0.5, '#FFF'))
+	for (const c of Spots.Melon)
+		ctx.fillCircle(c[0],c[1], 0.5, '#FFF')
 },
 //---- Galaxian ----
 ctx=> {
 	ctx.lineWidth = 1.4
 	ctx.setStyle('#F8FF00')
-	for (const scaleX of [1,-1]) {
+	for (let sX=1; sX>=-1; sX-=2) {
 		// body
 		ctx.save()
-		ctx.scale(scaleX, 1)
-		ctx.fillPolygon(null,[0,-2.2],[4.9,-1.5],[4.6,0.2],[1.6,2.3],[0,2.3])
+		ctx.scale(sX, 1)
+		ctx.fillPolygon(null, 0,-2.2, 4.9,-1.5, 4.6,0.2, 1.6,2.3, 0,2.3)
 		// wings
-		ctx.newLinePath([5.3,-3.8],[5.3,0.5],[1.6,3.2])
+		ctx.newLinePath(5.3,-3.8, 5.3,0.5, 1.6,3.2)
 		ctx.lineCap = 'square'
 		ctx.strokeStyle = '#0AF'
 		ctx.stroke()
@@ -176,9 +172,9 @@ ctx=> {
 
 	// arrow head
 	ctx.beginPath()
-	for (const scaleX of [1,-1]) {
-		ctx.scale(scaleX, 1)
-		ctx.setLinePath([0,-5.4],[4.4,-1.4],[1.3,-2])
+	for (let sX=1; sX>=-1; sX-=2) {
+		ctx.scale(sX, 1)
+		ctx.setLinePath(0,-5.4, 4.4,-1.4, 1.3,-2)
 		ctx.quadraticCurveTo(1.2, -2, 1.2, -2)
 		ctx.quadraticCurveTo(0.4, 0.6, 0, 0.6)
 	}
@@ -189,10 +185,10 @@ ctx=> {
 ctx=> {
 	// body
 	ctx.beginPath()
-	for (const vx of [1,-1]) {
-		ctx.addLinePath([0,-5.8],[1.3*vx,-5.8],[1.5*vx,-5.3])
+	for (let vx=1; vx>=-1; vx-=2) {
+		ctx.addLinePath(0,-5.8, 1.3*vx,-5.8, 1.5*vx,-5.3)
 		ctx.quadraticCurveTo(4.5*vx, -4.2, 4.9*vx, 1.2)
-		ctx.addLinePath([5.5*vx,2.1],[5.5*vx,4.3],[4.9*vx,4.9],[0,4.9])
+		ctx.addLinePath(5.5*vx,2.1, 5.5*vx,4.3, 4.9*vx,4.9, 0,4.9)
 	}
 	ctx.fillStyle = '#F8FF00'
 	ctx.fill()
@@ -217,10 +213,10 @@ ctx=> {
 //---- Key ----
 ctx=> {
 	// metal
-	ctx.newLinePath([-1,-1.5],[-1.0, 5.4],[0,6.4],[1,5.4],[1,2.8])
-	ctx.setLinePath([ 1, 1.8],[ 1.0,-1.5])
-	ctx.setLinePath([ 1, 0.6],[ 2.9, 0.6])
-	ctx.setLinePath([ 1, 3.9],[ 2.9, 3.9])
+	ctx.newLinePath(-1,-1.5, -1.0, 5.4, 0,6.4 , 1,5.4, 1,2.8)
+	ctx.setLinePath( 1, 1.8,  1.0,-1.5)
+	ctx.setLinePath( 1, 0.6,  2.9, 0.6)
+	ctx.setLinePath( 1, 3.9,  2.9, 3.9)
 	ctx.save()
 	ctx.lineCap = 'butt'
 	ctx.strokeStyle = '#FFF'
@@ -240,7 +236,18 @@ ctx=> {
 	ctx.fill('evenodd')
 }
 //---- End array ----
-])
+]),
+
+Spots = /**@type {const}*/({
+	Strwb:[
+		[-4, -1],[-3, 2],[-2,  0],[-1, 4],[0,  2],
+		[+0, +0],[+2, 4],[+2, -1],[+3, 1],[4, -2]
+	],
+	Melon:[
+		[+0.0,-2.3],[-2,-1.2],[-4, 0.8],[-3.6, 3.2],[1, 0],
+		[-1.3, 2.0],[-1,+4.5],[+3, 2.5],[+1.0, 4.5]
+	],
+})
 
 export const LOGIC_SIZE = 15.24
 export const MAX = drawFns.length

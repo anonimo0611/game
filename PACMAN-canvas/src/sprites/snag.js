@@ -22,7 +22,7 @@ export class SnagSprite {
 		if (isRipped) { // Scrap of cloth
 			const s = sw*0.8
 			ctx.translate(sw, 0)
-			ctx.fillPolygon(AKA_COLOR, [0,-s],[0,-sh],[-TS,0],[-s,0],[-s,-s])
+			ctx.fillPolygon(AKA_COLOR, 0,-s, 0,-sh, -TS,0, -s,0, -s,-s)
 		}
 		ctx.restore()
 	}
@@ -43,7 +43,7 @@ export class SnagSprite {
 		ctx.beginPath()
 		ctx.moveTo(-11, -20)
 		ctx.quadraticCurveTo(v1, 9, v2, 9)
-		ctx.addLinePath([v2,42],[ls,42],[ls,20],[-11,20])
+		ctx.addLinePath(v2,42, ls,42, ls,20, -11,20)
 		ctx.fillStyle = AKA_COLOR
 		ctx.fill()
 		ctx.restore()

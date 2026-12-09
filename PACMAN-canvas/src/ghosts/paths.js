@@ -87,7 +87,7 @@ export class Paths {
 				Fg.save()
 				Fg.translate(curr)
 				Fg.rotate(Dir.Rotation[dir])
-				Fg.setLinePath([-TS/2,-TS/2],[0,0],[-TS/2,TS/2])
+				Fg.setLinePath(-TS/2,-TS/2, 0,0, -TS/2,TS/2)
 				Fg.restore()
 			}
 		}

@@ -101,7 +101,7 @@ export class Ghost extends Actor {
 		case 'Idle':     return this.#idleInHouse(this)
 		case 'GoingOut': return this.#goingOut(this)
 		case 'Entering': return this.#enteringToHome(this)
-		default: this.#moveSteps(this.speed+.5|0)
+		default: this.#move(this)
 		}
 	}
 	#idleInHouse({orient,center:{y:cy}}=this) {
@@ -162,18 +162,12 @@ export class Ghost extends Actor {
 			: this.state.setIdle()
 		!Timer.frozen && Sound.onGhostReturned()
 	}
-	#moveSteps(steps=1) {
-		for (let i=0; i<steps; i++) {
-			this.#tickMove(this.speed/steps)
-			if (this.passedTileCenter
-			 && this.#updateDir())   break
-			if (this.collidesWith()) break
-		}
-	}
-	#tickMove(spd=this.speed) {
-		!Maze.House.arrived(this, spd)
-			? this.setNextPos(spd)
+	#move({speed}=this) {
+		if (this.collidesWith()) return
+		!Maze.House.arrived(this, speed)
+			? this.setNextPos(speed)
 			: this.#enterHouse()
+		this.passedTileCenter && this.#updateDir()
 	}
 	/** @return {boolean} Whether the ghost has turned a corner. */
 	#updateDir() {
