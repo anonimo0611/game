@@ -4,8 +4,13 @@ export class Rect {
 	/** @readonly */w
 	/** @readonly */h
 	/** @readonly */vals
-	/** @param {RectData} vals */
-	constructor({x,y,w,h}) {
+	/**
+	 * @param {number} x
+	 * @param {number} y
+	 * @param {number} w
+	 * @param {number} h
+	 */
+	constructor(x,y,w,h) {
 		this.x = x
 		this.y = y
 		this.w = w
