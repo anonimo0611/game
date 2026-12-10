@@ -108,7 +108,7 @@ class Vec2 {
 	}
 	get vals()       {return /**@type {xyTuple}*/([this.x, this.y])}
 	get hyphenated() {return /**@type {const}*/(`${this.x}-${this.y}`)}
-	get fixed()      {return freeze({x:this.x, y:this.y, vals:freeze(this.vals)})}
+	get fixed()      {return /**@type {Pos}*/(this)}
 	get inverse()    {return this.clone.mul(-1)}
 	get sqrMag()     {return this.x**2 + this.y**2}
 	get magnitude()  {return sqrt(this.sqrMag)}
