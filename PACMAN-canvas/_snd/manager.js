@@ -61,7 +61,7 @@ export class SoundMgr {
 
 	/**
 	 * @param {boolean} enable
-	 * @param {S[]} ids
+	 * @param {...S} ids
 	 */
 	pause(enable, ...ids) {
 		if (this.disabled) return
@@ -81,7 +81,7 @@ export class SoundMgr {
 		this.#instance[id].play(this.#mergeOpts(id,opts))
 	}
 
-	/** @param {S[]} ids */
+	/** @param {...S} ids */
 	stop(...ids) {
 		if (this.disabled) return this
 		ids.length == 0 && SoundJS.stop()
