@@ -16,7 +16,7 @@ Btns   = freeze({
 //---- Custom menus ----
 
 export const Menu = freeze({
-	Level:  new Menus.DorpDown('LevelMenu'),
+	Level:  new Menus.DropDown('LevelMenu'),
 	Extend: new Menus.Slide('ExtendMenu'),
 })
 {// Create a SpriteSheet for Level menu icons
