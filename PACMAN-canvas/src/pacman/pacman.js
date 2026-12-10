@@ -30,7 +30,7 @@ class Player extends PacMan {
 	#eatingSoundToggle   = 1
 	#timeSinceLastEating = 0
 
-	/** @readonly @private */
+	/** @private @readonly */
 	mover = createMover(this)
 
 	/** @readonly */
