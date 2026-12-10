@@ -150,55 +150,54 @@ class EnhancedCtx2D extends CanvasRenderingContext2D {
 
 	/**
 	 * @param {EnhancedCtx2D} ctx
-	 * @param {number} start
-	 * @param {ArrayLike<number>} path
+	 * @param {readonly number[]} path
 	 */
-	static #drawLines(ctx, start, path, len=path.length) {
-		for (let i=start; i+1<len; i+=2) {
-			const x = path[i]
-			const y = path[i+1]
-			i == start
-				? ctx.moveTo(x,y)
-				: ctx.lineTo(x,y)
-		}
+	static #drawLines(ctx, path, len=path.length) {
+		if (len < 2) return ctx
+		ctx.moveTo(path[0], path[1])
+		for (let i=2; i+1 < len; i+=2)
+			ctx.lineTo(path[i], path[i+1])
 		return ctx
 	}
 
 	/**
-	 * @param {ArrayLike<number>} path
+	 * @param {readonly number[]} path
 	 * @param {number} [len]
 	 */
 	newLinePathArray(path, len=path.length) {
 		this.beginPath()
-		EnhancedCtx2D.#drawLines(this, 0, path, len)
+		EnhancedCtx2D.#drawLines(this, path, len)
 		return this
 	}
 
-	/** @type {(...coords:number[])=> this} */
-	newLinePath() {
+	/** @param {...number} coords */
+	newLinePath(...coords) {
 		this.beginPath()
-		EnhancedCtx2D.#drawLines(this, 0, arguments)
+		EnhancedCtx2D.#drawLines(this, coords)
 		return this
 	}
 
-	/** @type {(...coords:number[])=> this} */
-	setLinePath() {
-		EnhancedCtx2D.#drawLines(this, 0, arguments)
+	/** @param {...number} coords */
+	setLinePath(...coords) {
+		EnhancedCtx2D.#drawLines(this, coords)
 		return this
 	}
 
-	/** @type {(...coords:number[])=> this} */
-	addLinePath() {
-		for (let i=0,args=arguments; i+1<args.length; i+=2)
-			this.lineTo(args[i], args[i+1])
+	/** @param {...number} coords */
+	addLinePath(...coords) {
+		for (let i=0; i+1<coords.length; i+=2)
+			this.lineTo(coords[i], coords[i+1])
 		return this
 	}
 
-	/** @type {(style:CvsStyle|null, ...coords:number[])=> this} */
-	fillPolygon(style) {
+	/**
+	 * @param {?CvsStyle} style
+	 * @param  {...number} coords
+	 */
+	fillPolygon(style, ...coords) {
 		this.save()
 		this.beginPath()
-		EnhancedCtx2D.#drawLines(this, 1, arguments)
+		EnhancedCtx2D.#drawLines(this, coords)
 		this.closePath()
 		style && (this.fillStyle = style)
 		this.fill()
