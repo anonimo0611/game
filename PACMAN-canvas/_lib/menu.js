@@ -75,8 +75,8 @@ export class DropDown extends Menu {
 					this.close()
 			})
 		$(this.root)
-			.on('click',  ()=> this.toggle())
 			.on('keydown', e=> this.#onKeydown(e))
+			.on('pointerdown', ()=> this.toggle())
 			.css('width',`${this.menu.offsetWidth}px`)
 
 		this.close()
