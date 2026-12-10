@@ -129,7 +129,7 @@ const Timer = {
 		return this
 	},
 
-	/** @param {TimerSeq[]} seq */
+	/** @param {...TimerSeq} seq */
 	sequence(...seq) {
 		if (seq.length == 0) return
 		let idx = 0
