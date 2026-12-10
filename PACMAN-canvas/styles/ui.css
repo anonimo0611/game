@@ -110,7 +110,7 @@ custom-menu{
 custom-menu[type=dropdown]{
 	--caret-size:1.1em;
 	position:relative;
-	cm-current{display:inline-block;padding:.1em .2em;box-sizing:border-box}
+	cm-current{padding:.1em .2em;box-sizing:border-box;display:block}
 	cm-current,cm-list{font-size:1rem}
 	cm-current::after{
 		--size:calc(var(--caret-size)/3);
