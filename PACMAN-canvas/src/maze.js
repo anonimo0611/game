@@ -72,7 +72,7 @@ HouseOuter = new Rect(14-5, 15-3, 10, 7)
 }
 
 class House {
-	EntryTile = freeze({x:13, y:12})
+	EntryTile = vec2(13, 12).fixed
 	MID_Y = (this.EntryTile.y+3.5)*TS
 
 	/** @param {Tile} t */
@@ -148,7 +148,7 @@ export const Maze = freeze({
 	 */
 	getGhostExitTile: ({baseTargetTile:b}, t)=>
 		!Cfg.unrestricted && b.y < 10 && HouseOuter.contains(t)
-			? {x:(t.x>COLS/2 && b.x>COLS/2 ? 21:6), y:15} : b,
+			? vec2((t.x>COLS/2 && b.x>COLS/2 ? 21:6), 15) : b,
 
 	/**
 	 * @param  {number} col
