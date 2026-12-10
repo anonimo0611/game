@@ -13,7 +13,7 @@ export class SnagSprite {
 	/** Renders the stake bottom-aligned to the given y-coord. */
 	drawSnaggedStake({scale=1,x=STAKE_X,y=0,isRipped=false}={}) {
 		/** Adjust for the gap between the sprite bottom and the ground. */
-		const ofstY = -TS*0.1, {ctx}= this, [sw,sh]= StakeSize.vals
+		const ofstY = -TS*0.1, {ctx}= this, {x:sw,y:sh}= StakeSize
 		ctx.save()
 		ctx.translate(x, y)
 		ctx.scale(scale)
