@@ -36,7 +36,7 @@ export class AState {
 	get current() {return this.#curr}
 	get last()    {return this.#last}
 
-	/** @param {S[]} states */
+	/** @param {...S} states */
 	is(...states) {
 		return states.includes(this.current)
 	}
