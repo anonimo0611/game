@@ -27,6 +27,7 @@ class Menu {
 		this.items  = items
 		this.$label = $(root).closest('label')
 		this.defaultIndex = this.index
+		this.root.tabIndex = 0
 		bindMethod(this,'reset')
 		items.forEach(i=> $(i).css('--val', i.val))
 		$(this.root).closest('form').on({reset:this.reset})
@@ -57,31 +58,28 @@ class Menu {
 	}
 }
 
-export class DorpDown extends Menu {
+export class DropDown extends Menu {
 	/** @private @readonly */current
 	constructor(/**@type {string}*/id) {
 		super(id,'dropdown')
-		this.current = $('<output>').prependTo(this.root)[0]
+		this.current = $('<cm-current>').prependTo(this.root)[0]
 		this.items.forEach((li,i)=> {
-			li.onclick = ()=> this.select(i)
-			this.current.focus()
+			li.onpointerdown = e=> {
+				e.stopPropagation()
+				this.select(i)
+			}
 		})
 		$('body')
 			.on('pointerdown', e=> {
-				!this.root.contains(e.target) && this.close()
+				if (!$(e.target).closest(this.root).length)
+					this.close()
 			})
-		$(this.$label)
-			.on('pointerdown', e=> {
-				e.preventDefault()
-				this.current.focus()
-			})
-		$(this.current)
+		$(this.root)
+			.on('click',  ()=> this.toggle())
 			.on('keydown', e=> this.#onKeydown(e))
-			.on('pointerdown', ()=> this.toggle())
 			.css('width',`${this.menu.offsetWidth}px`)
 
 		this.close()
-		this.current.tabIndex = 0
 		this.select(this.index)
 	}
 	close()  {$(this.menu).hide()}
@@ -134,9 +132,7 @@ export class Slide extends Menu {
 		$(this.#BtnSet[L]).on('click',()=> {this.#select(L)})
 		$(this.#BtnSet[R]).on('click',()=> {this.#select(R)})
 		$(wrap).onWheel(e=>{this.#select(e.deltaY>0 ? L:R)})
-		$(wrap).on('pointerdown', e=>{e.preventDefault(),root.focus()})
 		$(root).on('keydown', e=>{this.#select(Dir.from(e))})
-		root.tabIndex = 0
 		this.#setWidth(this.#BtnSet[L].offsetWidth*2)
 		this.select(this.index)
 	}
@@ -159,6 +155,7 @@ export class Slide extends Menu {
 }
 
 class CustomMenu extends HTMLElement{
+	static formAssociated = true
 	get type()  {return 'menu'}
 }
 class MenuItem extends HTMLElement{
