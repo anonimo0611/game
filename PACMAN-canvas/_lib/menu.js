@@ -131,8 +131,8 @@ export class Slide extends Menu {
 		})
 		$(this.#BtnSet[L]).on('click',()=> {this.#select(L)})
 		$(this.#BtnSet[R]).on('click',()=> {this.#select(R)})
-		$(wrap).onWheel(e=>{this.#select(e.deltaY>0 ? L:R)})
-		$(root).on('keydown', e=>{this.#select(Dir.from(e))})
+		$(wrap).onWheel(e=> {this.#select(e.deltaY>0 ? L:R)})
+		$(root).on('keydown', e=> {this.#select(Dir.from(e))})
 		this.#setWidth(this.#BtnSet[L].offsetWidth*2)
 		this.select(this.index)
 	}
