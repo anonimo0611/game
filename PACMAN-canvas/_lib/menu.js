@@ -1,12 +1,12 @@
 import {Dir,U,L,R} from './direction.js'
 
 class Menu {
-	/** @readonly  */root
-	/** @readonly  */size
-	/** @readonly  */defaultIndex
-	/** @protected */menu
-	/** @protected */items
-	/** @protected */$label
+	/** @readonly */root
+	/** @readonly */size
+	/** @readonly */defaultIndex
+	/** @protected @readonly */menu
+	/** @protected @readonly */items
+	/** @protected @readonly */$label
 
 	/**
 	 * @protected
