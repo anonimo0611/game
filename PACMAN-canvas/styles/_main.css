@@ -19,7 +19,6 @@ svg{fill:#FFF;pointer-events:none}
 
 #container{
 	background:#000;position:relative;
-	transform-style:preserve-3d;
 	backface-visibility:hidden;
 	transform-origin:center;visibility:hidden;opacity:0;will-change:scale opacity;
 }
@@ -116,7 +115,7 @@ html.ctrl-settled.sound-settled{
 .popover.panel {
 	top:var(--height);left:unset;right:0;
 	table{border-collapse:collapse}
-	caption,dt,&[data-caption]::before{
+	dt,caption,&[data-caption]::before{
 		text-align:center;color:#FF3;
 		font:small-caps bold .9rem/1 sans-serif;margin:.2em 0 .2em .4rem;padding:0
 	}
@@ -160,10 +159,10 @@ html.ctrl-settled.sound-settled{
 	--t:calc(1rem * var(--scale));
 	--width:calc(var(--t)*8);
 	text-transform:uppercase;margin-left:0;
-	output,cm-item{font:.8rem/1 sans-serif;display:flex;gap:.2em;align-items:center}
-	output{padding-top:.1rem;padding-bottom:.0rem}
+	cm-current,cm-item{font:.8rem/1 sans-serif;display:flex;gap:.2em;align-items:center}
+	cm-current{padding-top:.1rem;padding-bottom:.0rem}
 	cm-item{line-height:1;padding-top:0;padding-bottom:0}
-	output::before,
+	cm-current::before,
 	cm-item::before{
 		--x:calc(-1*var(--t)*var(--val,0));
 		--size:var(--width) var(--t);
