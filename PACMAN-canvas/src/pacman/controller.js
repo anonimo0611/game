@@ -62,14 +62,12 @@ export function createMover(actor) {
 		actor.setNextPos(step)
 
 		// Set the tile speed
-		if (actor.justArrivedAtTile(step)) {
+		if (actor.justArrivedAtTile(step))
 			_speed = getSpeed()
-		}
 
 		// Turn around
-		if (actor.dir == actor.revOrient) {
+		if (actor.dir == actor.revOrient)
 			actor.alignDir()
-		}
 
 		// Finish cornering
 		if (turning && actor.passedTileCenter) {
