@@ -58,21 +58,21 @@ export const Targets = new class TargetVisualizer {
 	/** @param {Ghost}  g */
 	#auxLines(g, ofst=TS*2) {
 		const {center:{x,y},dir,inTunSide}= player
-		const fwd  = player.forward(dir, ofst)
-		const ofs  = player.offsetTarget(ofst)
+		const {x:fx,y:fy}= player.forward(dir, ofst)
+		const {x:ox,y:oy}= player.offsetTarget(ofst)
 		Fg.lineWidth = TS*0.2
 		if (g.is(GhostType.Pinky) && !inTunSide
 		 || g.is(GhostType.Aosuke)) {
 			dir != DirU
-				? Fg.newLinePath(x,y, fwd.x,fwd.y)
-				: Fg.newLinePath(x,y, ofs.x,ofs.y)
+				? Fg.newLinePath(x,y, fx,fy)
+				: Fg.newLinePath(x,y, ox,oy)
 			Fg.stroke()
 		}
 		if (g.is(GhostType.Aosuke)) {
-			const pos = g.chasePos
-			const aka = Ghosts.of(GhostType.Akabei).center
-			Fg.newLinePath(aka.x,aka.y, ofs.x,ofs.y, pos.x,pos.y).stroke()
-			Fg.fillCircle(ofs.x,ofs.y, TS*0.26|0)
+			const {x,y}= g.chasePos
+			const {x:ax,y:ay}= Ghosts.of(GhostType.Akabei).center
+			Fg.newLinePath(ax,ay, ox,oy, x,y).stroke()
+			Fg.fillCircle(ox,oy, TS*0.26|0)
 		}
 	}
 
