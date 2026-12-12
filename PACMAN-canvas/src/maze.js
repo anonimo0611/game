@@ -48,8 +48,8 @@ D__________________________C\
 DOT_RADIUS = TS/9,
 POW_RADIUS = TS/2,
 DotSymbols = new Set([...'.O']),
-HouseInner = new Rect(14-4, 15-2,  8, 5),
-HouseOuter = new Rect(14-5, 15-3, 10, 7)
+HouseInner = new Rect(14-4, 15-2,  8, 5).freeze(),
+HouseOuter = new Rect(14-5, 15-3, 10, 7).freeze()
 
 ;{//Map and dot initialization block
 	MapArr.forEach((s,i)=> {

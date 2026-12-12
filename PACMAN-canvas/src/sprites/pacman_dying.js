@@ -67,8 +67,8 @@ export class Dying {
 		ctx.setAlpha(this.#fadeOut?.alpha)
 		for (let i=0; i<steps; i++) {
 			const theta = (i*PI*2)/steps
-			const inner = getPointOnCircle(theta, this.#innerR).pos
-			const outer = getPointOnCircle(theta, this.#outerR).pos
+			const inner = getPointOnCircle(theta, this.#innerR)
+			const outer = getPointOnCircle(theta, this.#outerR)
 			ctx.newLinePath(
 				inner.x, inner.y,
 				outer.x, outer.y

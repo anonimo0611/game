@@ -34,7 +34,6 @@ export class Ghost extends Actor {
 		this.type  = type
 		this.init  = freeze({align,x:col*TS})
 		this.state = Sys.createState(this)
-		bindMethod(this,'leaveHouse')
 		$(this).on({
 		 [Events.Ready]:    ()=> this.fadeIn(),
 		 [Events.RoundEnds]:()=> this.fadeOut(),
@@ -225,7 +224,6 @@ export class Ghost extends Actor {
 		PtsMgr.set({pts:Sys.Points, frozen:true, ...pos, cb})
 	}
 	#frighten(isOn=true) {
-		assertOf('boolean',isOn)
 		!this.isEscaping && (this.#frightened=isOn)
 	}
 	#startEscaping() {

@@ -41,21 +41,6 @@ Grid.stroke()
 $win.on('resize', ()=> {
 	const w = innerWidth /Form.offsetWidth*.98
 	const h = innerHeight/Form.offsetHeight
-	Form.style.scale = `${min(min(w,h), 1)}`
+	Form.style.zoom = `${min(min(w,h), 1)}`
 })
 .trigger('resize')
-
-//---- Pop over ----
-
-$('body').on('keydown pointerdown', e=> {
-	if (e.key == 'Escape'
-	|| !e.target.closest('.popover'))
-		$('.popover').removeClass('opened')
-})
-$('button.popover').on('keydown pointerdown', e=> {
-	if (e.key && !isActionKey(e)) return
-	const btn = reqButton(e.currentTarget)
-	const opn = $(btn).hasClass('opened')
-	$('.popover.opened') .removeClass('opened')
-	$(btn).add(btn.value).toggleClass('opened',!opn)
-})

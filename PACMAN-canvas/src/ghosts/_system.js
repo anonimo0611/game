@@ -207,16 +207,16 @@ export const DotCounter = function() {
 		!Game.pacDied && pCounters.fill(0)
 		gCounter = Game.pacDied? 0:-1
 	}
-	/** @param {Ghost} ghost */
-	function releaseIfReady({type,leaveHouse}) {
-		const idx = min(Game.level, 3)
+	/** @param {Ghost} g */
+	function releaseIfReady(g) {
+		const tbl = LimitTbl[g.type-1]
 		player.timeSinceLastEating >= (Game.level<=4 ? 4e3:3e3)
 			? preferred()?.leaveHouse()
 			: (!Game.pacDied || gCounter < 0)
-				? pCounters[type] >= LimitTbl[type-1][idx]
-					&& leaveHouse()
-				: gCounter == LimitTbl[type-1][0]
-					&& leaveHouse(true) && (gCounter = -1)
+				? pCounters[g.type] >= tbl[min(Game.level,3)]
+					&& g.leaveHouse()
+				: gCounter == tbl[0]
+					&& g.leaveHouse(true) && (gCounter = -1)
 	}
 	onPlayerDotEaten(()=> {
 		Game.pacDied && gCounter >= 0
