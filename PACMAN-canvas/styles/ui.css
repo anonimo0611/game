@@ -37,7 +37,7 @@ dialog[open],dialog::backdrop{opacity:1}
 @starting-style{dialog[open],dialog::backdrop{opacity:0}}
 
 [popover]{
-	white-space:nowrap;color:#FFF;background:rgba(0 0 38/.85);font-size:80%;
+	/*white-space:nowrap;*/color:#FFF;background:rgba(0 0 38/.85);font-size:80%;
 	margin:0;padding:0 .2em .3em;border:solid .15em #444;
 	border-radius:.3rem;position:absolute;z-index:100;
 }
@@ -157,4 +157,4 @@ custom-menu[type=slidemenu]{
 label,th{color:var(--color-label)}
 label:hover{color:var(--color-label-hover)!important}
 tr:hover td,label:hover[tabindex="0"]{background:var(--bgcolor-hilight)}
-tr:hover th,label:focus-within,cb-wrap:has(input:focus)+label{color:var(--color-label-hover)!important}
+tr:hover th,label:focus-within{color:var(--color-label-hover)!important}
