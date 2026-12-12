@@ -83,6 +83,7 @@ input[type=checkbox]{
 			width:.55em;height:.40em;box-sizing:border-box;translate:0 -0.1em;rotate:-45deg}
 	}
 }
+
 input[type=range]{
 	--thumb-size:0.55rem;
 	--per:var(--ratio,100%);
@@ -90,8 +91,14 @@ input[type=range]{
 	--active:#0EF;
 	appearance:none;accent-color:var(--accent);border:none;outline:none;height:.2em;
 	background:linear-gradient(90deg,var(--accent) var(--per),#777 var(--per));
-	&::-moz-range-thumb{appearance:none;background:#FFF;border:none;border-radius:50%;width:var(--thumb-size);height:var(--thumb-size)}
-	&::-webkit-slider-thumb{appearance:none;background:#FFF;border-radius:50%;width:var(--thumb-size);height:var(--thumb-size)}
+	&::-moz-range-thumb{
+		appearance:none;background:#FFF;border:none;border-radius:50%;
+		width:var(--thumb-size);height:var(--thumb-size)
+	}
+	&::-webkit-slider-thumb{
+		appearance:none;background:#FFF;border-radius:50%;
+		width:var(--thumb-size);height:var(--thumb-size)
+	}
 	&:hover {
 		&::-moz-range-thumb{background:var(--accent)}
 		&::-webkit-slider-thumb{background:var(--accent)}

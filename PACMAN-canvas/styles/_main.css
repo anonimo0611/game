@@ -9,34 +9,10 @@ html{
 		body:not([data-state=Title]) #container{cursor:none}
 	}
 }
+
 body{
 	color:#FFF;background:#1B1B1C;font:1rem/1 var(--ff);
 	display:grid;place-content:center;color-scheme:dark
-}
-#cfg *,[popover] *{font-family:inherit !important}
-div,dl,dt,dd,ul,menu,li,th,td,form,input,output{margin:0;padding:0;list-style-type:none}
-svg{fill:#FFF;pointer-events:none}
-
-#container{
-	background:#000;position:relative;
-	backface-visibility:hidden;
-	transform-origin:center;visibility:hidden;opacity:0;will-change:scale opacity;
-}
-#debug{
-	white-space:pre;position:fixed;top:.5em;left:.5em
-}
-#board{
-	pointer-events:none;margin-top:0.5em;
-	width: calc(var(--t)*var(--cols));
-	height:calc(var(--t)*var(--rows));
-	canvas{
-		backface-visibility:hidden;
-		position:absolute;
-		&#board_bg  {z-index:1}
-		&#board_grid{z-index:2;&[data-show=false]{visibility:hidden}}
-		&#board_main{z-index:3}
-		&#board_hud {z-index:4}
-	}
 }
 
 header{
@@ -55,6 +31,18 @@ header{
 	}
 }
 
+div,dl,dt,dd,ul,menu,li,th,td,form,input,output{margin:0;padding:0;list-style-type:none}
+svg{fill:#FFF;pointer-events:none}
+
+#container{
+	background:#000;position:relative;backface-visibility:hidden;
+	transform-origin:center;visibility:hidden;opacity:0;will-change:scale opacity;
+}
+
+#debug{
+	white-space:pre;position:fixed;top:.5em;left:.5em
+}
+
 #volume{
 	--size:1.4rem;
 	--thumb-size:0.4rem;
@@ -68,12 +56,25 @@ header{
 		left:calc(var(--thumb-size)/2);top:var(--size);width:var(--size);
 		height:.17em;rotate:-90deg;transform-origin:0 50%;opacity:0;will-change:opacity
 	}
-	input:focus,&:hover input{z-index:1;opacity:1}
 	&:hover input{transition:all .2s .4s}
+	input:focus, &:hover input{z-index:1;opacity:1}
+}
+
+#board{
+	pointer-events:none;margin-top:0.5em;
+	width: calc(var(--t)*var(--cols));
+	height:calc(var(--t)*var(--rows));
+	canvas{
+		backface-visibility:hidden;
+		position:absolute;
+		&#board_bg  {z-index:1}
+		&#board_grid{z-index:2;&[data-show=false]{visibility:hidden}}
+		&#board_main{z-index:3}
+		&#board_hud {z-index:4}
+	}
 }
 
 #titleScr{
-	--height:3.2rem;
 	background:#000B;border:red .1em;border-style:solid none;
 	width:100%;position:absolute;z-index:100;top:calc(var(--t)*6.9);
 	#startBtn{
@@ -82,34 +83,9 @@ header{
 	}
 }
 
-[popover]{
-	position-anchor:--cfg-anchor;
-	inset:auto;display:block;
-	top:anchor(bottom);right:anchor(right);
-	table{border-collapse:collapse}
-	dt,caption,&[data-caption]::before{
-		text-align:center;color:#FF3;
-		font:small-caps .85rem/1 var(--ff);margin:.2em 0 .2em .4rem;padding:0
-	}
-	&[data-caption]::before{content:attr(data-caption);display:block}
-	> li,th,td,dd{font:.78rem/1 var(--ff);padding:.1rem 0}
-	th,td{text-align:center;vertical-align:middle;font-weight:normal;padding:.15em .2em}
-}
-
-body:not([data-state=Title]) #titleScr,
-body:is([data-state=Attract],[data-state=Cutscene])
-:is(header,canvas:not(#board_main,#board_grid)){
-	visibility:hidden
-}
-
-html.ctrl-settled.sound-settled{
-	#container{visibility:visible;opacity:1}
-	[popover]:not(:popover-open){display:none}
-}
-
 #cfg{
 	anchor-name:--cfg-anchor;
-	height:var(--height);display:flex;gap:.4em;justify-content:center;align-items:center;
+	height:3.2rem;display:flex;gap:.4em;justify-content:center;align-items:center;
 	.checkboxes,.buttons {
 		height:100%;display:flex;gap:.15em;flex-direction:column;justify-content:center;
 		label {
@@ -177,4 +153,30 @@ html.ctrl-settled.sound-settled{
 }
 #ExtendMenu{
 	font-size:1em;scale:.9;translate:0 -.1em
+}
+
+[popover]{
+	inset:auto;display:block;
+	position-anchor:--cfg-anchor;
+	top:anchor(bottom);right:anchor(right);
+	table{border-collapse:collapse}
+	dt,caption,&[data-caption]::before{
+		text-align:center;color:#FF3;
+		font:small-caps .85rem/1 var(--ff);margin:.2em 0 .2em .4rem;padding:0
+	}
+	&[data-caption]::before{content:attr(data-caption);display:block}
+	> li,th,td,dd{font:.78rem/1 var(--ff);padding:.1rem 0}
+	th,td{text-align:center;vertical-align:middle;font-weight:normal;padding:.15em .2em}
+}
+
+#confirm *, #cfg *, #cfg [popover] * {font-family:inherit}
+
+body:not([data-state=Title]) #titleScr,
+body:is([data-state=Attract],[data-state=Cutscene])
+:is(header,canvas:not(#board_main,#board_grid)){
+	visibility:hidden
+}
+html.ctrl-settled.sound-settled{
+	#container{visibility:visible;opacity:1}
+	[popover]:not(:popover-open){display:none}
 }
