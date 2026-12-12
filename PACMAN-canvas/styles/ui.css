@@ -29,25 +29,24 @@ dialog{
 dialog,dialog::backdrop{
 	will-change:opacity;opacity:0;
 	transition:
-   opacity var(--delay-ms) ease,
-   display var(--delay-ms) ease allow-discrete,
-   overlay var(--delay-ms) ease allow-discrete;
+	opacity var(--delay-ms) ease,
+	display var(--delay-ms) ease allow-discrete,
+	overlay var(--delay-ms) ease allow-discrete;
 }
 dialog[open],dialog::backdrop{opacity:1}
 @starting-style{dialog[open],dialog::backdrop{opacity:0}}
 
-.popover.panel{
+[popover]{
 	white-space:nowrap;color:#FFF;background:rgba(0 0 38/.85);font-size:80%;
 	margin:0;padding:0 .2em .3em;border:solid .15em #444;
 	border-radius:.3rem;position:absolute;z-index:100;
-	&.opened{display:block}
 }
 
 input,button,
 custom-menu[type=dropdown],
 custom-menu[type=slidemenu]{
 	color:#EEE;font-size:.9em;
-	border:solid .1em var(--color-border);border-radius:.2em;outline:0
+	border:solid .08rem var(--color-border);border-radius:.2em;outline:0
 }
 button,cm-btn[data-disabled=false],
 custom-menu[type=dropdown]{
@@ -69,7 +68,7 @@ button,cm-btn[data-disabled=false] {
 input[type=checkbox]{
 	--active:#C6F;
 	appearance:none;box-sizing:border-box;
-	border:solid .1em transparent;border-radius:.1em;
+	border:solid .08rem transparent;border-radius:.1em;
 	width:.7lh;height:.7lh;position:relative;top:.05em;
 	&:focus{outline-offset:.1em;outline:solid .15em var(--active)}
 	&:not(:checked){
@@ -77,10 +76,10 @@ input[type=checkbox]{
 		&:hover{border-color:#BBB}
 	}
 	&:checked{
-	   display:grid;place-items:center;background:#9CF;
+		display:grid;place-items:center;background:#9CF;
 		&:hover,&:focus{background:var(--active)}
 		&::before{
-			content:'';border:solid #000;border-width:0 0 .1em .1em;
+			content:'';border:solid #000;border-width:0 0 .1rem .1rem;
 			width:.55em;height:.40em;box-sizing:border-box;translate:0 -0.1em;rotate:-45deg}
 	}
 }

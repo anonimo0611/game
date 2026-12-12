@@ -15,7 +15,7 @@
 		}
 	}
 	let   target   = /**@type {?HTMLElement}*/(null)
-	const StateMap = /**@type {Map<HTMLElement,State>}*/(new Map)
+	const StateMap = /**@type {WeakMap<HTMLElement,State>}*/(new WeakMap)
 
 	addEventListener('mousedown', e=> {
 		if (e.target instanceof HTMLElement) {

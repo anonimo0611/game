@@ -1,8 +1,8 @@
-import {DorpDown}  from '@lib/menu.js'
+import {DropDown}  from '@lib/menu.js'
 import GhostSprite from '@src/sprites/ghost.js'
 
 export const Pv = canvas2D('preview').ctx
-export const AnimMenu  = new DorpDown('animMenu')
+export const AnimMenu  = new DropDown('animMenu')
 export const $dirBtns  = $('input[name=orient]')
 export const sizeRng   = reqInput ('#sizeRng')
 export const brightRng = reqInput ('#brightRng')

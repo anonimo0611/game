@@ -82,23 +82,39 @@ header{
 	}
 }
 
+[popover]{
+	position-anchor:--cfg-anchor;
+	inset:auto;display:block;
+	top:anchor(bottom);right:anchor(right);
+	table{border-collapse:collapse}
+	dt,caption,&[data-caption]::before{
+		text-align:center;color:#FF3;
+		font:small-caps bold .9rem/1 sans-serif;margin:.2em 0 .2em .4rem;padding:0
+	}
+	&[data-caption]::before{content:attr(data-caption);display:block}
+	> li,th,td,dd{font:.78rem/1 sans-serif;padding:.1rem 0}
+	th,td{text-align:center;vertical-align:middle;font-weight:normal;padding:.15em .2em}
+}
+
 body:not([data-state=Title]) #titleScr,
 body:is([data-state=Attract],[data-state=Cutscene])
 :is(header,canvas:not(#board_main,#board_grid)){
 	visibility:hidden
 }
+
 html.ctrl-settled.sound-settled{
 	#container{visibility:visible;opacity:1}
-	.popover.panel:not(.opened){display:none}
+	[popover]:not(:popover-open){display:none}
 }
 
 #cfg{
+	anchor-name:--cfg-anchor;
 	height:var(--height);display:flex;gap:.4em;justify-content:center;align-items:center;
 	.checkboxes,.buttons {
 		height:100%;display:flex;gap:.15em;flex-direction:column;justify-content:center;
 		label {
 			font-size:.73rem;display:flex;gap:.3em;align-content:baseline;
-			input{font-size:inherit}
+			input{font-size:inherit;position: relative;top:.2em}
 		}
 		#helpBtn{cursor:help}
 		cb-label{display:inline-block;white-space:nowrap}
@@ -112,17 +128,6 @@ html.ctrl-settled.sound-settled{
 	#cfgBtn{line-height:0;padding:0;width:1.1rem;height:1.1rem}
 }
 
-.popover.panel {
-	top:var(--height);left:unset;right:0;
-	table{border-collapse:collapse}
-	dt,caption,&[data-caption]::before{
-		text-align:center;color:#FF3;
-		font:small-caps bold .9rem/1 sans-serif;margin:.2em 0 .2em .4rem;padding:0
-	}
-	&[data-caption]::before{content:attr(data-caption);display:block}
-	> li,th,td,dd{font:.78rem/1 sans-serif;padding:.1rem 0}
-	th,td{text-align:center;vertical-align:middle;font-weight:normal;padding:.15em .2em}
-}
 #cfgPanel{
 	> li{padding:.15em 0;position:relative;display:flex;align-items:center}
 	> li.noLeft::before,

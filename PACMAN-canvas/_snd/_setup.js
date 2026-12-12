@@ -4,7 +4,7 @@ import {SpeakerRenderer} from './speaker.js'
 const MAX_VOL = 10
 const SETTLED = 'sound-settled'
 
-/** @returns {void} */
+/** @return {void} */
 export function onSettled(succeeded=false) {
 	if ($root.hasClass(SETTLED))
 		return
@@ -40,9 +40,10 @@ export function onSettled(succeeded=false) {
 	function keydown(e) {
 		if (keyRepeated(e) || hasModifierKeys(e))
 			return
-		const isMKey  = e.key.toUpperCase() == 'M'
+		const isMKey  = (e.key.toUpperCase() == 'M')
+		const isEnter = (e.key == '\x20' || e.key == 'Enter')
 		const isRange = $(e.target).hasClass('volRng')
-		if (isMKey || isRange && isActionKey(e)) {
+		if (isMKey || isRange && isEnter) {
 			e.preventDefault(), mute()
 		}
 	}

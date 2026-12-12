@@ -86,16 +86,16 @@
 			<label><input type="checkbox" id="alwaysChase"><cb-label>Always Chase mode</cb-label></label>
 		</div>
 		<div class="buttons">
-			<button id="clearBtn">Clear Score</button>
-			<button id="helpBtn" class="popover" value="#helpPanel">How to Play</button>
+			<button type="button" id="clearBtn">Clear Score</button>
+			<button type="button" id="helpBtn" popovertarget="helpPanel">How to Play</button>
 		</div>
-		<button id="cfgBtn" class="popover" value="#cfgPanel" title="More configuration">
+		<button type="button" id="cfgBtn" popovertarget="cfgPanel" title="More configuration">
 			<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
 				<path d="M6 8h20M6 16h20M6 24h20"/>
 			</svg>
 		</button>
 	</div>
-	<ul id="cfgPanel" class="popover panel" data-caption="Configuration">
+	<ul id="cfgPanel" data-caption="Configuration" popover>
 		<li class="volCtrl">
 			<output for="volRngPanel volRngSpeaker">5</output>
 			<label>Volume:<input type="range" id="volRngPanel" class="volRng"
@@ -142,14 +142,14 @@
 			<label for="unrestricted">Unrestricted ghosts</label>
 		</li>
 		<li id="cfgPanelBtns" class="buttons noLeft">
-			<button class="demo at">Attract Demo</button>
-			<button class="demo cs" value="1">Cutscene 1</button>
-			<button class="demo cs" value="2">Cutscene 2</button>
-			<button class="demo cs" value="3">Cutscene 3</button>
-			<button id="resetBtn">Return to Default</button>
+			<button type="button" class="demo at">Attract Demo</button>
+			<button type="button" class="demo cs" value="1">Cutscene 1</button>
+			<button type="button" class="demo cs" value="2">Cutscene 2</button>
+			<button type="button" class="demo cs" value="3">Cutscene 3</button>
+			<button type="button" id="resetBtn">Return to Default</button>
 		</li>
 	</ul>
-	<div id="helpPanel" class="popover panel">
+	<div id="helpPanel" popover>
 		<table>
 		<caption>Key controls</caption>
 		<tr class="volCtrl">
@@ -190,7 +190,7 @@
 			<dd id="pm_showTargets">Show ghost targets</dd>
 		</dl>
 	</div>
-	<button id="startBtn">PRESS　ARROWS　to　START</button>
+	<button type="button" id="startBtn">PRESS　ARROWS　to　START</button>
 </div>
 
 </form>
