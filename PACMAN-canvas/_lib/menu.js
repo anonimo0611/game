@@ -26,11 +26,10 @@ class Menu {
 		this.menu   = menu
 		this.items  = items
 		this.$label = $(root).closest('label')
-		this.defaultIndex = this.index
 		this.root.tabIndex = 0
-		bindMethod(this,'reset')
-		items.forEach(i=> $(i).css('--val', i.val))
-		$(this.root).closest('form').on({reset:this.reset})
+		this.defaultIndex  = this.index
+		items.forEach(item=> $(item).css('--val', item.val))
+		$(this.root).closest('form').on({reset:()=> this.reset()})
 	}
 	get value()  {return this.selectedItem.val}
 	get index()  {return this.selectedItem.index}

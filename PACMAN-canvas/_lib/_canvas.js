@@ -153,11 +153,10 @@ class EnhancedCtx2D extends CanvasRenderingContext2D {
 	 * @param {readonly number[]} path
 	 */
 	static #drawLines(ctx, path, len=path.length) {
-		if (len < 2) return ctx
-		ctx.moveTo(path[0], path[1])
-		for (let i=2; i+1 < len; i+=2)
-			ctx.lineTo(path[i], path[i+1])
-		return ctx
+		if (len < 2) return
+		for (let i=0; i+1<len; i+=2)
+			!i? ctx.moveTo(path[0], path[1])
+			  : ctx.lineTo(path[i], path[i+1])
 	}
 
 	/**

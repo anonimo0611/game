@@ -1,13 +1,3 @@
-//---- Types ----
-
-type ValueOf<T> = T[keyof T]
-type Maybe<T> = T | undefined
-interface PrimitiveMap {
-    string:  string;
-    number:  number;
-    boolean: boolean;
-}
-
 //---- Dictionary ----
 
 type Scene = {update():void, draw():void}

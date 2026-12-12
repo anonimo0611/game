@@ -1,9 +1,5 @@
 export class Rect {
-	/** @readonly */x
-	/** @readonly */y
-	/** @readonly */w
-	/** @readonly */h
-	/** @readonly */vals
+	x; y; w; h;
 	/**
 	 * @param {number} x
 	 * @param {number} y
@@ -15,7 +11,6 @@ export class Rect {
 		this.y = y
 		this.w = w
 		this.h = h
-		this.vals = /**@type {RectTuple}*/([x,y,w,h])
 	}
 	/** @param {Pos} pos */
 	contains(pos) {
@@ -23,5 +18,12 @@ export class Rect {
 			(pos.x >= this.x && pos.x < this.x+this.w) &&
 			(pos.y >= this.y && pos.y < this.y+this.h)
 		)
+	}
+	get vals() {
+		return /**@type {RectTuple}*/(
+			[this.x, this.y, this.w, this.h])
+	}
+	freeze() {
+		return freeze(this)
 	}
 }

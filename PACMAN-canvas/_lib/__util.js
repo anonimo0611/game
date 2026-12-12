@@ -10,18 +10,6 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
 */const readOnly = obj=>
 	/**@type {Readonly<O>}*/(obj)
 
-/**
- @template {object}  T
- @template {keyof T} K
- @param {T} obj
- @param {K} name
-*/const bindMethod = (obj,name)=> {
-	const method = obj[name]
-	if (typeof method != 'function')
-		throw TypeError(`The specified name '${String(name)}' is not a method.`)
-	obj[name] = method.bind(obj)
-}
-
 //---- Object ------
 
 /**
@@ -56,39 +44,12 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
 /**
  @param {KeyboardEventLike} e
 */const keyRepeated = e=>
-	getNativeKeyEvent(e)?.repeat || false
-
-/**
- @param {KeyboardEventLike|JQEvent} e
-*/const isActionKey = e=>
-	(e.key == '\x20' || e.key == 'Enter')
+	!!(e instanceof KeyboardEvent? e : e.originalEvent)?.repeat
 
 /**
  @param {KeyboardEventLike} e
 */const hasModifierKeys = e=>
 	(e.ctrlKey || e.metaKey || e.altKey || e.shiftKey)
-
-/**
- @param {KeyboardEventLike} e
-*/const getNativeKeyEvent = e=>
-	(e instanceof KeyboardEvent)
-		? e :(e.originalEvent instanceof KeyboardEvent)
-			? e.originalEvent : null
-
-//---- Assertion ------
-
-/**
- @template {keyof PrimitiveMap} T
- @param {T} type
- @param {unknown} v
-*/const assertOf = (type, v)=> {
-	if (typeof(v) == type && !Number.isNaN(v))
-		return /**@type {PrimitiveMap[T]}*/(v)
-	throw TypeError(
-		 `Expected to be a ${type}, but got `
-		+`${Number.isNaN(v) ? 'NaN' : typeof(v)}: ${v}`
-	)
-}
 
 //---- Manipulation ------
 
@@ -181,22 +142,15 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
 	(pos1.x-pos2.x)**2 + (pos1.y-pos2.y)**2 <= (r1+r2)**2
 
 /**
- @param  {number} rad
- @param  {number} r
- @return {{pos:Vec2,vals:[x:number, y:number]}}
-*/const getPointOnCircle = (rad, r, cx=0, cy=0)=> {
-	const  [x,y] = [cos(rad)*r+cx, sin(rad)*r+cy]
-	return {pos:vec2(x,y),vals:[x,y]}
-}
+ @param {number} rad
+ @param {number} r
+*/const getPointOnCircle = (rad, r, cx=0, cy=0)=>
+	vec2(cos(rad)*r+cx, sin(rad)*r+cy)
 
 //---- jQuery ------
 
 const $win  = $(window)
 const $root = $(':root')
-
-/**
- @param {()=> void} fn
-*/const $load = fn=> $win.on('load',fn)
 
 /**
  @param {string} ns
