@@ -4,7 +4,7 @@ html{
 	--rows:34;
 	--tile-size:31px;
 	--t:var(--tile-size);font-size:var(--t);
-	--ff:Verdana,sans-serif;
+	--ff:Verdana,'DejaVu Sans',sans-serif;
 	&[data-cursor=hidden]{
 		body:not([data-state=Title]) #container{cursor:none}
 	}
@@ -13,7 +13,7 @@ body{
 	color:#FFF;background:#1B1B1C;font:1rem/1 var(--ff);
 	display:grid;place-content:center;color-scheme:dark
 }
-
+#cfg *,[popover] *{font-family:inherit !important}
 div,dl,dt,dd,ul,menu,li,th,td,form,input,output{margin:0;padding:0;list-style-type:none}
 svg{fill:#FFF;pointer-events:none}
 
@@ -114,7 +114,7 @@ html.ctrl-settled.sound-settled{
 		height:100%;display:flex;gap:.15em;flex-direction:column;justify-content:center;
 		label {
 			font-size:.73rem;display:flex;gap:.3em;align-content:baseline;
-			input{font-size:inherit;position: relative;top:.2em}
+			input{font-size:inherit;position: relative;top:.1em}
 		}
 		#helpBtn{cursor:help}
 		cb-label{display:inline-block;white-space:nowrap}
@@ -156,7 +156,7 @@ html.ctrl-settled.sound-settled{
 		&.→{margin-left:-0.2em}
 	}
 	dl{margin-top:.2em}
-	dd{font:.9em/1.3 var(--ff);padding:0 .5em}
+	dd{font-size:.9em;line-height:1.3;padding:0 .5em}
 }
 
 #LevelMenu{
