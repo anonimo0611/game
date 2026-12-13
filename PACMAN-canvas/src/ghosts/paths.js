@@ -41,7 +41,7 @@ export class Paths {
 		const path = [{dir,tile,stopped:false}]
 		for (let i=1; i<PATH_STEPS-1; i++) {
 			const {dir:lstDir,tile:t}= path[i-1]
-			const tgt  = g.getTargetTile(t)
+			const tgt  = g.targetTile(t)
 			const dir  = g.getNextDir(lstDir,t,tgt)
 			const tile = g.getAdjTile(dir,t)
 			path.push({tile,dir,stopped:
