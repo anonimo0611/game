@@ -12,7 +12,7 @@ export const ScatterTiles =
 
 class Akabei extends Ghost {
 	constructor() {
-		super({dir:DirL, type:0, tile:[13.5, 12]})
+		super(GhostType.Akabei, {dir:DirL, tile:[13.5, 12]})
 	}
 	get chaseSpeed()   {return Ghosts.CruiseElroy.speed}
 	get isAngry()      {return Ghosts.CruiseElroy.angry}
@@ -22,7 +22,7 @@ class Akabei extends Ghost {
 
 class Pinky extends Ghost {
 	constructor() {
-		super({dir:DirD, type:1, tile:[13.5, 15]})
+		super(GhostType.Pinky, {dir:DirD, tile:[13.5, 15]})
 	}
 	get chaseOffset() {return 4*TS}
 	get chasePos() {
@@ -39,7 +39,7 @@ class Pinky extends Ghost {
 
 class Aosuke extends Ghost {
 	constructor() {
-		super({dir:DirU, type:2, tile:[11.5, 15], align:-1})
+		super(GhostType.Aosuke, {dir:DirU, tile:[11.5, 15], align:-1})
 	}
 	get chaseOffset() {return 2*TS}
 	get chasePos() {
@@ -51,7 +51,7 @@ class Aosuke extends Ghost {
 
 class Guzuta extends Ghost {
 	constructor() {
-		super({dir:DirU, type:3, tile:[15.5, 15], align:+1})
+		super(GhostType.Guzuta, {dir:DirU, tile:[15.5, 15], align:+1})
 	}
 	get chasePos() {
 		const {center,pos}= player
