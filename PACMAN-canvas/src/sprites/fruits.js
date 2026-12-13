@@ -44,8 +44,8 @@ ctx=> {
 	ctx.fill()
 	ctx.stroke()
 
-	for (const c of Spots.Strwb)
-		ctx.fillCircle(c[0],c[1], .55, '#FFF')
+	for (const [x,y] of Spots.Strwb)
+		ctx.fillCircle(x,y, .55, '#FFF')
 
 	// green leaf
 	ctx.newLinePath(0,-4, -3,-4, 0,-4, -2,-3, -1,-3, 0,-4)
@@ -147,8 +147,8 @@ ctx=> {
 	ctx.strokeStyle = '#5B8F8C'
 	ctx.stroke()
 
-	for (const c of Spots.Melon)
-		ctx.fillCircle(c[0],c[1], 0.5, '#FFF')
+	for (const [x,y] of Spots.Melon)
+		ctx.fillCircle(x,y, 0.5, '#FFF')
 },
 //---- Galaxian ----
 ctx=> {
