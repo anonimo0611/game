@@ -63,10 +63,10 @@ export const Targets = new class TargetVisualizer {
 		Fg.lineWidth = TS*0.2
 		if (g.is(GhostType.Pinky) && !inTunSide
 		 || g.is(GhostType.Aosuke)) {
-			dir != DirU
+			(dir != DirU
 				? Fg.newLinePath(x,y, fx,fy)
-				: Fg.newLinePath(x,y, ox,oy)
-			Fg.stroke()
+				: Fg.newLinePath(x,y, fx,fy, ox,oy)
+			).stroke()
 		}
 		if (g.is(GhostType.Aosuke)) {
 			const {x,y}= g.chasePos
