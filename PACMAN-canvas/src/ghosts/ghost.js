@@ -28,8 +28,11 @@ export class Ghost extends Actor {
 	/** @param {GhostType} type */
 	is(type) {return this.type == type}
 
-	/** @param {GhostData} data */
-	constructor({dir=L,type=0,tile:[col,row]=[0,0],align=0}={}) {
+	/**
+	 * @param {GhostType} type
+	 * @param {GhostData} data
+	 */
+	constructor(type=0, {dir=L,tile:[col,row]=[0,0],align=0}={}) {
 		super(col,row,dir)
 		this.type  = type
 		this.init  = freeze({align,x:col*TS})
@@ -48,7 +51,7 @@ export class Ghost extends Actor {
 	get isStarted()    {return this.#started}
 	get isFrightened() {return this.#frightened}
 	get isEscaping()   {return this.state.isEyes}
-	get isChasingPac() {return Vec2.eq(this.getTargetTile(),player.tile)}
+	get isChasingPac() {return Vec2.eq(this.targetTile(),player.tile)}
 
 	// Getters in this section can be overridden.
 	get chaseOffset()  {return 0}
@@ -79,7 +82,7 @@ export class Ghost extends Actor {
 			return g.chaseSpeed
 		}(this) * Game.moveSpeed
 	}
-	getTargetTile(tile=this.tile) {
+	targetTile(tile=this.tile) {
 		return Maze.getGhostExitTile(this, tile)
 	}
 	draw() {
@@ -184,7 +187,7 @@ export class Ghost extends Actor {
 	getNextDir(
 		currDir = this.dir,
 		srcTile = this.getAdjTile(currDir),
-		tgtTile = this.getTargetTile()
+		tgtTile = this.targetTile()
 	) {
 		const dirs = TurnPriority.flatMap((dir,i)=> {
 			const testTile = this.getAdjTile(dir,srcTile)
