@@ -84,12 +84,9 @@ class EnergizerAct {
 	get outward() {return this.#pacman.dir == DirL}
 
 	#setActor(type=0) {
-		const g = new Ghost({
-			dir:  DirL,
-			tile: [COLS+6+(type*2),19],
-			type: /**@type {GhostType}*/(type),
-		})
-		!g.type && this.#pacman.pos.set(g.x-(TS*3.5), g.y)
+		const t = /**@type {GhostType}*/(type)
+		const g = new Ghost(t, {dir:DirL, tile:[COLS+6+(t*2),19]})
+		type == 0 && this.#pacman.pos.set(g.x-(TS*3.5), g.y)
 		this.#ghosts.push(g)
 	}
 	update() {
