@@ -46,18 +46,25 @@ svg{fill:#FFF;pointer-events:none}
 #volume{
 	--size:1.4rem;
 	--thumb-size:0.4rem;
-	width:calc(var(--size) + var(--thumb-size)*1.1);
-	height:var(--size);position:absolute;top:.25em;right:.15em;
+	width:calc(var(--size) + var(--thumb-size)*1.1);height:var(--size);
+	position:absolute;top:.25em;right:.15em;
 	canvas{position:absolute;top:0;right:0;cursor:pointer}
 	input{
-		--thumb-size:inherit;
 		--size:1.2rem;
-		position:absolute;z-index:-1;
-		left:calc(var(--thumb-size)/2);top:var(--size);width:var(--size);
-		height:.17em;rotate:-90deg;transform-origin:0 50%;opacity:0;will-change:opacity
+		--thumb-size:inherit;
+		position:absolute;left:calc(var(--thumb-size)/2);top:var(--size);
+		width:var(--size);height:.17em;
+		opacity:0;pointer-events:none;
+		rotate:-90deg;transform-origin:0 50%;
 	}
-	&:hover input{transition:all .2s .4s}
-	input:focus, &:hover input{z-index:1;opacity:1}
+	&:hover input, input:focus-visible{
+		opacity:1;pointer-events:auto;
+		transition:opacity .2s ease .4s, pointer-events 0s linear .4s;
+	}
+	&:focus-within input, input:active{
+		opacity:1;pointer-events:auto;
+		transition:opacity .1s ease 0s, pointer-events 0s;
+	}
 }
 
 #board{
@@ -90,7 +97,7 @@ svg{fill:#FFF;pointer-events:none}
 		height:100%;display:flex;gap:.15em;flex-direction:column;justify-content:center;
 		label {
 			font-size:.73rem;display:flex;gap:.3em;align-content:baseline;
-			input{font-size:inherit;position: relative;top:.1em}
+			input{font-size:inherit;position:relative;top:.1em}
 		}
 		#helpBtn{cursor:help}
 		cb-label{display:inline-block;white-space:nowrap}
@@ -155,7 +162,7 @@ svg{fill:#FFF;pointer-events:none}
 	font-size:1em;scale:.9;translate:0 -.1em
 }
 
-[popover]{
+[popover][id$=Panel]{
 	inset:auto;display:block;
 	position-anchor:--cfg-anchor;
 	top:anchor(bottom);right:anchor(right);
@@ -168,8 +175,7 @@ svg{fill:#FFF;pointer-events:none}
 	> li,th,td,dd{font:.78rem/1 var(--ff);padding:.1rem 0}
 	th,td{text-align:center;vertical-align:middle;font-weight:normal;padding:.15em .2em}
 }
-
-#confirm *, #cfg *, #cfg [popover] * {font-family:inherit}
+#confirm * {font-family:inherit}
 
 body:not([data-state=Title]) #titleScr,
 body:is([data-state=Attract],[data-state=Cutscene])
