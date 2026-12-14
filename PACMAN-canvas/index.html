@@ -81,9 +81,9 @@
 			</custom-menu>
 		</label>
 		<div class="checkboxes">
-			<label><input type="checkbox" id="powEnabled" checked><cb-label>Power Cookies</cb-label></label>
-			<label><input type="checkbox" id="currentOnly"><cb-label>Current level Only</cb-label></label>
-			<label><input type="checkbox" id="alwaysChase"><cb-label>Always Chase mode</cb-label></label>
+			<label><input type="checkbox" id="powEnabled" checked><span>Power Cookies</span></label>
+			<label><input type="checkbox" id="currentOnly"><span>Current level Only</span></label>
+			<label><input type="checkbox" id="alwaysChase"><span>Always Chase mode</span></label>
 		</div>
 		<div class="buttons">
 			<button type="button" id="clearBtn">Clear Score</button>
@@ -109,7 +109,8 @@
 			<output for="initialLives">3</output>
 			<label>PacLives:<input type="range" id="initialLives" value="3" step="1" min="1" max="5"></label>
 		</li>
-		<li class="noLeft">
+		<li>
+			<span></span>
 			<label>Extend:
 				<custom-menu id="ExtendMenu">
 				<cm-list>
@@ -122,26 +123,26 @@
 			</label>
 		</li>
 		<li>
-			<cb-wrap><input type="checkbox" id="invincible"></cb-wrap>
+			<span><input type="checkbox" id="invincible"></span>
 			<label for="invincible">Invincible mode</label>
 		</li>
 		<li>
-			<cb-wrap><input type="checkbox" id="showGridLines"></cb-wrap>
+			<span><input type="checkbox" id="showGridLines"></span>
 			<label for="showGridLines">Show tile grid</label>
 		</li>
 		<li>
-			<cb-wrap><input type="checkbox" id="showTargets"></cb-wrap>
+			<span><input type="checkbox" id="showTargets"></span>
 			<label for="showTargets">Show ghost targets</label>
 		</li>
 		<li>
-			<cb-wrap><input type="checkbox" id="showPaths"></cb-wrap>
+			<span><input type="checkbox" id="showPaths"></span>
 			<label for="showPaths">Show ghost paths</label>
 		</li>
 		<li>
-			<cb-wrap><input type="checkbox" id="unrestricted"></cb-wrap>
+			<span><input type="checkbox" id="unrestricted"></span>
 			<label for="unrestricted">Unrestricted ghosts</label>
 		</li>
-		<li id="cfgPanelBtns" class="buttons noLeft">
+		<li id="cfgPanelBtns" class="buttons">
 			<button type="button" class="demo at">Attract Demo</button>
 			<button type="button" class="demo cs" value="1">Cutscene 1</button>
 			<button type="button" class="demo cs" value="2">Cutscene 2</button>

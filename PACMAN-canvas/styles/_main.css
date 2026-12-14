@@ -89,7 +89,6 @@ svg{fill:#FFF;pointer-events:none}
 		padding:.4em 1.5em .2em;position:absolute;top:calc(var(--t)*21.75);left:50%;translate:-50% 0
 	}
 }
-
 #cfg{
 	anchor-name:--cfg-anchor;
 	height:3.2rem;display:flex;gap:.4em;justify-content:center;align-items:center;
@@ -100,30 +99,30 @@ svg{fill:#FFF;pointer-events:none}
 			input{font-size:inherit;position:relative;top:.1em}
 		}
 		#helpBtn{cursor:help}
-		cb-label{display:inline-block;white-space:nowrap}
-		label:has(#alwaysChase) cb-label{width:0;scale:.92 1;transform-origin:0 0}
+		input + *{display:inline-block;white-space:nowrap}
+		#alwaysChase + *{width:0;scale:.92 1;transform-origin:0 0}
 	}
-	.buttons button{font-size:.65rem}
 	> label:first-of-type{
 		color:inherit;font:small-caps .9em/1 var(--ff);
 		display:flex;gap:.25em;align-items:center
 	}
+	.buttons button{font-size:.65rem}
 	#cfgBtn{line-height:0;padding:0;width:1.1rem;height:1.1rem}
 }
 
-#cfgPanel{
-	> li{padding:.15em 0;position:relative;display:flex;align-items:center}
-	> li.noLeft::before,
-	> li:not(.noLeft)>:first-child{
-		content:'';width:2em;width:3.5ch;display:grid;place-content:center;
-		+ *{flex:1}
+#cfgPanel > li{
+	&:not(.buttons), output+label{
+		display:flex;align-items:center;justify-content:space-between;
 	}
-	> li.buttons{
-		display:block;
+	&:not(.buttons) {
+		> :nth-child(1){width:2em;width:3.5ch;display:grid;place-content:center}
+		> :nth-child(2){flex:1}
+	}
+	&.buttons{
 		button{margin:.2em 0 0;padding:.2em 0;width:100%;display:block}
 		#resetBtn{border-width:.2em}
 	}
-	output+label{display:flex;align-items:center;justify-content:space-between}
+	padding:.15em 0;position:relative;
 	input[type=checkbox]{font-size:.75rem}
 	input[for=unrChk]{scale:.95 1;transform-origin:0 0}
 	input[type=range]{margin-right:.3em;width:4rem;height:.2em;scale:.9}
