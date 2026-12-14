@@ -1,13 +1,9 @@
-const dRoot = document.documentElement
-
-/** Automatically hides the cursor after a period of inactivity. */
 export const Cursor = function() {
 	let   timerId   = 0
 	const threshold = 2
 	const hideDelay = 2000
 	const currPos   = Vec2.Zero
 	const lastPos   = Vec2.Zero
-
 	addEventListener('mousemove', e=> {
 		currPos.set(e.pageX, e.pageY)
 		clearTimeout(timerId)
@@ -17,13 +13,12 @@ export const Cursor = function() {
 	}, {passive:true})
 	return {
 		get pos() {return {...currPos}},
-		hide() {dRoot.dataset.cursor = 'hidden'},
-		show() {dRoot.dataset.cursor = 'default'},
+		hide() {$root.attr('data-cursor','hidden')},
+		show() {$root.attr('data-cursor','default')},
 	}
 }()
 
 /**
- Enables wheel control and synchronizes values across linked inputs and output elements.
  @param {number} _
  @param {HTMLInputElement} ctrl
 */
@@ -43,10 +38,8 @@ function setupCtrl(_, ctrl) {
 		$(ctrl).trigger('input')
 	})
 	$(ctrl).on('input', ()=> {
-		const {value,min,max}= ctrl
-		$(targets)
-			.val(value)
-			.css('--ratio',`${norm(+min,+max,+value)*100}%`)
+		const {value:v,min,max}= ctrl
+		$(targets).val(v).css('--ratio',`${norm(+min,+max,+v)*100}%`)
 	})
 	.trigger('input')
 }
