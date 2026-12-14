@@ -22,7 +22,7 @@ export const Cursor = function() {
  @param {number} _
  @param {HTMLInputElement} ctrl
 */
-function setupCtrl(_, ctrl) {
+function setupRangeCtrl(_, ctrl) {
 	const outputs = $(`output[for~="${ctrl.id}"]`).text(ctrl.value).get()
 	const label   = ctrl.closest('label') || qSel(`label[for="${ctrl.id}"]`)
 	const linkIds = ctrl.dataset.links?.trim().split(/\s+/)  ?? []
@@ -45,5 +45,5 @@ function setupCtrl(_, ctrl) {
 }
 $win.on('load', ()=> {
 	/** @type {JQuery<HTMLInputElement>} */
-	($('input[type=range]')).each(setupCtrl)
+	($('input[type=range]')).each(setupRangeCtrl)
 })
