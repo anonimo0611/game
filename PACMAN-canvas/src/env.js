@@ -5,7 +5,7 @@ import {State}    from '@/state.js'
 import {drawText} from '@/maze.js'
 import {Form,Menu,Btns} from '@/ui.js'
 
-const {InfoTexts:palette}= Color
+const {enabled:palette}= Color
 const SETTINGS_KEY = 'anopacman'
 
 export const Cfg = readOnly({
@@ -141,7 +141,7 @@ export const Env = new class Environment {
 		const {isStAboveLv1,isLowSpeed}= Env
 		const data = {...Cfg,isStAboveLv1,isLowSpeed}
 		for (const [id,v] of entries(data))
-			$(`#pm_${id}`).css('color', palette[+v])
+			$(`#pm_${id}`).toggleClass('checked',!!v)
 	}
 	#setupCtrls() {
 		getVals(Menu).forEach(m=> m.onChange(Env.#output))
