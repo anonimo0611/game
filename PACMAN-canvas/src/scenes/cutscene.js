@@ -16,8 +16,9 @@ export class Cutscene {
 	static update() {this.#scene?.update()}
 	static getNum() {return sceneNum(Game.level)}
 	static {
-		State.on({Cutscene:(_,/**@type {number}*/n)=> {
-			this.#scene = new [Scene1,Scene2,Scene3][clamp(n,1,3)-1]
+		State.on({Cutscene:(_,/**@type {number|undefined}*/n)=> {
+			const sn = n ?? this.getNum()
+			this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,1,3)-1]
 		}})
 	}
 	pacvx  = -BW/180
