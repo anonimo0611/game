@@ -59,12 +59,12 @@ Color = /**@type {const}*/({
 	],
 	FrightFaces: ['#F9F','#F00'], // normal, flashed
 	MazeWalls:   ['#58E','#FFF'], // normal, flashed
-	enabled:     ['#888','#F9E'], // disabled, enabled
+	availability:['#888','#F9E'], // disabled, enabled
 	PointTexts:  ['#FAF','#3CF'], // fruit, ghost
 })
 
 $root.css({
 	'--tile-size': `${TILE_SIZE}px`,
-	'--disabled-color': Color.enabled[0],
-	'--enabled-color':  Color.enabled[1],
+	'--disabled-color': Color.availability[0],
+	'--enabled-color':  Color.availability[1],
 })
