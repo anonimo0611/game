@@ -103,7 +103,7 @@ svg{fill:#FFF;pointer-events:none}
 		label{
 			display:flex;gap:.3em;align-content:baseline;
 			text-transform:capitalize;font-size:.75rem;
-			&:has(#alwaysChase) small{font-size:.72rem}
+			&:has(#alwaysChase){font-size:.72rem}
 			input{font-size:inherit;translate:0 .1em}
 		}
 	}
