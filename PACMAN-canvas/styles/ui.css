@@ -37,7 +37,7 @@ dialog[open],dialog::backdrop{opacity:1}
 @starting-style{dialog[open],dialog::backdrop{opacity:0}}
 
 [popover]{
-	/*white-space:nowrap;*/color:#FFF;background:rgba(0 0 38/.85);font-size:80%;
+	color:#FFF;background:rgba(0 0 38/.85);font-size:80%;
 	margin:0;padding:0 .2em .3em;border:solid .15em #444;
 	border-radius:.3rem;position:absolute;z-index:100;
 }
@@ -64,6 +64,9 @@ custom-menu[type=dropdown]{
 button,cm-btn[data-disabled=false] {
 	padding:.4em .4em .3em;
 }
+button:has(> svg) {
+	line-height:0;padding:0;
+}
 
 input[type=checkbox]{
 	--active:#C6F;
@@ -78,10 +81,12 @@ input[type=checkbox]{
 	&:checked{
 		display:grid;place-items:center;background:#9CF;
 		&:hover,&:focus{background:var(--active)}
-		&::before{
-			content:'';border:solid #000;border-width:0 0 .1rem .1rem;
-			width:.55em;height:.40em;box-sizing:border-box;translate:0 -0.1em;rotate:-45deg}
 	}
+}
+input[type=checkbox]:checked::before, .check-sheet > li::before{
+	content:'';border:solid #000;border-width:0 0 .1em .1em;
+	display:inline-block;box-sizing:border-box;
+	width:.55em;height:.40em;translate:0 -0.1em;rotate:-45deg;
 }
 
 input[type=range]{

@@ -16,7 +16,7 @@ body{
 }
 
 header{
-	&>*{color:#FF0;position:absolute;z-index:100}
+	& > *{color:#FF0;position:absolute;z-index:100}
 	h1{
 		text-transform:lowercase;font:var(--t)/.9 PacFont;
 		transform-origin:0;
@@ -31,7 +31,7 @@ header{
 	}
 }
 
-div,dl,dt,dd,ul,menu,li,th,td,form,input,output{margin:0;padding:0;list-style-type:none}
+div,ul,li,th,td,form,input,output{margin:0;padding:0;list-style-type:none}
 svg{fill:#FFF;pointer-events:none}
 
 #container{
@@ -40,7 +40,7 @@ svg{fill:#FFF;pointer-events:none}
 }
 
 #debug{
-	white-space:pre;position:fixed;top:.5em;left:.5em
+	position:fixed;top:.5em;left:.5em;white-space:pre;
 }
 
 #volume{
@@ -69,8 +69,8 @@ svg{fill:#FFF;pointer-events:none}
 
 #board{
 	pointer-events:none;margin-top:0.5em;
-	width: calc(var(--t)*var(--cols));
-	height:calc(var(--t)*var(--rows));
+	width: calc(var(--t) * var(--cols));
+	height:calc(var(--t) * var(--rows));
 	canvas{
 		backface-visibility:hidden;
 		position:absolute;
@@ -84,62 +84,83 @@ svg{fill:#FFF;pointer-events:none}
 #titleScr{
 	background:#000B;border:red .1em;border-style:solid none;
 	width:100%;position:absolute;z-index:100;top:calc(var(--t)*6.9);
+	* {white-space:nowrap}
 	#startBtn{
-		white-space:nowrap;font:calc(var(--t)*.8)/1 Atari,sans-serif;
+		font:calc(var(--t)*.8)/1 Atari,sans-serif;
 		padding:.4em 1.5em .2em;position:absolute;top:calc(var(--t)*21.75);left:50%;translate:-50% 0
 	}
 }
 #cfg{
 	anchor-name:--cfg-anchor;
-	height:3.2rem;display:flex;gap:.4em;justify-content:center;align-items:center;
-	.checkboxes,.buttons {
-		height:100%;display:flex;gap:.15em;flex-direction:column;justify-content:center;
-		label {
-			font-size:.73rem;display:flex;gap:.3em;align-content:baseline;
-			input{font-size:inherit;position:relative;top:.1em}
-		}
-		#helpBtn{cursor:help}
-		input + *{display:inline-block;white-space:nowrap}
-		#alwaysChase + *{width:0;scale:.92 1;transform-origin:0 0}
-	}
-	> label:first-of-type{
+	display:flex;gap:.4em;justify-content:center;align-items:center;padding:.2em 0;
+	> label:has(#LevelMenu){
 		color:inherit;font:small-caps .9em/1 var(--ff);
-		display:flex;gap:.25em;align-items:center
+		display:flex;gap:.25em;align-items:center;
 	}
-	.buttons button{font-size:.65rem}
-	#cfgBtn{line-height:0;padding:0;width:1.1rem;height:1.1rem}
+	> div{
+		display:flex;gap:.15em;flex-direction:column;justify-content:center;
+		label{
+			display:flex;gap:.3em;align-content:baseline;
+			text-transform:capitalize;font-size:.73rem;
+			input{font-size:inherit;translate:0 .1em}
+			&:has(#alwaysChase){font-size:.7rem}
+		}
+	}
+	.buttons button{
+		font-size:.65rem;
+		&#helpBtn{cursor:help}
+	}
+	#cfgBtn{width:1.1rem;height:1.1rem}
 }
 
-#cfgPanel > li{
-	&:not(.buttons), output+label{
-		display:flex;align-items:center;justify-content:space-between;
+#cfgPanel{
+	display:block;
+	ul{display:grid;grid-template-columns:2em 1fr;row-gap:.3em;margin:.5em 0}
+	ul > li{
+		display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;
+		> output, > input[type=checkbox]{justify-self:center}
+		> label{
+			display:flex;grid-column:2;justify-content:space-between;
+			align-items:center;text-align:left;
+		}
 	}
-	&:not(.buttons) {
-		> :nth-child(1){width:2em;width:3.5ch;display:grid;place-content:center}
-		> :nth-child(2){flex:1}
-	}
-	&.buttons{
-		button{margin:.2em 0 0;padding:.2em 0;width:100%;display:block}
+	input[type=checkbox]{font-size:.75rem}
+	input[type=range]{margin-right:.3em;width:4rem;height:.2em;scale:.9}
+	.buttons{
+		button{margin:.2em 0 0;padding:.15em 0;width:100%;display:block}
 		#resetBtn{border-width:.2em}
 	}
-	padding:.15em 0;position:relative;
-	input[type=checkbox]{font-size:.75rem}
-	input[for=unrChk]{scale:.95 1;transform-origin:0 0}
-	input[type=range]{margin-right:.3em;width:4rem;height:.2em;scale:.9}
 }
 #helpPanel{
-	table{width:100%}
-	kbd-arrows{display:inline-flex}
-	kbd{
-		font-size:90%;
-		text-align:center;position:relative;display:inline-block;
-		&.↑,&.↓{width:1em;height:1em}
-		&.↑{margin-left:-0.2em;top:-0.25em}
-		&.↓{margin-left:-1.0em;top:+0.25em}
-		&.→{margin-left:-0.2em}
+	padding-left:.5em;
+	padding-right:1em;
+	table{margin-left:0.5em}
+	th,td{text-align:left;}
+	td{padding-left:1em}
+	kbd-arrows{
+		display:inline-flex;
+		kbd{
+			font-size:90%;
+			text-align:center;position:relative;display:inline-block;
+			&.↑,&.↓{width:1em;height:1em}
+			&.↑{margin-left:-0.2em;top:-0.25em}
+			&.↓{margin-left:-1.0em;top:+0.25em}
+			&.→{margin-left:-0.2em}
+		}
 	}
-	dl{margin-top:.2em}
-	dd{font-size:.9em;line-height:1.3;padding:0 .5em}
+	#practice-info{
+		margin-top:.2em;
+		li{
+			font-size:.9em;line-height:1.3;
+			color:var(--disabled-color);padding-left:.2sem;
+		}
+		li::before{
+			border-color:transparent;
+			width:.6em;margin-right:.2em;scale:1.2;translate:0 -.25em;
+		}
+		li.checked{color:var(--enabled-color)}
+		li.checked::before{border-color:currentColor}
+	}
 }
 
 #LevelMenu{
@@ -147,32 +168,31 @@ svg{fill:#FFF;pointer-events:none}
 	--t:calc(1rem * var(--scale));
 	--width:calc(var(--t)*8);
 	text-transform:uppercase;margin-left:0;
-	cm-current,cm-item{font:.8rem/1 sans-serif;display:flex;gap:.2em;align-items:center}
+	cm-current,cm-item{display:flex;gap:.2em;align-items:center;font:.8rem/1 sans-serif;}
 	cm-current{padding-top:.1rem;padding-bottom:.0rem}
 	cm-item{line-height:1;padding-top:0;padding-bottom:0}
-	cm-current::before,
-	cm-item::before{
+	cm-current::before, cm-item::before{
 		--x:calc(-1*var(--t)*var(--val,0));
 		--size:var(--width) var(--t);
 		content:'';background:no-repeat var(--x) 0/var(--size) var(--url);width:var(--t);height:var(--t)
 	}
 }
 #ExtendMenu{
-	font-size:1em;scale:.9;translate:0 -.1em
+	scale:.9;translate:0 -.1em;font-size:1em;
 }
 
 [popover][id$=Panel]{
-	inset:auto;display:block;
+	inset:auto;
 	position-anchor:--cfg-anchor;
 	top:anchor(bottom);right:anchor(right);
 	table{border-collapse:collapse}
-	dt,caption,&[data-caption]::before{
+	caption,header{
 		text-align:center;color:#FF3;
-		font:small-caps .85rem/1 var(--ff);margin:.2em 0 .2em .4rem;padding:0
+		font:small-caps .85rem/1 var(--ff);
+		margin:.2em 0 .2em .4rem;padding:0;
 	}
-	&[data-caption]::before{content:attr(data-caption);display:block}
-	> li,th,td,dd{font:.78rem/1 var(--ff);padding:.1rem 0}
-	th,td{text-align:center;vertical-align:middle;font-weight:normal;padding:.15em .2em}
+	> li,th,td{font:.78rem/1 var(--ff);padding:.1rem 0}
+	th,td{vertical-align:middle;font-weight:normal;padding:.15em .2em}
 }
 #confirm * {font-family:inherit}
 
@@ -183,5 +203,5 @@ body:is([data-state=Attract],[data-state=Cutscene])
 }
 html.ctrl-settled.sound-settled{
 	#container{visibility:visible;opacity:1}
-	[popover]:not(:popover-open){display:none}
+	[popover]:not(:popover-open){display:none !important}
 }
