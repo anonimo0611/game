@@ -29,7 +29,6 @@ type PathNode  = {tile:Vec2, dir:Direction, stopped:boolean}
 
 //---- Rect ----
 
-type RectData  = readonly {x:number,y:number,w:number,h:number}
 type RectTuple = readonly [x:number,y:number,w:number,h:number]
 
 //---- Points ----
@@ -59,7 +58,7 @@ type Directions = Direction[]
 //---- Ghosts ----
 
 type GhostType = (typeof GhostType)[Exclude<keyof typeof GhostType,'Max'>]
-type GhostData = {dir?:Direction, type?:GhostType, tile?:xyTuple, align?:-1|0|1}
+type GhostData = {dir?:Direction, tile?:xyTuple, align?:-1|0|1}
 
 /** Represents Akabei's dazed eyes in intermissions scene part 2. */
 type Dazed = 'Dazed'
