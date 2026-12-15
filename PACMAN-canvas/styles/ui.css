@@ -142,7 +142,9 @@ custom-menu[type=dropdown]{
 		padding:.1em calc(var(--caret-size)) .1em .3em;
 		border:solid transparent;border-width:.1em 0;
 		display:block;
-		&.selected,&:hover{background:#366}
+		&.selected,&:hover{
+			background:#366;
+		}
 		&.selected{
 			border-color:var(--color-focus-border);
 			&:hover{background:#336;border-color:#66C}
@@ -153,16 +155,18 @@ custom-menu[type=slidemenu]{
 	border:none;display:inline-block;
 	vertical-align:middle;overflow:hidden;
 	&:hover,
-	&:focus{background:var(--bgcolor-hilight)}
+	&:focus{
+		background:var(--bgcolor-hilight);
+	}
 	&:focus{
 		outline-offset:.15em;
-		outline:solid .15em var(--color-focus-border)
+		outline:solid .15em var(--color-focus-border);
 	}
 	cm-list{display:inline-flex}
 	cm-list,cm-item{
 		text-align:center;
 		transition:transform .3s;
-		will-change:transform;z-index:1
+		will-change:transform;z-index:1;
 	}
 	cm-btn{
 		background:transparent;
