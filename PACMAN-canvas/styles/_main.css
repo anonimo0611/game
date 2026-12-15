@@ -85,6 +85,7 @@ svg{fill:#FFF;pointer-events:none}
 	background:#000B;border:red .1em;border-style:solid none;
 	width:100%;position:absolute;z-index:100;top:calc(var(--t)*6.9);
 	* {white-space:nowrap}
+	input[type=checkbox]{font-size:.75rem}
 	#startBtn{
 		font:calc(var(--t)*.8)/1 Atari,sans-serif;
 		padding:.4em 1.5em .2em;position:absolute;top:calc(var(--t)*21.75);left:50%;translate:-50% 0
@@ -101,9 +102,9 @@ svg{fill:#FFF;pointer-events:none}
 		display:flex;gap:.15em;flex-direction:column;justify-content:center;
 		label{
 			display:flex;gap:.3em;align-content:baseline;
-			text-transform:capitalize;font-size:.73rem;
+			text-transform:capitalize;font-size:.75rem;
+			&:has(#alwaysChase) small{font-size:.72rem}
 			input{font-size:inherit;translate:0 .1em}
-			&:has(#alwaysChase){font-size:.7rem}
 		}
 	}
 	.buttons button{
@@ -119,12 +120,8 @@ svg{fill:#FFF;pointer-events:none}
 	ul > li{
 		display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;
 		> output, > input[type=checkbox]{justify-self:center}
-		> label{
-			display:flex;grid-column:2;justify-content:space-between;
-			align-items:center;text-align:left;
-		}
+		> label{align-items:center;display:flex;grid-column:2;justify-content:space-between}
 	}
-	input[type=checkbox]{font-size:.75rem}
 	input[type=range]{margin-right:.3em;width:4rem;height:.2em;scale:.9}
 	.buttons{
 		button{margin:.2em 0 0;padding:.15em 0;width:100%;display:block}
