@@ -43,3 +43,12 @@ $win.on('resize', ()=> {
 	Form.style.zoom = `${min(min(w,h), 1)}`
 })
 .trigger('resize')
+
+//---- Popover button ----
+
+document.addEventListener('toggle', e=> {
+	if (e.target instanceof HTMLElement
+	 && e.target.matches('[id][popover]'))
+		$(`[popovertarget="${e.target.id}"]`)
+			.toggleClass('opened', e.newState == 'open')
+}, true)
