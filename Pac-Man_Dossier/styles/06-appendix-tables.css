@@ -28,23 +28,21 @@ table {
 		text-align: center;
 		vertical-align: top;
 		font-feature-settings: 'palt';
-   	margin-left: auto;
-   	margin-right: auto;
-   	padding-top: 1em;
-   	width: 2.1em;
-   	line-height: 1;
-   	.sup {
+		padding-top: 1em;
+		width: 2.1em;
+		line-height: 1;
+		.sup {
 			display: inline-block;
 			text-indent: -.5em;
 		}
-	}
-	thead th .v {
-		text-align: left;
-		display: inline-block;
-		text-orientation: upright;
-		writing-mode: vertical-rl;
-   	line-height: 1;
-		&.l3 {width: 3.2em}
+		.v {
+			display: inline-block;
+			text-align: left;
+			writing-mode: vertical-rl;
+			text-orientation: upright;
+			line-height: 1;
+			&.l3 {width: 3.2em}
+		}
 	}
 	th.middle {
 		vertical-align: middle;
@@ -64,7 +62,7 @@ table {
 	}
 	tbody tr:not(:last-child) > td,
 	tbody tr:not(:last-child) > th {
-		border-bottom: hidden;
+		/*border-bottom: hidden;*/
 	}
 	tbody td:nth-child(10),
 	tbody td:nth-child(12) ~ td {
@@ -72,6 +70,7 @@ table {
 	}
 	tbody th {
 		background: transparent;
+		font-variant-numeric: tabular-nums;
 		&:first-child {
 			text-align: left;
 			padding-left: .5em;
