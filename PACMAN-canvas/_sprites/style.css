@@ -80,19 +80,18 @@ main > fieldset:first-child .ctrls {
 	--bgcolor: rgba(51, 51, 51, 0.932);
 	margin: 1em 0;
 	cm-current,
-	cm-item[val="-1"] {
+	li[val="-1"] {
 		text-align: center;
 		text-indent: calc(-1 * var(--caret-size));
 	}
-	cm-item {
+	li {
 		padding-left: calc(var(--caret-size));
 		font-size: 100%;
 		line-height: 1.2;
 	}
-	cm-item:last-child {
+	li:last-child {
 		padding-bottom: .7em;
 	}
-
 }
 [type=range] {
 	--thumb-size: .8rem;

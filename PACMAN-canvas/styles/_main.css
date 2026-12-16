@@ -16,11 +16,6 @@ body{
 	display:grid;place-content:center;color-scheme:dark;
 }
 
-svg{fill:#FFF;pointer-events:none}
-div,ul,li,th,td,form,input,output{
-	margin:0;padding:0;list-style-type:none
-}
-
 #debug{
 	white-space:pre;position:fixed;top:.5em;left:.5em;
 }
@@ -178,13 +173,13 @@ div,ul,li,th,td,form,input,output{
 	--t:calc(1rem * var(--scale));
 	--width:calc(var(--t)*8);
 	text-transform:uppercase;margin-left:0;
-	cm-current,cm-item{
+	cm-current,li{
 		font:.8rem/1 sans-serif;
 		display:flex;gap:.2em;align-items:center;
 	}
 	cm-current{padding-top:.1rem;padding-bottom:.0rem}
-	cm-item{line-height:1;padding-top:0;padding-bottom:0}
-	cm-current::before, cm-item::before{
+	li{line-height:1;padding-top:0;padding-bottom:0}
+	cm-current::before, li::before{
 		--x:calc(-1*var(--t)*var(--val,0));
 		--size:var(--width) var(--t);
 		content:'';

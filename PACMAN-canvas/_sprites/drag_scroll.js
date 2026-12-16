@@ -7,8 +7,10 @@
 	document.body.classList.add('dragScrollEnabeld')
 
 	class State {
-		scrL = target?.scrollLeft ?? 0
-		scrT = target?.scrollTop  ?? 0
+		/** @readonly */x
+		/** @readonly */y
+		/** @readonly */scrL = target?.scrollLeft ?? 0
+		/** @readonly */scrT = target?.scrollTop  ?? 0
 		constructor(/**@type {MouseEvent}*/e) {
 			this.x = e.clientX
 			this.y = e.clientY
