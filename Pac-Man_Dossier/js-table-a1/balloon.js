@@ -14,12 +14,12 @@ function balloon(e) {
 	const top      = Tbl.offsetTop + cell.offsetTop
 	const left     = cell.offsetLeft
 	const cellHW   = cell.offsetWidth/2
-	const rowTxt   = rowCell.innerText
-	const colTxt   = colCell.innerText
+	const rowTxt   = rowCell.textContent
+	const colTxt   = colCell.textContent
 	const taleSize = getComputedStyle(Bal).getPropertyValue('--tale')
 
 	$(Bal).attr('data-side', rowTxt == '1' ? 'bottom' : 'top').show()
-	$(Bal).text(`Lv.${rowTxt}` + (cellIdx > 0 ? ` / ${colTxt.replace(/\s+/,'')}` : ''))
+	$(Bal).text(`Lv.${rowTxt}` + (cellIdx > 0 ? ` / ${colTxt}` : ''))
 
 	const h = (rowCell.parentNode == firstTR)
 		? `${cell.offsetHeight}px + ${taleSize}`
