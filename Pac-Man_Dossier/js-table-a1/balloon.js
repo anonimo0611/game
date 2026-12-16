@@ -19,7 +19,7 @@ function balloon(e) {
 	const taleSize = getComputedStyle(Bal).getPropertyValue('--tale')
 
 	$(Bal).attr('data-side', rowTxt == '1' ? 'bottom' : 'top').show()
-	$(Bal).text(`Lv.${rowTxt}` + (cellIdx > 0 ? ` ${colTxt}` : ''))
+	$(Bal).text(`Lv.${rowTxt}` + (cellIdx > 0 ? ` / ${colTxt.replace(/\s+/,'')}` : ''))
 
 	const h = (rowCell.parentNode == firstTR)
 		? `${cell.offsetHeight}px + ${taleSize}`
