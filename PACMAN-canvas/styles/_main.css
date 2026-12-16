@@ -121,12 +121,12 @@ body{
 	display:block;
 	ul{display:grid;grid-template-columns:2em 1fr;row-gap:.3em;margin:.5em 0}
 	ul > li{
-		align-items:center;
-		display:grid;grid-column:1/-1;grid-template-columns:subgrid;
-		> output, > input[type=checkbox]{justify-self:center}
-		> label{
-			align-items:center;display:flex;
-			grid-column:2;justify-content:space-between;
+		align-items:center;display:grid;grid-template-columns:subgrid;grid-column:1/-1;
+		> output{justify-self:center}
+		> label{align-items:center;display:flex;grid-column:2;justify-content:space-between}
+		> label:has(> input[type="checkbox"]){
+			display:grid;grid-template-columns:subgrid;grid-column:1/-1;
+			> input[type="checkbox"]{justify-self:center}
 		}
 	}
 	input[type=range]{margin-right:.3em;width:4rem;height:.2em;scale:.9}

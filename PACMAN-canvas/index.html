@@ -123,33 +123,18 @@
 				</custom-menu>
 			</label>
 		</li>
-		<li>
-			<input type="checkbox" id="invincible">
-			<label for="invincible">Invincible mode</label>
-		</li>
-		<li>
-			<input type="checkbox" id="showGridLines">
-			<label for="showGridLines">Show tile grid</label>
-		</li>
-		<li>
-			<input type="checkbox" id="showTargets">
-			<label for="showTargets">Show ghost targets</label>
-		</li>
-		<li>
-			<input type="checkbox" id="showPaths">
-			<label for="showPaths">Show ghost paths</label>
-		</li>
-		<li>
-			<input type="checkbox" id="unrestricted">
-			<label for="unrestricted">Unrestricted ghosts</label>
-		</li>
+		<li><label><input type="checkbox" id="invincible">Invincible mode</label></li>
+		<li><label><input type="checkbox" id="showGridLines">Show tile grid</label></li>
+		<li><label><input type="checkbox" id="showTargets">Show ghost targets</label></li>
+		<li><label><input type="checkbox" id="showPaths">Show ghost paths</label></li>
+		<li><label><input type="checkbox" id="unrestricted">Unrestricted ghosts</label></li>
 		</ul>
 		<div class="buttons">
-			<button class="demo at">Attract Demo</button>
-			<button class="demo cs" value="1">Cutscene 1</button>
-			<button class="demo cs" value="2">Cutscene 2</button>
-			<button class="demo cs" value="3">Cutscene 3</button>
-			<button id="resetBtn">Return to Default</button>
+			<button type="button" class="demo at">Attract Demo</button>
+			<button type="button" class="demo cs" value="1">Cutscene 1</button>
+			<button type="button" class="demo cs" value="2">Cutscene 2</button>
+			<button type="button" class="demo cs" value="3">Cutscene 3</button>
+			<button type="button" id="resetBtn">Return to Default</button>
 		</div>
 	</div>
 	<div id="helpPanel" popover>
@@ -206,8 +191,8 @@
 	<dialog id="confirm">
 		<div class="content"></div>
 		<div class="buttons">
-			<button></button>
-			<button></button>
+			<button type="button"></button>
+			<button type="button"></button>
 		</div>
 	</dialog>
 </template>
