@@ -15,9 +15,9 @@ class Menu {
 	 */
 	constructor(id, type) {
 		const
-		root  = /**@type {CustomMenu} */($('#'+id).attr({type}) .get(0)),
-		menu  = /**@type {HTMLElement}*/($(root).find('cm-list').get(0)),
-		items = /**@type {MenuItem[]} */($(menu).find('cm-item').get())
+		root  = /**@type {CustomMenu}*/($('#'+id).attr({type}).get(0)),
+		menu  = /**@type {HTMLMenuElement}*/($(root).find('menu').get(0)),
+		items = /**@type {HTMLLIElement[]}*/($(menu).find('li').get())
 		if (!root || !menu || !items.length) {
 			throw Error('The menu structure is invalid')
 		}
@@ -28,14 +28,14 @@ class Menu {
 		this.$label = $(root).closest('label')
 		this.root.tabIndex = 0
 		this.defaultIndex  = this.index
-		items.forEach(item=> $(item).css('--val', item.val))
+		items.forEach(item=> $(item).css('--val', $(item).attr('val') ?? ''))
 		$(this.root).closest('form').on({reset:()=> this.reset()})
 	}
-	get value()  {return this.selectedItem.val}
-	get index()  {return this.selectedItem.index}
+	get value()  {return $(this.selectedItem).attr('val') ?? ''}
+	get index()  {return $(this.selectedItem).index()}
 	set index(i) {this.select(i)}
 
-	/** @return {MenuItem} */
+	/** @return {HTMLLIElement} */
 	get selectedItem() {
 		return this.menu.querySelector('.selected') || this.items[0]
 	}
@@ -112,8 +112,8 @@ export class DropDown extends Menu {
 	}
 	select(idx=this.index, {close=true}={}) {
 		super.select(idx)
-		const {val,innerText}= this.selectedItem
-		$(this.current).css('--val',val).text(innerText)
+		const item = this.selectedItem
+		$(this.current).css('--val', $(item).attr('val') ?? '').text(item.innerText)
 		close && this.close()
 	}
 }
@@ -155,11 +155,6 @@ export class Slide extends Menu {
 
 class CustomMenu extends HTMLElement{
 	static formAssociated = true
-	get type()  {return 'menu'}
-}
-class MenuItem extends HTMLElement{
-	get val()   {return $(this).attr('val') ?? ''}
-	get index() {return $(this).index()}
+	get type() {return 'menu'}
 }
 customElements.define('custom-menu', CustomMenu)
-customElements.define('cm-item', MenuItem)
