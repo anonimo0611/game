@@ -48,7 +48,8 @@
 <div id="volume" class="volCtrl">
 	<label for="volRngSpeaker" title="Mute/Unmute (M)">
 		<canvas id="speaker"></canvas>
-		<input type="range" id="volRngSpeaker" class="volRng" value="5" step="1" min="0" max="10" data-links="volRngPanel">
+		<input type="range" id="volRng" class="volRng"
+			value="5" step="1" min="0" max="10" data-links="volRngInCfg">
 	</label>
 </div>
 
@@ -99,9 +100,9 @@
 		<header>Configuration</header>
 		<ul>
 		<li class="volCtrl">
-			<output for="volRngPanel volRngSpeaker">5</output>
-			<label>Volume:<input type="range" id="volRngPanel" class="volRng"
-				value="5" step="1" min="0" max="10" data-links="volRngSpeaker"></label>
+			<output for="volRngInCfg volRng">5</output>
+			<label>Volume:<input type="range" id="volRngInCfg" class="volRng"
+				value="5" step="1" min="0" max="10" data-links="volRng"></label>
 		</li>
 		<li>
 			<output for="speed">1</output>
