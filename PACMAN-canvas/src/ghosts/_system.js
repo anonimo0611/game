@@ -26,7 +26,7 @@ export const Points = {
 	get value() {return Fright.ptsValue},
 }
 export const Events = asEnum(
-	'Ready','RoundEnds','Reverse','Frighten','StartFlee'
+	'Ready','RoundEnds','Reverse','FrightOn','FrightOff','StartFlee'
 )
 
 /**
@@ -260,11 +260,11 @@ const Fright = function() {
 		function trigger(isOn=true) {
 			!isOn && (session = null)
 			$(ghosts)
-				.trigger(Events.Frighten, isOn)
+				.trigger(Events[`Fright${isOn?'On':'Off'}`])
 				.offon(StateType.Bitten, ()=> caught++, isOn)
 			Sound.toggleFrightMode(isOn)
 		}
-		return new class Session {
+		return new class FrightSession {
 			static {trigger(true)}
 			get points()    {return PtsList[caught-1]}
 			get spriteIdx() {return sprIdx ^ 1}

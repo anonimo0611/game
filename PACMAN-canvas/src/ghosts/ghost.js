@@ -40,9 +40,10 @@ export class Ghost extends Actor {
 		$(this).on({
 		 [Events.Ready]:    ()=> this.fadeIn(),
 		 [Events.RoundEnds]:()=> this.fadeOut(),
+		 [Events.FrightOn]: ()=> this.#frighten(true),
+		 [Events.FrightOff]:()=> this.#frighten(false),
 		 [Events.Reverse]:  ()=> this.#revSig  = true,
 		 [Events.StartFlee]:()=> this.#fleeTmr = Sys.FLEE_TIME,
-		 [Events.Frighten]: (_,isOn)=> this.#frighten(isOn),
 		})
 	}
 	get animIdx()      {return Ghosts.animIndex}
