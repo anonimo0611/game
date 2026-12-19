@@ -5,7 +5,7 @@ import {State}    from '@/state.js'
 import {drawText} from '@/maze.js'
 import {Form,Menu,Btns} from '@/ui.js'
 
-const {availability:palette}= Color
+const {toggle:palette}= Color
 const SETTINGS_KEY = 'anopacman'
 
 export const Cfg = readOnly({

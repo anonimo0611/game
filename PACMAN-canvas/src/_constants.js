@@ -57,14 +57,14 @@ Color = /**@type {const}*/({
 		'#FB0', // Guzuta
 		'#36A','#FFF' // Frightened
 	],
+	toggle:      ['#888','#F9E'], // off, on
 	FrightFaces: ['#F9F','#F00'], // normal, flashed
 	MazeWalls:   ['#58E','#FFF'], // normal, flashed
-	availability:['#888','#F9E'], // disabled, enabled
 	PointTexts:  ['#FAF','#3CF'], // fruit, ghost
 })
 
 $root.css({
 	'--tile-size': `${TILE_SIZE}px`,
-	'--disabled-color': Color.availability[0],
-	'--enabled-color':  Color.availability[1],
+	'--color-toggle0': Color.toggle[0],
+	'--color-toggle1': Color.toggle[1],
 })
