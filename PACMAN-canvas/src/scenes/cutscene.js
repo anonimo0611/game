@@ -8,20 +8,19 @@ import {PacMan,Ghosts,Ghost} from '@actors'
 
 const ACTORS_Y = BH/2
 const sceneNum = (lv=0)=>
-	!Env.isPractice && ({2:1, 5:2, 9:3}[lv]) || -1
+	!Env.isPractice && ({2:0, 5:1, 9:2}[lv]) || -1
 
 export class Cutscene {
+	static {State.on({Cutscene:(_,n)=> this.#begin(n)})}
 	static #scene = /**@type {?Scene1|Scene2|Scene3}*/(null)
 	static draw()   {this.#scene?.draw()}
 	static update() {this.#scene?.update()}
 	static getNum() {return sceneNum(Game.level)}
-	static {
-		State.on({Cutscene:(_,/**@type {unknown}*/n)=> {
-			const sn = n ?? this.getNum()
-			if (typeof sn == 'number' && Number.isInteger(sn))
-				this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,1,3)-1]
+	static #begin(/**@type {unknown}*/n) {
+		const sn = n ?? this.getNum()
+		if (typeof sn != 'number' || !Number.isInteger(sn))
 			throw TypeError(`Invalid scene integer: ${sn}`)
-		}})
+		this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,0,2)]
 	}
 	pacvx  = -BW/180
 	akavx  = -BW/180
@@ -68,7 +67,7 @@ export class Cutscene {
 class Scene1 extends Cutscene {
 	akavx = -BW/156.4
 	constructor() {
-		super(1)
+		super(0)
 		this.pacman.x = BW + TS*1
 		this.akabei.x = BW + TS*3
 	}
@@ -106,7 +105,7 @@ class Scene2 extends Cutscene {
 	snag     = new Snag.SnagSprite(Fg)
 	akaEyes  = /**@type {GhostGaze}*/(DirL)
 	constructor() {
-		super(2)
+		super(1)
 		this.pacman.x = BW + TS*3
 		this.akabei.x = BW + TS*16
 	}
@@ -151,7 +150,7 @@ class Scene2 extends Cutscene {
 
 class Scene3 extends Cutscene {
 	constructor() {
-		super(3)
+		super(2)
 		this.pacman.x = BW + TS*6
 		this.akabei.x = BW + TS*13
 	}
