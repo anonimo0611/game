@@ -17,7 +17,7 @@ body{
 }
 
 #debug{
-	white-space:pre;position:fixed;top:.5em;left:.5em;
+	white-space:pre;position:fixed;top:.5em;right:.5em;
 }
 
 #container{
@@ -155,16 +155,16 @@ body{
 	#practice-info{
 		margin-top:.2em;
 		li{
-			color:var(--disabled-color);
+			color:var(--color-toggle0,#888);
 			font-size:.9em;line-height:1.3;
 			padding-left:.2em;
 		}
+		li.checked{color:var(--color-toggle1,#F9E)}
+		li:not(.checked)::before{color:transparent}
 		li::before{
-			border-color:transparent;
-			margin-right:.2em;scale:1.2;translate:0 -.25em;
+			color:inherit;margin-right:.2em;
+			scale:1.2;translate:0 -.25em;
 		}
-		li.checked{color:var(--enabled-color)}
-		li.checked::before{border-color:currentColor}
 	}
 }
 
