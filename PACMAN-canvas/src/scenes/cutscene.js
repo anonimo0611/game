@@ -16,9 +16,11 @@ export class Cutscene {
 	static update() {this.#scene?.update()}
 	static getNum() {return sceneNum(Game.level)}
 	static {
-		State.on({Cutscene:(_,/**@type {number|undefined}*/n)=> {
+		State.on({Cutscene:(_,/**@type {unknown}*/n)=> {
 			const sn = n ?? this.getNum()
-			this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,1,3)-1]
+			if (typeof sn == 'number' && Number.isInteger(sn))
+				this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,1,3)-1]
+			throw TypeError(`Invalid scene integer: ${sn}`)
 		}})
 	}
 	pacvx  = -BW/180
