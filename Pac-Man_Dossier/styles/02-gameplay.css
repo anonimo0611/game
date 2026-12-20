@@ -59,8 +59,11 @@ ul.ghost li {
 	padding: .1em;
 	display: inline-block;
 	&.pre    {background:#7f7;color:#000}
-	&.center {background:rgb(255, 187, 0);color:#000}
+	&.center {background:#ffbb00;color:#000}
 	&.post   {background:#c00;color:#fff}
+}
+[data-color-scheme="1"] .turn-colors {
+	&.center {background: #FF0}
 }
 
 /* Chap.2: Home Sweet Home */
