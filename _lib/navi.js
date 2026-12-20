@@ -19,12 +19,12 @@ $(()=> {
 		const
 		Toggle = document.createElement('button')
 		Toggle.id = 'light-dark-btn'
-		Toggle.title = Toggle.textContent = prif[+Root.dataset.colorScheme]+suff
+		Toggle.title = Toggle.textContent = prif[+Root.dataset.colorScheme^1]+suff
 		Toggle.addEventListener('click', ()=> {
-			const val =  Number(Root.dataset.colorScheme)^1
-			Root.dataset.colorScheme = val
-			localStorage.colorScheme = val
-			Toggle.title = Toggle.textContent = prif[val^1]+suff
+			const val =  +Root.dataset.colorScheme
+			Root.dataset.colorScheme = val^1
+			localStorage.colorScheme = val^1
+			Toggle.title = Toggle.textContent = prif[val]+suff
 		})
 		Header
 			? Header.before(Toggle)
