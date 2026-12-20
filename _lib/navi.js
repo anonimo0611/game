@@ -6,8 +6,30 @@
 
 	function setup() {
 		const Toggle  = document.createElement('button')
-		const Header  = dqs('header')
-		const NavRoot = dqs('header > nav')
+		const Header  = dqs('body > header')
+		const NavRoot = dqs('body > header > nav')
+
+
+		// Light-Darkモード切り替え
+		;(function() {
+			const prif = ['ライトモード','ダークモード']
+			const suff = 'に切り替える'
+			const
+			Toggle = document.createElement('button')
+			Toggle.id = 'light-dark-btn'
+			Toggle.title = Toggle.textContent = prif[ColorSchemeIdx^1]+suff
+			Toggle.addEventListener('click', ()=> {
+				const val =  Number(Root.dataset.colorScheme)^1
+				Root.dataset.colorScheme = val
+				localStorage.colorScheme = val
+				Toggle.title = Toggle.textContent = prif[val^1]+suff
+			})
+			Header
+				? Header.before(Toggle)
+				: document.body.prepend(Toggle)
+		})()
+
+		if (Header) return
 
 		// ビューポートの高さに応じてヘッダーの高さを調整
 		Header && $on('resize', ()=> {
@@ -41,24 +63,6 @@
 					&& (NavRoot.dataset.hidden = true)
 					&& (Toggle.title = prif+suff[1])
 			})
-		})()
-
-		// Light-Darkモード切り替え
-		;(function() {
-			if (!Header) return
-			const prif = ['ライトモード','ダークモード']
-			const suff = 'に切り替える'
-			const
-			Toggle = document.createElement('button')
-			Toggle.id = 'light-dark-btn'
-			Toggle.title = Toggle.textContent = prif[ColorSchemeIdx^1]+suff
-			Toggle.addEventListener('click', ()=> {
-				const val =  Number(Root.dataset.colorScheme)^1
-				Root.dataset.colorScheme = val
-				localStorage.colorScheme = val
-				Toggle.title = Toggle.textContent = prif[val^1]+suff
-			})
-			Header.before(Toggle)
 		})()
 
 		// スクロールに応じて目次のアンカーを強調
