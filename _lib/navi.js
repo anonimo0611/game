@@ -1,8 +1,11 @@
 ﻿{
-	const Root = document.documentElement
-	const ColorSchemeIdx = Root.dataset.colorScheme =
-		(+JSON.parse(localStorage.colorScheme||null) ?? null) ??
-			+window.matchMedia('(prefers-color-scheme:dark)').matches
+	const root = document.documentElement
+	;(function() {// カラースキーム初期化
+		const data = localStorage.getItem('colorScheme')
+		root.dataset.colorScheme =
+		localStorage.colorScheme =
+			data ?? +matchMedia('(prefers-color-scheme:dark)').matches
+	})()
 
 	function setup() {
 		const Toggle  = document.createElement('button')
@@ -17,10 +20,10 @@
 			const
 			Toggle = document.createElement('button')
 			Toggle.id = 'light-dark-btn'
-			Toggle.title = Toggle.textContent = prif[ColorSchemeIdx^1]+suff
+			Toggle.title = Toggle.textContent = prif[+root.dataset.colorScheme]+suff
 			Toggle.addEventListener('click', ()=> {
-				const val =  Number(Root.dataset.colorScheme)^1
-				Root.dataset.colorScheme = val
+				const val =  Number(root.dataset.colorScheme)^1
+				root.dataset.colorScheme = val
 				localStorage.colorScheme = val
 				Toggle.title = Toggle.textContent = prif[val^1]+suff
 			})
