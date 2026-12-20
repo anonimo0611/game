@@ -61,27 +61,27 @@
 	table {
 		--group-bg1:    #362d1c;
 		--group-bg2:    #453820;
-		--border-color: #555048;
+		--border-color: #888;
 
 		thead, tbody th, tfoot {
 			background-color: #2e2c29;
 		}
-		thead th.fruits { background: #4a374c; }
-		colgroup.fruits { background: #2c212e; }
+		thead th.fruits { background: #5b445e; }
+		colgroup.fruits { background: #3f3042; }
 
-		thead th.speed  { background: #474036; }
-		colgroup.speed  { background: #292621; }
+		thead th.speed  { background: #756a5a; }
+		colgroup.speed  { background: #49453d; }
 
-		thead th.spurt  { background: #592b40; }
-		colgroup.spurt  { background: #331c26; }
+		thead th.spurt  { background: #803e5b; }
+		colgroup.spurt  { background: #4d2b3a; }
 
-		thead th.fright { background: #2c3159; }
-		colgroup.fright { background: #1d2038; }
+		thead th.fright { background: #414983; }
+		colgroup.fright { background: #2a2e50; }
 
-		col.hlight         { background-color: rgba(255 255 255 / 0.08); }
+		col.hlight         { background-color: rgba(0, 0, 0, 0.466) }
 		thead th.hlight    { background-color: #4d4332; }
-		tbody tr:hover     { --hilight-bgcolor: rgba(255 255 255 / 0.08); }
-		th:hover, td:hover { --hilight-bgcolor: #523343; }
+		tbody tr:hover     { --hilight-bgcolor: rgba(0, 0, 0, 0.466) }
+		th:hover, td:hover { --hilight-bgcolor: #44575c; }
 		td:empty::before   { color: #888; }
 	}
 
@@ -140,9 +140,9 @@
 
 	/* Balloon colors */
 	.balloon {
-		--color:        #ebe3e0;
-		--bgcolor:      #3b2a24;
-		--border-color: #786862;
+		--color:        #000;
+		--bgcolor:      #e6a38c;
+		--border-color: #aaa;
 	}
 
 	/* Navigation */
