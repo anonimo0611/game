@@ -167,8 +167,13 @@ header ul.toc:first-of-type::before  {
 
 /* Toggle light or dark mode */
 button#light-dark-btn {
-	background: #000;
-	mask: no-repeat center/contain var(--moon-svg-url);
+	&:focus-visible{
+		outline-color: #c22c40 !important;
+	}
+	&::before {
+		background: #000;
+		mask: no-repeat center/contain var(--moon-svg-url);
+	}
 }
 
 /* Table of contents */

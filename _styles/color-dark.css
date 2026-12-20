@@ -166,8 +166,13 @@
 
 	/* Toggle light or dark mode */
 	button#light-dark-btn {
-		background: #fff;
-		mask: no-repeat center/contain var(--sun-svg-url);
+		&:focus-visible{
+			outline-color: #f28568;
+		}
+		&::before {
+			background: #fff;
+			mask: no-repeat center/contain var(--sun-svg-url);
+		}
 	}
 
 	/* Table of contents */
