@@ -108,15 +108,28 @@ ul.flex {
 
 /* Toggle button */
 #nav-toggle {
-	text-indent: -100em;
+	text-indent: -100rem;
 	box-sizing: border-box;
 	border: solid 1px var(--border-color);
 	border-radius: .3em;
-	width:  1.4rem;
-	height: 1.4rem;
+	width:  1.5rem;
+	height: 1.5rem;
 	box-sizing: border-box;
 	display: none;
 	&:hover {cursor: pointer}
+}
+
+/* Toggle light or dark mode */
+button#light-dark-btn {
+	text-indent: -100rem;
+	position: fixed;
+	top: .5em;
+	right: .5em;
+	z-index: 100;
+	display: inline-block;
+	width:  1.8rem;
+	height: 1.8rem;
+	cursor: pointer;
 }
 
 nav {
@@ -264,6 +277,7 @@ a[href].fragment {
 		}
 	}
 }
-a[href].fragment:focus {
+a[href].fragment:focus-visible {
 	text-decoration: none;
 }
+

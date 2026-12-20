@@ -1,0 +1,224 @@
+[data-color-scheme="1"] {
+	:root {
+		color-scheme: dark;
+	}
+
+	body {
+		color: #ece6d8;
+		background: #1a1712;
+		--border-l-color: #3d3526;
+		--border-color:   #574b34;
+		--table-bgcolor:  #211d17;
+	}
+
+	#main-content {
+		background: #221e17;
+		hr { --border-color: #6e5e28; }
+	}
+
+	/* Headings */
+	h1, h2, h3, h4, h5, h6 {
+		color: #f0959c;
+	}
+
+	/* Unordered list */
+	li { --marker-color: #ff66cc; }
+	:not(.rel) > ul:not(.simple) {
+		ul > li::before {
+			background-color: #4dd2f0;
+		}
+		ul ul > li::before {
+			background-color: #5ce645;
+		}
+	}
+
+	/* Definition list */
+	dl {
+		--Q-color: #f28d6b;
+		--A-color: #ff66c4;
+	}
+
+	/* Long quotation */
+	blockquote {
+		color: #d6cfc2;
+		background: #2b271c;
+		--border-color: #7a6b6b;
+		+ p.cite {
+			color: #1a1712;
+			background: #bed47f;
+		}
+	}
+
+	/* Tables */
+	.table {
+		--th-color:   #e8e0d5;
+		--th-bgcolor: #362e26;
+		--td-color:   #e0d8cc;
+		--td-bgcolor: var(--table-bgcolor);
+	}
+	table {
+		--group-bg1:    #362d1c;
+		--group-bg2:    #453820;
+		--border-color: #555048;
+
+		thead, tbody th, tfoot {
+			background-color: #2e2c29;
+		}
+		thead th.fruits { background: #4a374c; }
+		colgroup.fruits { background: #2c212e; }
+
+		thead th.speed  { background: #474036; }
+		colgroup.speed  { background: #292621; }
+
+		thead th.spurt  { background: #592b40; }
+		colgroup.spurt  { background: #331c26; }
+
+		thead th.fright { background: #2c3159; }
+		colgroup.fright { background: #1d2038; }
+
+		col.hlight         { background-color: rgba(255 255 255 / 0.08); }
+		thead th.hlight    { background-color: #4d4332; }
+		tbody tr:hover     { --hilight-bgcolor: rgba(255 255 255 / 0.08); }
+		th:hover, td:hover { --hilight-bgcolor: #523343; }
+		td:empty::before   { color: #888; }
+	}
+
+	/* Notes */
+	.note {
+		--color: #f0a856;
+	}
+	aside.note {
+		color: #e3d3d1;
+		background: #302521;
+		--border-color: #7d5c5c;
+	}
+	section.note {
+		color: #dcd5c9;
+		background: #2b251d;
+		h2, h3 {
+			color: #f0e6e8;
+			background: #472e35;
+			--border-color: #7a654e;
+		}
+		ul {
+			background: #24201a;
+		}
+	}
+
+	/* Phrase elements */
+	em {
+		color: #f28568;
+	}
+	dfn {
+		color: #f5b3b3;
+		background: linear-gradient(transparent 70%, #c56697 100%);
+	}
+	cite {
+		color: #9be876;
+		background: linear-gradient(transparent 70%, #6cff28 100%);
+	}
+	abbr[title] {
+		--border-color: #f58fc7;
+	}
+	kbd {
+		color: #e6e6e6;
+		background: #33302b;
+		--border-color: #666057;
+	}
+
+	/* Ghost colors (暗い背景でもキャラの色味が分かりやすく、黒文字が読める明度を維持) */
+	.bg-Akabei { color: #111; background-color: #e66768; }
+	.bg-Pinky  { color: #111; background-color: #eb9bb3; }
+	.bg-Aosuke { color: #111; background-color: #6cc4e0; }
+	.bg-Guzuta { color: #111; background-color: #e6be6e; }
+
+	.light-bg-Pinky  { background: #3b232b; }
+	.light-bg-Aosuke { background: #1d353d; }
+	.light-bg-Guzuta { background: #3b311e; }
+
+	/* Balloon colors */
+	.balloon {
+		--color:        #ebe3e0;
+		--bgcolor:      #3b2a24;
+		--border-color: #786862;
+	}
+
+	/* Navigation */
+	nav, #toc {
+		--bgcolor: #292318;
+	}
+	header > nav, #toc {
+		color: #b8b0a2;
+	}
+	div.nav::before,
+	header ul.toc:first-of-type::before {
+		color: #d698b3;
+	}
+
+	/* Toggle button */
+	#nav-toggle {
+		--border-color: #666;
+		background-color: #fff;
+		&:hover { background-color: #fee; }
+	}
+
+	/* Toggle light or dark mode */
+	button#light-dark-btn {
+		background: #fff;
+		mask: no-repeat center/contain var(--sun-svg-url);
+	}
+
+	/* Table of contents */
+	#toc h2 {
+		color: #f0959c;
+		background-color: #382a23;
+	}
+	nav a[href], main .toc a[href] {
+		text-decoration-color: #8c4d52;
+	}
+
+	/* Anchor */
+	a:link, a:visited {
+		color: #ff7a8c;
+	}
+	a[href] {
+		--focused-bgcolor: #4d2642;
+		--underline-color: #9e5c4c;
+		&:hover {
+			background-color: #5f4e1c;
+		}
+		&:active {
+			color: #ec9f95 !important;
+		}
+	}
+
+	/* Relationship navigation */
+	nav.rel {
+		a[href] kbd {
+			text-decoration-color: #9e564f;
+		}
+		.none {
+			color: #9e7413;
+		}
+	}
+
+	/* Current page / section */
+	nav {
+		--color:  #5ce0cf; 
+		--bgline: #59b62e;/*2d5918*/
+	}
+	a[href].current {
+		color: var(--color);
+		&:not(:active):hover {
+			background: #3c5a2f !important;
+		}
+	}
+
+	/* Heading anchor */
+	a[href].fragment {
+		&:hover { text-decoration-color: #deaff0 !important; } /*9c7aa8*/
+	}
+	:is(h2, h3, h4, h5, h6) > a[href].fragment::after {
+		background-color: #fff !important;
+	}
+}

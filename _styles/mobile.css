@@ -58,7 +58,11 @@
 	#nav-toggle {
 		display: block;
 	}
-	#main {
+	button#light-dark-btn {
+		width:  1.5rem;
+		height: 1.5rem;
+		top: .3em;
+		right: 0;
 	}
 	#main-content {
 		border-radius: 0;

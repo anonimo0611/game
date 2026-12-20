@@ -346,14 +346,13 @@ a[href] {
 	text-decoration-line: underline;
 	text-underline-offset: 2px;
 	text-decoration-thickness: 2px;
+	border-radius: .2em;
 	padding: 0 .1em;
 	&:hover {
 		text-decoration: none;
-		border-radius: .3em;
 	}
-	&:focus {
+	&:focus-visible {
 		text-decoration: none;
-		border-radius: .3em;
 		position: relative;
 		z-index: 10;
 	}
