@@ -223,7 +223,7 @@
 
 	/* Heading anchor */
 	a[href].fragment {
-		&:hover { text-decoration-color: #deaff0 !important; } /*9c7aa8*/
+		&:hover { text-decoration-color: currentColor !important; } /*9c7aa8*/
 	}
 	:is(h2, h3, h4, h5, h6) > a[href].fragment::after {
 		background-color: #fff !important;
