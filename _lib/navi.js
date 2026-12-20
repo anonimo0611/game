@@ -21,20 +21,19 @@ $(()=> {
 		Toggle.id = 'light-dark-btn'
 		Toggle.title = Toggle.textContent = prif[+Root.dataset.colorScheme^1]+suff
 		Toggle.addEventListener('click', ()=> {
-			const val =  +Root.dataset.colorScheme
-			Root.dataset.colorScheme = val^1
-			localStorage.colorScheme = val^1
-			Toggle.title = Toggle.textContent = prif[val]+suff
+			const scheme =  +Root.dataset.colorScheme
+			Root.dataset.colorScheme = scheme^1
+			localStorage.colorScheme = scheme^1
+			Toggle.title = Toggle.textContent = prif[scheme]+suff
 		})
 		Header
 			? Header.before(Toggle)
 			: document.body.prepend(Toggle)
 	})()
-
-	if (Header) return
+	if (!Header) return
 
 	// ビューポートの高さに応じてヘッダーの高さを調整
-	Header && $on('resize', ()=> {
+	$on('resize', ()=> {
 		if (Toggle.offsetHeight) {
 			Header.style.height = ''
 			return;
@@ -134,7 +133,7 @@ $(()=> {
 	})()
 
 	// 見出し位置へスクロール
-	$('header').on('click', 'a[href^="#"]', e=> {
+	$(Header).on('click', 'a[href^="#"]', e=> {
 		const a = /**@type {?HTMLAnchorElement}*/(e.target)
 		const h = $(a.hash).get(0)
 		if (h) {
@@ -145,7 +144,7 @@ $(()=> {
 	})
 
 	// フォーカスされたらナビ表示
-	$('header').on('focus', 'a[href]', ()=> {
+	$(Header).on('focus', 'a[href]', ()=> {
 		NavRoot.dataset.hidden = 'false'
 	})
 
