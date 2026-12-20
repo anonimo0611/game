@@ -1,11 +1,11 @@
 ﻿{
 	const root = document.documentElement
-	;(function() {// カラースキーム初期化
-		const data = localStorage.getItem('colorScheme')
+	{// カラースキーム初期化
+		const scheme = localStorage.getItem('colorScheme')
 		root.dataset.colorScheme =
 		localStorage.colorScheme =
-			data ?? +matchMedia('(prefers-color-scheme:dark)').matches
-	})()
+			scheme ?? +matchMedia('(prefers-color-scheme:dark)').matches
+	}
 
 	function setup() {
 		const Toggle  = document.createElement('button')
