@@ -46,6 +46,8 @@
 		+ p.cite {
 			color: #1a1712;
 			background: #bed47f;
+			a[href]{color:#631818}
+			a[href]:hover{background:#ebadad}
 		}
 	}
 
