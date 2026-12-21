@@ -78,7 +78,7 @@ $(()=> {
 
 		const navEntry = /** @type {[HTMLElement,HTMLAnchorElement][]}*/([])
 		secs.forEach(sec=> {
-			const selector = 'section:has(> :is(h2,h3)):not(.note):not(.not-toc)'
+			const selector = 'section:has(> :is(h2,h3)):not(.note)'
 			const target = /**@type {HTMLElement}*/(sec.querySelector(selector) || sec)
 			const a = /**@type {?HTMLAnchorElement}*/(Header.querySelector(`[href="#${sec.id}"]`))
 			a && navEntry.push([target,a])
@@ -135,7 +135,7 @@ $(()=> {
 				return rect.top <= topMargin+10 && rect.bottom >= topMargin
 			})
 			currentTarget
-				? updateHighlight(navMap.get(currentTarget[1]))
+				? updateHighlight(navMap.get(currentTarget[0]))
 				: window.scrollY === 0 && updateHighlight(navEntry[0][1])
 		}
 		addEventListener('scroll', onScroll, {passive:true})
