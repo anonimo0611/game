@@ -3,32 +3,61 @@ const {isArray}= Array
 const {assign,defineProperty,entries,freeze,hasOwn,keys,values}= Object
 const {PI,cos,sin,atan2,abs,min,max,sqrt,random,round,trunc:int}= Math
 
-const isBool = arg => arg === true || arg === false
-const isElm  = arg => arg instanceof HTMLElement
-const isStr  = arg => typeof(arg) === 'string'
-const isNum  = arg => typeof(arg) === 'number' && !isNaN(arg)
-const isObj  = arg => typeof(arg) === 'object' && arg !== null && !isArray(arg)
-const isFun  = arg => typeof(arg) === 'function'
+const isBool = (/**@type {unknown}*/arg) => arg === true || arg === false
+const isElm  = (/**@type {unknown}*/arg) => arg instanceof HTMLElement
+const isStr  = (/**@type {unknown}*/arg) => typeof(arg) === 'string'
+const isNum  = (/**@type {unknown}*/arg) => typeof(arg) === 'number' && !isNaN(arg)
+const isObj  = (/**@type {unknown}*/arg) => typeof(arg) === 'object' && arg !== null && !isArray(arg)
+const isFun  = (/**@type {unknown}*/arg) => typeof(arg) === 'function'
 
-const dRoot = document.documentElement
-const byId  = id=> document.getElementById(id)
+/**
+ @param {string} id
+*/const byId  = id=> document.getElementById(id)
 
-/** @returns {?HTMLElement} */
-const dqs = sel=> document.querySelector(sel)
+/**
+ @param {string} sel
+ @returns {?HTMLElement}
+*/const dqs = sel=> document.querySelector(sel)
 
-/** @return {NodeListOf<HTMLElement>} */
-const dqsAll = sel=> document.querySelectorAll(sel)
+/**
+ @param {string} sel
+ @returns {NodeListOf<HTMLElement>}
+*/const dqsAll = sel=> document.querySelectorAll(sel)
 
-const between    = (n, min, max)  => (n >= min && n <= max)
-const clamp      = (n,_min,_max)  => min(max(n,_min), _max)
-const randInt    = (min, max)     => int(random() * (max-min+1) + min)
-const getDist    = (v1={}, v2={}) => sqrt((v1.x-v2.x)**2 + (v1.y-v2.y)**2)
-const splitByBar = arg => isStr(arg) && (arg=arg.trim()) && arg.split('|') || []
-const randChoice = arg => isArray(arg)? arg[randInt(0, arg.length-1)] : []
-const toNumber   = (arg, def=NaN) => !isNum(+arg) ||
+/**
+ @param {number} n
+ @param {number} min
+ @param {number} max
+*/const between    = (n, min, max)  => (n >= min && n <= max)
+
+/**
+ @param {number} n
+ @param {number} min
+ @param {number} max
+*/const clamp = (n,min,max)=> Math.min(Math.max(n,min), max)
+
+/**
+ @param {number} min
+ @param {number} max
+*/const randInt = (min,max)=> Math.floor(random() * (max-min+1) + min)
+
+/**
+ @param {{x:number, y:number}} v1
+ @param {{x:number, y:number}} v2
+*/const getDist    = (v1, v2) => sqrt((v1.x-v2.x)**2 + (v1.y-v2.y)**2)
+
+/**
+ @param {string} arg
+*/const splitByBar = arg => (arg=arg.trim()) && arg.split('|') || []
+
+/**
+ @template T
+ @param  {readonly T[]} array
+ @return {T}
+*/const randChoice = array=> array[randInt(0, array.length-1)]
+
+/**
+ * @param {string|number} arg
+ * @param {number} def
+ */const toNumber   = (arg, def=NaN) => !isNum(+arg) ||
 	!isNum(arg) && !isStr(arg) || String(arg).trim() === '' ? def : +arg
-
-'on|off|offon|one|trigger|ready'.split('|').forEach(m=> {
-	window['$'+m]= (...a)=> $(window)[m](...a)
-	Object.defineProperty(window,'$'+m,{writable:false})
-})
