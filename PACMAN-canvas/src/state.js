@@ -7,7 +7,7 @@ const States = /**@type {const}*/([
 	'RoundEnds','PacDying','Flashing','Cutscene','GameOver','Quit'
 ])
 
-/** @extends {AState<StateType,States,globalThis>} */
+/** @extends {AState<StateType,typeof States,typeof globalThis>} */
 class GameState extends AState {
 	constructor() {super(globalThis, States)}
 	get isStarting() {return State.isNewGame || State.isReady}
