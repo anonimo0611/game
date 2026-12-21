@@ -1,4 +1,4 @@
-﻿(function() {
+﻿{
 	const dWrap = byId('a1-wrapper');
 	if (dWrap) {
 		const fitViewport = ()=> {
@@ -9,4 +9,4 @@
 		fitViewport();
 		window.addEventListener('resize', fitViewport);
 	}
-})()
+}
