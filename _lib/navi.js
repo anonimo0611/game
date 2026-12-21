@@ -78,7 +78,8 @@ $(()=> {
 
 		const navEntry = /** @type {[HTMLElement,HTMLAnchorElement][]}*/([])
 		secs.forEach(sec=> {
-			const target = /**@type {HTMLElement}*/(sec.querySelector('h1,h2,h3') || sec)
+			const selector = 'section:has(> :is(h2,h3)):not(.note)'
+			const target = /**@type {HTMLElement}*/(sec.querySelector(selector) || sec)
 			const a = /**@type {?HTMLAnchorElement}*/(Header.querySelector(`[href="#${sec.id}"]`))
 			a && navEntry.push([target,a])
 			a && navMap.set(target,a)
