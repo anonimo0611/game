@@ -140,7 +140,7 @@ export const [StateType,createState] = function() {
 	/**
 	 * @typedef {typeof States[number]} StateType
 	 * @typedef {StateDef.Fluent<State,StateType>} IState
-	 * @extends {AState<StateType,States,Ghost>}
+	 * @extends {AState<StateType,typeof States,Ghost>}
 	 */
 	class State extends AState {
 		constructor(/**@type {Ghost}*/g) {
