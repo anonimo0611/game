@@ -78,7 +78,7 @@ $(()=> {
 
 		const navEntry = /** @type {[HTMLElement,HTMLAnchorElement][]}*/([])
 		secs.forEach(sec=> {
-			const selector = 'section:has(> :is(h2,h3)):not(.note)'
+			const selector = 'section:has(> :is(h2,h3)):not(.note):not(.not-toc)'
 			const target = /**@type {HTMLElement}*/(sec.querySelector(selector) || sec)
 			const a = /**@type {?HTMLAnchorElement}*/(Header.querySelector(`[href="#${sec.id}"]`))
 			a && navEntry.push([target,a])
