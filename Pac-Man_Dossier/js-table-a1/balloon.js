@@ -1,13 +1,13 @@
-﻿/** @type {HTMLTableElement} Tbl */
-const Tbl = document.querySelector('#table-a1')
-/** @type {HTMLDivElement} Bal */
-const Bal = $('<div id="a1-balloon" class="balloon"></div>').hide().get(0)
+﻿
+const Tbl = /**@type {HTMLTableElement}*/(document.querySelector('#table-a1'))
+const Bal = /**@type {HTMLDivElement}*/($('<div id="a1-balloon" class="balloon"></div>').hide().get(0))
 
+/** @param {JQuery.TriggeredEvent<HTMLTableCellElement,undefined,HTMLTableCellElement,HTMLTableCellElement>} e */
 function balloon(e) {
-	/** @type {HTMLTableCellElement} Tbl */
-	const cell     = e.target.closest('td')
+	if (!Tbl.tHead) return
+	const cell     = e.currentTarget
 	const cellIdx  = cell.cellIndex
-	const rowCell  = cell.parentNode.cells[0]
+	const rowCell  = /**@type {HTMLTableRowElement}*/(cell.parentNode).cells[0]
 	const colCell  = Tbl.tHead.rows[0].cells[cellIdx]
 	const firstTR  = Tbl.tBodies[0].rows[0]
 	const tableW   = Tbl.offsetWidth
@@ -25,7 +25,8 @@ function balloon(e) {
 		? `${cell.offsetHeight}px + ${taleSize}`
 		: `${-Bal.offsetHeight}px - ${taleSize}`
 
-	$(Bal).css('top', `calc(${top}px + ${h})`);
+	$(Bal)
+		.css('top', `calc(${top}px + ${h})`);
 	if (tableW < left + Bal.offsetWidth + cell.offsetHeight) {
 		const ofstLeft = left - (tableW - Bal.offsetWidth) + cellHW - 2;
 		$(Bal)
@@ -41,10 +42,12 @@ function balloon(e) {
 }
 {
 	const ClickEv = window.ontouchstart? 'touchend' : 'mousedown'
-	const hide = e=> {
-		!e.target.closest(`#${Tbl.id} td`) && $(Bal).hide()
-	}
-	Tbl.parentNode.insertBefore(Bal, Tbl.nextSibling)
-	$('td').on(ClickEv, balloon)
+
+	/** @param {JQuery.TriggeredEvent} e */
+	const hide = e=> !e.target.closest(`#${Tbl.id} td`) && $(Bal).hide()
+
+	Tbl.parentNode?.insertBefore(Bal, Tbl.nextSibling)
+	;/**@type {JQuery<HTMLTableCellElement>}*/($('td')).on(ClickEv, balloon)
+
 	$(window).on(ClickEv, hide)
 }

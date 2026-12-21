@@ -1,11 +1,12 @@
-﻿if (document.body.id == 'appendix-a1') {
+﻿(function() {
 	const dWrap = byId('a1-wrapper');
-	const fitViewport = ()=> {
-		const s = Math.min(
-			innerWidth  / dWrap.offsetWidth,
-			innerHeight / dWrap.offsetHeight);
-		dWrap.style.transform = `scale(${s * .98})`;
+	if (dWrap) {
+		const fitViewport = ()=> {
+			const ws = innerWidth  / dWrap.offsetWidth
+			const hs = innerHeight / dWrap.offsetHeight
+			dWrap.style.scale = `${Math.min(ws, hs) * .98}`;
+		}
+		fitViewport();
+		window.addEventListener('resize', fitViewport);
 	}
-	fitViewport();
-	window.addEventListener('resize', fitViewport);
-}
+})()
