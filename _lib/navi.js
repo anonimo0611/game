@@ -1,4 +1,4 @@
-﻿
+﻿import {qSel,qSelAll,reqInput} from './util.js'
 {// カラースキーム初期化
 	const
 	dRoot = document.documentElement
@@ -76,15 +76,12 @@ $(()=> {
 	// スクロールに応じて目次のアンカーを強調
 	;(()=> {
 		/** @typedef {HTMLAnchorElement} A */
-		const Secs   = qSelAll('#main-content,section[id]')
 		const Entry  = /**@type {[HTMLElement,A][]}*/([])
 		const NavMap = /**@type {Map<HTMLElement,A>}*/(new Map)
 		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
 
-		Secs.forEach(sec=> {
-			const selector = 'section:has(> :is(h2,h3)):not(.note)'
-			const section  = /**@type {HTMLElement}*/(sec.querySelector(selector) || sec)
-			const anchor   = /**@type {?A}*/(Header.querySelector(`a[href="#${sec.id}"]`))
+		qSelAll('section[id]').forEach(section=> {
+			const anchor = /**@type {?A}*/(Header.querySelector(`a[href="#${section.id}"]`))
 			anchor && Entry.push([section,anchor])
 			anchor && NavMap.set(section,anchor)
 		})
@@ -104,11 +101,11 @@ $(()=> {
 		}
 
 		const observer = new IntersectionObserver(entries=> {
-			const visibleEntry = entries.find(e=> e.isIntersecting)
-			if (visibleEntry) {
-				const target = /**@type {HTMLElement}*/(visibleEntry.target)
-				updateHighlight(NavMap.get(target))
-			}
+		const visibleEntries = entries.filter(e=> e.isIntersecting)
+		if (visibleEntries.length > 0) {
+			const target = /**@type {HTMLElement}*/(visibleEntries.at(-1)?.target)
+			updateHighlight(NavMap.get(target))
+		}
 		},{
 			rootMargin: `-${emToPx(1)}px 0px -95% 0px`,
 			threshold: [0, 1.0]
@@ -133,7 +130,7 @@ $(()=> {
 				return
 			}
 			const topMargin = emToPx(1)
-			const currentTarget = Entry.find(([target])=> {
+			const currentTarget = Entry.findLast(([target])=> {
 				const  rect = target.getBoundingClientRect()
 				return rect.top <= topMargin+10 && rect.bottom >= topMargin
 			})
