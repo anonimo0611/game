@@ -9,7 +9,7 @@
 	if (localStorage.getItem('colorScheme') == null)
 		localStorage.colorScheme = +dRoot.dataset.colorScheme
 }
-$(()=> {
+$(function() {
 	const dRoot   = document.documentElement
 	const Toggle  = document.createElement('button')
 	const Header  = qSel('body > header')
@@ -74,14 +74,15 @@ $(()=> {
 	})()
 
 	// スクロールに応じて目次のアンカーを強調
-	;(()=> {
+	;(function() {
 		/** @typedef {HTMLAnchorElement} A */
 		const Entry  = /**@type {[HTMLElement,A][]}*/([])
 		const NavMap = /**@type {Map<HTMLElement,A>}*/(new Map)
 		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
 
 		qSelAll('section[id]').forEach(section=> {
-			const anchor = /**@type {?A}*/(Header.querySelector(`a[href="#${section.id}"]`))
+			const
+			anchor = /**@type {?A}*/(Header.querySelector(`a[href="#${section.id}"]`))
 			anchor && Entry.push([section,anchor])
 			anchor && NavMap.set(section,anchor)
 		})
