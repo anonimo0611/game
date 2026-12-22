@@ -81,68 +81,79 @@ $(function() {
 		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
 
 		qSelAll('section[id]').forEach(section=> {
-			const
-			anchor = /**@type {?A}*/(Header.querySelector(`a[href="#${section.id}"]`))
-			anchor && Entry.push({section,anchor})
-			anchor && NavMap.set(section,anchor)
+			const anchor = /**@type {?A}*/(Header.querySelector(`a[href="#${section.id}"]`))
+			if (anchor) {
+				Entry.push({section,anchor})
+				NavMap.set(section,anchor)
+			}
 		})
+		if (Entry.length === 0)
+			return
 
 		let
 		currentA = /**@type {?A}*/(qSel('.to-top > a[href]'))
 		currentA?.classList.add('current')
 		const TopAnchor = Entry[0].anchor
-		const LstAnchor = Entry[Entry.length-1].anchor
+		const LstAnchor = Entry[Entry.length - 1].anchor
 
 		/** @param {A} [anchor] */
 		const updateHighlight = anchor=> {
-			if (!anchor || anchor === currentA)
-				return
+			if (!anchor || anchor === currentA) return
 			currentA?.classList.remove('current')
 			currentA = anchor
 			anchor.classList.add('current')
-			anchor.scrollIntoView({behavior:'auto',block:'nearest'})
+			anchor.scrollIntoView({behavior:'auto', block:'nearest'})
 		}
 
-		const observer = new IntersectionObserver(entries=> {
-		const visibleEntries = entries.filter(e=> e.isIntersecting)
-		if (visibleEntries.length > 0) {
-			const target = /**@type {HTMLElement}*/(visibleEntries.at(-1)?.target)
-			updateHighlight(NavMap.get(target))
-		}
-		},{
-			rootMargin: `-${emToPx(1)}px 0px -95% 0px`,
-			threshold: [0, 1.0]
-		})
-
-		NavMap.forEach((_,target)=> observer.observe(target))
+		let isClickScrolling = false
+		let clickScrollTimer = 0
 		Header.addEventListener('click', e=> {
 			if (e.target instanceof HTMLElement) {
-				const /**@type {?A}*/
-				a = e.target.closest('a')
-				a?.hash && updateHighlight(a)
+				const a = e.target.closest('a')
+				if (a?.hash) {
+					updateHighlight(a)
+					isClickScrolling = true
+					clearTimeout(clickScrollTimer)
+					clickScrollTimer = window.setTimeout(()=> {isClickScrolling=false}, 800)
+				}
 			}
 		})
-		let scrollTimeout = 0
-		function onScroll() {
-			clearTimeout(scrollTimeout)
-			scrollTimeout = window.setTimeout(syncNavigation, 100)
-		}
+
 		function syncNavigation() {
-			if ((window.innerHeight+window.scrollY) >= dRoot.scrollHeight-2) {
+			if (isClickScrolling)
+				return
+
+			if ((window.innerHeight + window.scrollY) >= dRoot.scrollHeight - 2) {
 				updateHighlight(LstAnchor)
 				return
 			}
-			const topMargin = emToPx(1)
+
+			const offset = emToPx(2)
+			if (window.scrollY <= 10 || Entry[0].section.getBoundingClientRect().top > offset) {
+				updateHighlight(TopAnchor)
+				return
+			}
+
 			const currentTarget = Entry.findLast(({section})=> {
-				const  rect = section.getBoundingClientRect()
-				return rect.top <= topMargin+10 && rect.bottom >= topMargin
+				return section.getBoundingClientRect().top <= offset
 			})
-			currentTarget
-				? updateHighlight(NavMap.get(currentTarget.section))
-				: window.scrollY == 0 && updateHighlight(TopAnchor)
+			if (currentTarget) {
+				updateHighlight(currentTarget.anchor)
+			}
 		}
+
+		let ticking = false
+		addEventListener('scroll', ()=> {
+			if (!ticking) {
+				requestAnimationFrame(()=> {
+					syncNavigation()
+					ticking = false
+				})
+				ticking = true
+			}
+		}, {passive:true})
+
 		syncNavigation()
-		addEventListener('scroll', onScroll, {passive:true})
 	})()
 
 	// 見出し位置へスクロール
