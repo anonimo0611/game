@@ -59,6 +59,7 @@
 		display: block;
 	}
 	button#light-dark-btn {
+		position: absolute;
 		width:  1.5rem;
 		height: 1.5rem;
 		top: .3em;
