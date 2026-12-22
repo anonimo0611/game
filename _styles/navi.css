@@ -251,7 +251,7 @@ nav li:not(:only-child) {
 		font-weight: bolder;
 	}
 	/* Anchor */
-	nav a[href].current {
+	a[href].current {
 		text-decoration: none;
 	}
 }
