@@ -1,4 +1,4 @@
-﻿export {}
+﻿import {reqTable} from '../../_lib/util.js'
 const Table = reqTable('#table-a1')
 const TableCols = Table.querySelectorAll('col')
 const THeadRows = Table.tHead ? [...Table.tHead.rows] : []

@@ -1,4 +1,5 @@
-﻿{
+﻿import {reqElem} from '../../_lib/util.js'
+{
 	const dWrap = reqElem('#a1-wrapper')
 	const fitViewport = ()=> {
 		const ws = innerWidth  / dWrap.offsetWidth
