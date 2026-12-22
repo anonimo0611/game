@@ -109,7 +109,7 @@ class LiteYTEmbed extends HTMLElement {
 			const el = document.createElement('script');
 			el.src = 'https://www.youtube.com/iframe_api';
 			el.async = true;
-			el.onload = () => {
+			el.onload = ()=> {
 				if (!window.YT) {
 					rej(new Error('LiteYTEmbed: YouTube IFrame API failed to load.'));
 					return;
@@ -121,7 +121,7 @@ class LiteYTEmbed extends HTMLElement {
 		});
 	}
 
-	/** @param {URLSearchParams } params */
+	/** @param {URLSearchParams} params */
 	async addYTPlayerIframe(params) {
 		if (!this.videoId)
 			throw new Error('LiteYTEmbed: videoid attribute is required.');
@@ -164,7 +164,6 @@ class LiteYTEmbed extends HTMLElement {
 			return this.addYTPlayerIframe(params);
 		}
 
-		/** @type {HTMLIFrameElement} */
 		const
 		iframeEl = document.createElement('iframe');
 		iframeEl.width = '560';

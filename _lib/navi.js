@@ -1,16 +1,19 @@
 ﻿
 {// カラースキーム初期化
-	const dRoot  = document.documentElement
-	const scheme = localStorage.getItem('colorScheme')
-	localStorage.colorScheme =
-		scheme ?? +matchMedia('(prefers-color-scheme:dark)').matches
-	dRoot.dataset.colorScheme = String(localStorage.colorScheme)
+	const
+	dRoot = document.documentElement
+	dRoot.dataset.colorScheme =
+		String(localStorage.getItem('colorScheme')
+			?? +matchMedia('(prefers-color-scheme:dark)').matches)
+
+	if (localStorage.getItem('colorScheme') == null)
+		localStorage.colorScheme = +dRoot.dataset.colorScheme
 }
 $(()=> {
 	const dRoot   = document.documentElement
 	const Toggle  = document.createElement('button')
-	const Header  = dqs('body > header')
-	const NavRoot = dqs('body > header > nav')
+	const Header  = qSel('body > header')
+	const NavRoot = qSel('body > header > nav')
 
 	// Light-Darkモード切り替え
 	;(function() {
@@ -37,10 +40,10 @@ $(()=> {
 	$(window).on('resize', ()=> {
 		if (Toggle.offsetHeight) {
 			Header.style.height = ''
-			return;
+			return
 		}
-		const offsetTop = document.body.offsetTop;
-		Header.style.height = `calc(${innerHeight-offsetTop}px - 3em)`
+		const offsetTop = document.body.offsetTop
+		Header.style.height = `calc(${innerHeight - offsetTop}px - 3em)`
 	}).trigger('resize')
 
 	// ナビゲーションのトグルボタン
@@ -56,7 +59,7 @@ $(()=> {
 			const hidden = !data || data == 'true'
 			Toggle.textContent = Toggle.title
 			Toggle.title = prif+suff[+!hidden]
-			Header.dataset.hidden  = String(!hidden)
+			Header .dataset.hidden = String(!hidden)
 			NavRoot.dataset.hidden = String(!hidden)
 		})
 		Header.prepend(Toggle)
@@ -72,48 +75,51 @@ $(()=> {
 
 	// スクロールに応じて目次のアンカーを強調
 	;(()=> {
-		const secs   = document.querySelectorAll('#main-content,section[id]')
-		const navMap =  /**@type {Map<HTMLElement,HTMLElement>}*/(new Map)
-		const emToPx = (/**@type {number}*/em)=> em * parseFloat(getComputedStyle(dRoot).fontSize)
+		/** @typedef {HTMLAnchorElement} A */
+		const Secs   = qSelAll('#main-content,section[id]')
+		const Entry  = /**@type {[HTMLElement,A][]}*/([])
+		const NavMap = /**@type {Map<HTMLElement,A>}*/(new Map)
+		const LstSec = [...NavMap].pop()
+		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
 
-		const navEntry = /** @type {[HTMLElement,HTMLAnchorElement][]}*/([])
-		secs.forEach(sec=> {
+		Secs.forEach(sec=> {
 			const selector = 'section:has(> :is(h2,h3)):not(.note)'
-			const target = /**@type {HTMLElement}*/(sec.querySelector(selector) || sec)
-			const a = /**@type {?HTMLAnchorElement}*/(Header.querySelector(`[href="#${sec.id}"]`))
-			a && navEntry.push([target,a])
-			a && navMap.set(target,a)
+			const section  = /**@type {HTMLElement}*/(sec.querySelector(selector) || sec)
+			const anchor   = /**@type {?A}*/(Header.querySelector(`a[href="#${sec.id}"]`))
+			anchor && Entry.push([section,anchor])
+			anchor && NavMap.set(section,anchor)
 		})
 
-		let currentA = /**@type {?HTMLAnchorElement}*/(dqs('.to-top > a[href]'))
-			currentA?.classList.add('current')
+		let
+		currentA = /**@type {?A}*/(qSel('.to-top > a[href]'))
+		currentA?.classList.add('current')
 
-		/** @param {HTMLElement} [anchor] */
+		/** @param {A} [anchor] */
 		const updateHighlight = anchor=> {
-			if (!(anchor instanceof HTMLAnchorElement)) return
-			if (!anchor || anchor === currentA) return
+			if (!anchor || anchor === currentA)
+				return
 			currentA?.classList.remove('current')
-			anchor.classList.add('current')
 			currentA = anchor
+			anchor.classList.add('current')
 			anchor.scrollIntoView({behavior:'auto',block:'nearest'})
 		}
 
 		const observer = new IntersectionObserver(entries=> {
 			const visibleEntry = entries.find(e=> e.isIntersecting)
-			if (!visibleEntry) return
-			const
-			target = navMap.get(/**@type {HTMLElement}*/(visibleEntry.target))
-			target && updateHighlight(target)
-		}, {
+			if (visibleEntry) {
+				const target = /**@type {HTMLElement}*/(visibleEntry.target)
+				updateHighlight(NavMap.get(target))
+			}
+		},{
 			rootMargin: `-${emToPx(1)}px 0px -95% 0px`,
 			threshold: [0, 1.0]
 		})
 
-		navMap.forEach((_, target)=> observer.observe(target))
+		NavMap.forEach((_, target)=> observer.observe(target))
 		Header.addEventListener('click', e=> {
 			if (e.target instanceof HTMLElement) {
-				/** @type {?HTMLAnchorElement} */
-				const a = e.target.closest('a')
+				const /**@type {?A}*/
+				a = e.target.closest('a')
 				a?.hash && updateHighlight(a)
 			}
 		})
@@ -123,20 +129,18 @@ $(()=> {
 			scrollTimeout = window.setTimeout(syncNavigation, 100)
 		}
 		function syncNavigation() {
-			// 最下部判定
 			if ((window.innerHeight+window.scrollY) >= dRoot.scrollHeight-2) {
-				updateHighlight(navEntry[navEntry.length-1][1])
+				updateHighlight(Entry.at(-1)?.[1])
 				return
 			}
-			// 現在位置の再計算
 			const topMargin = emToPx(1)
-			const currentTarget = navEntry.find(([target])=> {
+			const currentTarget = Entry.find(([target])=> {
 				const  rect = target.getBoundingClientRect()
 				return rect.top <= topMargin+10 && rect.bottom >= topMargin
 			})
 			currentTarget
-				? updateHighlight(navMap.get(currentTarget[0]))
-				: window.scrollY === 0 && updateHighlight(navEntry[0][1])
+				? updateHighlight(NavMap.get(currentTarget[0]))
+				: window.scrollY === 0 && updateHighlight(Entry[0][1])
 		}
 		addEventListener('scroll', onScroll, {passive:true})
 	})()
@@ -144,11 +148,10 @@ $(()=> {
 	// 見出し位置へスクロール
 	$(Header).on('click', 'a[href^="#"]', e=> {
 		const a = /**@type {?HTMLAnchorElement}*/(e.target)
-		if (!a) return
-		const h = $(a.hash).get(0)
-		if (h) {
+		const h = (a && $(a.hash).get(0)) ?? null
+		if (a && h) {
 			e.preventDefault()
-			history.replaceState(null,'',a.hash);
+			history.replaceState(null, '', a.hash);
 			h.scrollIntoView()
 		}
 	})
@@ -161,13 +164,14 @@ $(()=> {
 	// 見出しへのリンクをコピー
 	$('a[href^="#"].fragment').on('click', e=> {
 		const a = /**@type {?HTMLAnchorElement}*/(e.target)
-		if (!a || !document.execCommand) return
+		if (!a || !document.execCommand)
+			return
 		e.preventDefault()
 		e.target.scrollIntoView()
 		const href  = a.href
 		const style = 'style="position:absolute;left:-1000px;top:-1000px"'
-		const input = /**@type {HTMLInputElement}*/($(`<input type="text" value="${href}" ${style}>`)[0])
-		document.body.appendChild(input)
+		const input = reqInput($(`<input type="text" value="${href}" ${style}>`)[0])
+		document.body.append(input)
 		input.select();document.execCommand('copy')
 		input.remove()
 	});
