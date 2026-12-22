@@ -1,24 +1,27 @@
 ﻿export {}
-/** @type {HTMLTableElement} */
-const Tbl = /**@type {HTMLTableElement}*/(dqs('#table-a1'));
-const cols = Tbl.querySelectorAll('col');
-const theadRows = Tbl.tHead ? [...Tbl.tHead.rows] : [];
+const Table = reqTable('#table-a1')
+const TableCols = Table.querySelectorAll('col')
+const THeadRows = Table.tHead ? [...Table.tHead.rows] : []
 
-const removeClasses = ()=> {
-	$('#balloon').hide();
-	Tbl.querySelectorAll('.hlight').forEach(el=> el.classList.remove('hlight'));
-};
+const removeHideClasses = ()=> {
+	$('#balloon').hide()
+	Table.querySelectorAll('.hlight')
+		.forEach(el=> el.classList.remove('hlight'))
+}
 
-Tbl.addEventListener('mouseover', e=> {
-	if (!(e.target instanceof HTMLElement)) return
-	const cell = /**@type {HTMLTableCellElement}*/(e.target.closest('td, th'));
-	if (!cell || !Tbl.contains(cell)) return;
+Table.addEventListener('mouseover', e=> {
+	if ( !(e.target instanceof HTMLElement) )
+		return
 
-	removeClasses();
-	const x = cell.cellIndex;
+	/** @type {?HTMLTableCellElement} */
+	const cell = e.target.closest('td,th')
+	if (!cell || !Table.contains(cell))
+		return
 
-	cols[x]?.classList.add('hlight');
-	theadRows.forEach(row => row.cells[x]?.classList.add('hlight'));
-});
+	removeHideClasses()
+	const x = cell.cellIndex
+	TableCols[x]?.classList.add('hlight')
+	THeadRows.forEach(row => row.cells[x]?.classList.add('hlight'))
+})
 
-Tbl.addEventListener('mouseleave', removeClasses);
+Table.addEventListener('mouseleave', removeHideClasses)
