@@ -9,6 +9,7 @@
 	height: 100%;
 	overflow-x: hidden;
 	overflow-y: auto;
+	scrollbar-width: thin;
 	> nav, #toc {
 		border-radius: .5em;
 	}
@@ -45,7 +46,7 @@ header nav {
 		margin-top: 0;
 		margin-bottom: 0;
 	}
-	a[href], .current  {
+	a[href], .current {
 		padding: 0;
 	}
 }

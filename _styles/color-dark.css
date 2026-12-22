@@ -1,7 +1,7 @@
 [data-color-scheme="1"] {
-	:root {
+	& {
 		color-scheme: dark;
-	}
+  	}
 
 	body {
 		color: #ece6d8;
