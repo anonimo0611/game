@@ -160,8 +160,14 @@
 	/* Toggle button */
 	#nav-toggle {
 		--border-color: #666;
-		background-color: #fff;
-		&:hover { background-color: #fee; }
+		background-color: #222;
+		&::before {
+			background-color: #fff;
+		}
+		&:hover, &:focus, &.opened { background-color: #666; }
+		&:focus-visible {
+			border-color: #f28568;
+		}
 	}
 
 	/* Toggle light or dark mode */
@@ -214,10 +220,12 @@
 		--color:  #5ce0cf; 
 		--bgline: #59b62e;/*2d5918*/
 	}
-	a[href].current {
-		color: var(--color);
-		&:not(:active):hover {
-			background: #3c5a2f !important;
+	nav li:not(:only-child) {
+		a[href].current {
+			color: var(--color);
+			&:not(:active):hover {
+				background: #3c5a2f !important;
+			}
 		}
 	}
 

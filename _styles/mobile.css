@@ -10,8 +10,8 @@
 	}
 	header {
 		position: fixed;
-		top:  0;
-		left: 0;
+		top:  .25em;
+		left: .25em;
 		z-index: 1000;
 		box-sizing: border-box;
 		&[data-hidden=false] {
@@ -27,14 +27,7 @@
 			padding: .4em;
 		}
 		> nav[data-hidden=true] {
-			display: block;
-			clip: rect(1px,1px,1px,1px);
-			width:  1px;
-			height: 1px;
-			margin: -1px;
-			border:  0;
-			padding: 0;
-			overflow: hidden;
+			visibility: hidden;
 		}
 		> nav[data-hidden=false] {
 			width:  auto;
@@ -47,10 +40,10 @@
 		width: fit-content;
 		left: auto !important;
 		border: none !important;
-		right: 0;
+		right: .5em;
 	}
 	nav#rel-top {
-		top: 0;
+		top: .3em !important;
 	}
 	nav#rel-bottom {
 		bottom: 0;
@@ -62,8 +55,8 @@
 		position: absolute;
 		width:  1.5rem;
 		height: 1.5rem;
-		top: .3em;
-		right: 0;
+		top: .4em;
+		right: .3em;
 	}
 	#main-content {
 		border-radius: 0;

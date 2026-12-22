@@ -111,13 +111,17 @@ ul.flex {
 #nav-toggle {
 	text-indent: -100rem;
 	box-sizing: border-box;
-	border: solid 1px var(--border-color);
+	border: solid .2em var(--border-color);
 	border-radius: .3em;
 	width:  1.5rem;
 	height: 1.5rem;
-	box-sizing: border-box;
+	position: relative;
 	display: none;
+	&::before {scale: 1.2}
 	&:hover {cursor: pointer}
+	&:focus-visible{
+		outline: none;
+	}
 }
 
 /* Toggle light or dark mode */
@@ -136,11 +140,11 @@ button#light-dark-btn {
 	cursor: pointer;
 	overflow: hidden;
 	&:focus-visible{
-		outline:solid .25em;
-		outline-offset: .2em;
+		outline: solid .25em;
 	}
 }
-/* Toggle light or dark mode */
+
+#nav-toggle::before,
 button#light-dark-btn::before {
 	content: '';
 	position: absolute;
@@ -238,16 +242,18 @@ nav.rel {
 }
 
 /* Current page / section */
-nav li > span.current {
-	font-weight: bolder;
-}
-a[href].current {
-	font-weight: bolder;
-}
 
-/* Anchor */
-nav a[href].current {
-	text-decoration: none;
+nav li:not(:only-child) {
+	> span.current {
+		font-weight: bolder;
+	}
+	a[href].current {
+		font-weight: bolder;
+	}
+	/* Anchor */
+	nav a[href].current {
+		text-decoration: none;
+	}
 }
 
 /* Condensed */

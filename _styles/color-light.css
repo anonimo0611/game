@@ -160,9 +160,14 @@ header ul.toc:first-of-type::before  {
 #nav-toggle {
 	--border-color: #888;
 	background: #fdfbf9;
-	mask: no-repeat center/contain var(--toc-svg-url);
-	scale: 1.5;
-	&:hover {background-color: #f6ebe4}
+	&::before {
+		background: #000;
+		mask: no-repeat center/cover var(--toc-svg-url);
+	}
+	&:hover, &:focus, &.opened {background-color: #eee}
+	&:focus-visible{
+		border-color: #c22c40 !important;
+	}
 }
 
 /* Toggle light or dark mode */
@@ -229,18 +234,20 @@ nav {
 	--color:  #35b3a2;
 	--bgline: #95db6f;
 }
-nav li > span.current {
-	color: var(--color);
-	background: linear-gradient(transparent 70%, var(--bgline) 100%);
-}
-a[href].current {
-	color: var(--color);
-	background: linear-gradient(transparent 70%, var(--bgline) 100%);
-	&:not(:active):hover {
-		background: #e3f2db !important;
+nav li:not(:only-child) {
+	span.current {
+		color: var(--color);
+		background: linear-gradient(transparent 70%, var(--bgline) 100%);
 	}
-	&:focus-visible {
-		background: var(--focused-bgcolor);
+	a[href].current {
+		color: var(--color);
+		background: linear-gradient(transparent 70%, var(--bgline) 100%);
+		&:not(:active):hover {
+			background: #e3f2db !important;
+		}
+		&:focus-visible {
+			background: var(--focused-bgcolor);
+		}
 	}
 }
 
