@@ -242,7 +242,6 @@ nav.rel {
 }
 
 /* Current page / section */
-
 nav li:not(:only-child) {
 	> span.current {
 		font-weight: bolder;
