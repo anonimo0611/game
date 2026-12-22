@@ -79,7 +79,6 @@ $(()=> {
 		const Secs   = qSelAll('#main-content,section[id]')
 		const Entry  = /**@type {[HTMLElement,A][]}*/([])
 		const NavMap = /**@type {Map<HTMLElement,A>}*/(new Map)
-		const LstSec = [...NavMap].pop()
 		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
 
 		Secs.forEach(sec=> {
