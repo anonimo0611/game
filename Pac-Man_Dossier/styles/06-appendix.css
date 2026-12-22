@@ -18,9 +18,13 @@ a[href="#easter-eggs_tricks"] {
   }
 }
 
+#a1,
+#namco-easter-egg {
+	margin-top: 1em;
+}
+
 /* Appendix: A.1 */
 #a1 {
-	margin-top: 1em;
 	p:first-of-type {
 		text-align: center;
 		margin: 0;
