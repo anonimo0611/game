@@ -48,6 +48,9 @@
 			padding: 0;
 		}
 	}
+	#about-orginal-author {
+		margin-top: 2em;
+	}
 }
 @media print {
 	#toc {
