@@ -76,20 +76,22 @@ $(function() {
 	// スクロールに応じて目次のアンカーを強調
 	;(function() {
 		/** @typedef {HTMLAnchorElement} A */
-		const Entry  = /**@type {[HTMLElement,A][]}*/([])
+		const Entry  = /**@type {{section:HTMLElement,anchor:A}[]}*/([])
 		const NavMap = /**@type {Map<HTMLElement,A>}*/(new Map)
 		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
 
 		qSelAll('section[id]').forEach(section=> {
 			const
 			anchor = /**@type {?A}*/(Header.querySelector(`a[href="#${section.id}"]`))
-			anchor && Entry.push([section,anchor])
+			anchor && Entry.push({section,anchor})
 			anchor && NavMap.set(section,anchor)
 		})
 
 		let
 		currentA = /**@type {?A}*/(qSel('.to-top > a[href]'))
 		currentA?.classList.add('current')
+		const TopAnchor = Entry[0].anchor
+		const LstAnchor = Entry[Entry.length-1].anchor
 
 		/** @param {A} [anchor] */
 		const updateHighlight = anchor=> {
@@ -112,7 +114,7 @@ $(function() {
 			threshold: [0, 1.0]
 		})
 
-		NavMap.forEach((_, target)=> observer.observe(target))
+		NavMap.forEach((_,target)=> observer.observe(target))
 		Header.addEventListener('click', e=> {
 			if (e.target instanceof HTMLElement) {
 				const /**@type {?A}*/
@@ -127,18 +129,19 @@ $(function() {
 		}
 		function syncNavigation() {
 			if ((window.innerHeight+window.scrollY) >= dRoot.scrollHeight-2) {
-				updateHighlight(Entry.at(-1)?.[1])
+				updateHighlight(LstAnchor)
 				return
 			}
 			const topMargin = emToPx(1)
-			const currentTarget = Entry.findLast(([target])=> {
-				const  rect = target.getBoundingClientRect()
+			const currentTarget = Entry.findLast(({section})=> {
+				const  rect = section.getBoundingClientRect()
 				return rect.top <= topMargin+10 && rect.bottom >= topMargin
 			})
 			currentTarget
-				? updateHighlight(NavMap.get(currentTarget[0]))
-				: window.scrollY === 0 && updateHighlight(Entry[0][1])
+				? updateHighlight(NavMap.get(currentTarget.section))
+				: window.scrollY == 0 && updateHighlight(TopAnchor)
 		}
+		syncNavigation()
 		addEventListener('scroll', onScroll, {passive:true})
 	})()
 
