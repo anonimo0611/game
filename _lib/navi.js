@@ -1,4 +1,4 @@
-﻿import {qSel,qSelAll,reqInput} from './util.js'
+﻿import {qSel,qSelAll,reqElem,reqInput} from './util.js'
 const COLOR_SCHEME_ID = 'colorScheme'
 const dRoot = document.documentElement
 const NavHeader = qSel('body > header')
@@ -24,13 +24,14 @@ const NavHeader = qSel('body > header')
 		Toggle.title = Toggle.textContent = prif[scheme]+suff
 	})
 	NavHeader
-		? NavHeader.nextElementSibling?.before(Toggle)
+		? NavHeader.before(Toggle)
 		: document.body.prepend(Toggle)
 }
-$(function() {
-	const Btn  = document.createElement('button')
-	const Root = qSel('body > header > nav')
-	if (!NavHeader || !Root) return
+
+$(()=> {// ナビゲーション
+	const Btn = document.createElement('button')
+	const LightDarkBtn = qSel('#light-dark-btn')
+	if (!NavHeader) return
 
 	// ビューポートの高さに応じてヘッダーの高さを調整
 	$(window).on('resize', ()=> {
@@ -51,26 +52,25 @@ $(function() {
 		Btn.setAttribute('aria-controls','toc')
 		Btn.setAttribute('aria-expanded','false')
 		Btn.addEventListener('click', ()=> {
-			const data   = Root.dataset.hidden
+			const data   = NavHeader.dataset.hidden
 			const hidden = !data || data == 'true'
 			Btn.textContent = Btn.title
 			Btn.title = prif+suff[+!hidden]
 			Btn.classList.add('opened')
 			NavHeader.dataset.hidden = String(!hidden)
-			Root.dataset.hidden = String(!hidden)
-			Btn.setAttribute('aria-expanded', Root.dataset.hidden)
+			Btn.setAttribute('aria-expanded', NavHeader.dataset.hidden)
 		})
-		NavHeader.prepend(Btn)
 		addEventListener('click', e=> {
 			const target = e.target
 			if (target instanceof HTMLElement) {
 				e.stopPropagation()
 				;(target != Btn) && !target.closest('header > nav')
-					&& (Root.dataset.hidden = 'true')
+					&& (NavHeader.dataset.hidden = 'true')
 					&& (Btn.title = prif+suff[1])
-					&& (Btn.classList.toggle('opened'))
+					&& (Btn.classList.toggle('opened',false))
 			}
 		})
+		;(LightDarkBtn ?? NavHeader).before(Btn)
 	}
 
 	;(()=> {// スクロールに応じて目次のアンカーを強調
