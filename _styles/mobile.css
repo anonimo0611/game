@@ -3,38 +3,41 @@
 		display: block;
 	}
 }
+
 @media screen and (max-width:55rem) {
 	body {
 		padding: 0;
 		display: block;
 	}
-	header {
+
+	body > #nav-toggle,
+	body > header {
 		position: fixed;
-		top:  .25em;
-		left: .25em;
 		z-index: 1000;
+	}
+
+	body > #nav-toggle {
+		top: .25em;
+		left: .25em;
+	}
+
+	body > header {
+		top: 1.5em;
+		left: 0;
 		box-sizing: border-box;
+		border-radius: .3em;
+		padding: .4em;
+		display: none;
+
 		&[data-hidden=false] {
-			width: 11em;
+			width: auto;
 			height: auto;
 			min-height: 2em;
+			display: block;
 			overflow: hidden;
 		}
-		> nav {
-			display: none;
-			border: solid 1px var(--border-color);
-			border-radius: .3em;
-			padding: .4em;
-		}
-		> nav[data-hidden=true] {
-			visibility: hidden;
-		}
-		> nav[data-hidden=false] {
-			width:  auto;
-			margin-top: .4em;
-			display: block;
-		}
 	}
+
 	nav.rel {
 		display: inline-block;
 		width: fit-content;
@@ -42,29 +45,36 @@
 		border: none !important;
 		right: .5em;
 	}
+
 	nav#rel-top {
 		top: .3em !important;
 	}
+
 	nav#rel-bottom {
 		bottom: 0;
 	}
+
 	#nav-toggle {
 		display: block;
 	}
+
 	button#light-dark-btn {
 		position: absolute;
-		width:  1.5rem;
+		width: 1.5rem;
 		height: 1.5rem;
 		top: .4em;
 		right: .3em;
 	}
+
 	#main-content {
 		border-radius: 0;
-		margin-left:   0;
-		margin-right:  0;
+		margin-left: 0;
+		margin-right: 0;
 		padding: .5em 1em 2em 2em;
 	}
-	.left, .right {
+
+	.left,
+	.right {
 		text-align: center;
 		box-sizing: border-box;
 		float: none;
@@ -72,53 +82,83 @@
 		width: 100%;
 		display: block;
 	}
+
 	img {
 		max-width: 300px !important;
 		height: auto !important;
 	}
+
 	img.left,
 	img.right,
 	figure.left,
 	figure.right {
 		margin: 1em auto;
 	}
+
 	h1 {
 		margin-top: 1.5rem;
 	}
-	h1, h2, h3, h4, h5, h6 {
+
+	:is(h1, h2, h3, h4, h5, h6) {
 		margin-left: 0;
 	}
+
 	main p {
 		margin: 1em 0;
 	}
+
 	footer {
 		margin: 0;
 	}
 }
+
 @media screen and (max-width: 50em) {
 	#main-content {
 		padding: .3em 1em 1.3em 2.5em;
 	}
-	h1 {font-size: 120%}
-	h2 {font-size: 110%}
-	h3 {font-size: 105%}
-	h4 {font-size: 105%}
-	h5 {font-size: 100%}
-	h6 {font-size: 100%}
+
+	h1 {
+		font-size: 120%
+	}
+
+	h2 {
+		font-size: 110%
+	}
+
+	h3 {
+		font-size: 105%
+	}
+
+	h4 {
+		font-size: 105%
+	}
+
+	h5 {
+		font-size: 100%
+	}
+
+	h6 {
+		font-size: 100%
+	}
+
 	ol {
-		margin-left:  .5em;
+		margin-left: .5em;
 		padding-left: .5em;
 	}
+
 	blockquote {
 		margin: 1em 0 0 .5em;
+
 		+ p {
 			margin-top: -.5em;
 			margin-right: 0;
 		}
 	}
+
 	div.note {
 		margin-left: 0;
 	}
+
 	caption {
 		white-space: nowrap;
 	}
