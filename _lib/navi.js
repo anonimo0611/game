@@ -1,48 +1,45 @@
-﻿{// Light-Darkモード切り替え
+﻿
+{// Light-Darkモード切り替え
+	const NAME  = 'colorScheme'
+	const VALUE = localStorage.getItem(NAME)
+	const CURR  = `${+matchMedia('(prefers-color-scheme:dark)').matches}`
 	const dRoot = document.documentElement
-	const COLOR_SCHEME_ID = 'colorScheme'
 
 	// カラースキームの初期化
-	dRoot.dataset.colorScheme =
-		localStorage.getItem(COLOR_SCHEME_ID)
-			?? `${+matchMedia('(prefers-color-scheme:dark)').matches}`
-	if (localStorage.getItem(COLOR_SCHEME_ID) == null)
-		localStorage.colorScheme = dRoot.dataset[COLOR_SCHEME_ID]
+	dRoot.dataset[NAME] = VALUE ?? CURR
+	!VALUE && (localStorage.colorScheme = CURR)
 
 	$(()=> { // 切り替えボタン
-		const dRoot  = document.documentElement
-		const scheme = dRoot.dataset[COLOR_SCHEME_ID] ?? '0'
-		const prif = ['ライトモード','ダークモード']
-		const suff = 'に切り替える'
+		const prif   = ['ライトモード','ダークモード']
+		const suff   = 'に切り替える'
+		const scheme = dRoot.dataset[NAME] ?? '0'
 		const
 		Toggle = document.createElement('button')
 		Toggle.id = 'light-dark-btn'
 		Toggle.title = Toggle.textContent = prif[+scheme^1]+suff
 		Toggle.addEventListener('click', ()=> {
-			const scheme = +(dRoot.dataset.colorScheme ?? '0')
+			const scheme = +(dRoot.dataset[NAME] ?? '0')
 			Toggle.title = Toggle.textContent = prif[scheme]+suff
-			dRoot.dataset.colorScheme = String(scheme^1)
-			localStorage.setItem(COLOR_SCHEME_ID, String(scheme^1))
+			dRoot.dataset[NAME] = `${scheme^1}`
+			localStorage.setItem(NAME, `${scheme^1}`)
 		})
-		const
-		NavHeader = $('body > header')[0]
-		NavHeader
-			? NavHeader.before(Toggle)
-			: document.body.prepend(Toggle)
+		$('#global-header').before(Toggle).get(0)
+			?? document.body.prepend(Toggle)
 	})
 }
 
 $(()=> {// ナビゲーション
-	const NavHeader = $('body > header')[0]
+	/** @typedef {HTMLAnchorElement} A */
+	const NavHeader = $('#global-header').get(0)
 	if (!NavHeader) return
 
-	const dRoot = document.documentElement
-	const Btn   = document.createElement('button')
-	const LightDarkBtn = document.querySelector('#light-dark-btn')
+	const dRoot  = document.documentElement
+	const Toggle = document.createElement('button')
+	const LightDarkBtn = $('#light-dark-btn').get(0)
 
 	// ビューポートの高さに応じてヘッダーの高さを調整
 	$(window).on('resize', ()=> {
-		if (Btn.offsetHeight) {
+		if (Toggle.offsetHeight) {
 			NavHeader.style.height = ''
 			return
 		}
@@ -53,36 +50,43 @@ $(()=> {// ナビゲーション
 	{// ナビゲーションのトグルボタン
 		const prif = 'ナビゲーションを'
 		const suff = ['隠す','表示']
-		Btn.id     = 'nav-toggle'
-		Btn.title  = prif+suff[1]
-		Btn.textContent = Btn.title
-		Btn.setAttribute('aria-controls','global-header')
-		Btn.setAttribute('aria-expanded','false')
-		Btn.addEventListener('click', ()=> {
+
+		$(Toggle)
+		.attr('id', 'nav-toggle')
+		.attr('title', prif+suff[1])
+		.attr('aria-expanded', 'false')
+		.attr('aria-controls', 'global-header')
+		.text(Toggle.title)
+		.on('click', ()=> {
 			const data   = NavHeader.dataset.hidden
 			const hidden = !data || data == 'true'
-			Btn.textContent = Btn.title
-			Btn.title = prif+suff[+!hidden]
-			Btn.classList.add('opened')
-			NavHeader.dataset.hidden = String(!hidden)
-			Btn.setAttribute('aria-expanded', 'true')
+			$(Toggle)
+				.attr('title', prif+suff[+!hidden])
+				.attr('aria-expanded', 'true')
+				.addClass('opened')
+				.text(Toggle.title)
+			NavHeader.dataset.hidden = `${!hidden}`
 		})
+
 		addEventListener('click', e=> {
 			const target = e.target
 			if (target instanceof HTMLElement) {
 				e.stopPropagation()
-				;(target != Btn) && !target.closest('header > nav')
-					&& Btn.setAttribute('aria-expanded', 'false')
-					&& (NavHeader.dataset.hidden = 'true')
-					&& (Btn.title = prif+suff[1])
-					&& (Btn.classList.toggle('opened',false))
+				if (target != Toggle && !target.closest('header > nav')) {
+					$(Toggle)
+					.attr('title', prif+suff[1])
+					.attr('aria-expanded','false')
+					.removeClass('opened')
+					.text(Toggle.title)
+					NavHeader.dataset.hidden = 'true'
+				}
 			}
 		})
-		;(LightDarkBtn ?? NavHeader).before(Btn)
+
+		;(LightDarkBtn ?? NavHeader).before(Toggle)
 	}
 
 	;(()=> {// スクロールに応じて目次のアンカーを強調
-		/** @typedef {HTMLAnchorElement} A */
 		const Entry  = /**@type {{section:HTMLElement,anchor:A}[]}*/([])
 		const NavMap = /**@type {Map<HTMLElement,A>}*/(new Map)
 		const emToPx = (em=1)=> em * parseFloat($(dRoot).css('fontSize'))
@@ -100,22 +104,14 @@ $(()=> {// ナビゲーション
 		if (Entry.length === 0) return
 
 		let
-		currentA = /**@type {?A}*/($('.to-top > a[href]')[0])
+		currentA = /**@type {?A}*/($('.to-top > a[href]').get(0) ?? null)
 		currentA?.classList.add('current')
-		const TopAnchor = Entry[0].anchor
-		const LstAnchor = Entry[Entry.length - 1].anchor
+		const AnchorFirst = Entry[0].anchor
+		const AnchorLast  = Entry[Entry.length-1].anchor
 
-		/** @param {A} [anchor] */
-		const updateHighlight = anchor=> {
-			if (!anchor || anchor === currentA) return
-			currentA?.classList.remove('current')
-			currentA = anchor
-			anchor.classList.add('current')
-			anchor.scrollIntoView({behavior:'auto', block:'nearest'})
-		}
-
-		let clickScrTmr = 0
-		let isClickScrolling = false
+		let
+		clickScrTmr = 0,
+		isClickScrolling = false
 		NavHeader.addEventListener('click', e=> {
 			if (e.target instanceof HTMLElement) {
 				const anchor = e.target.closest('a')
@@ -128,17 +124,26 @@ $(()=> {// ナビゲーション
 			}
 		})
 
+		/** @param {A} [anchor] */
+		function updateHighlight(anchor) {
+			if (!anchor || anchor === currentA) return
+			currentA?.classList.remove('current')
+			currentA = anchor
+			anchor.classList.add('current')
+			anchor.scrollIntoView({behavior:'auto', block:'nearest'})
+		}
+
 		function syncNavigation() {
 			if (isClickScrolling)
 				return
 
 			if (window.innerHeight+window.scrollY >= dRoot.scrollHeight-2)
-				return updateHighlight(LstAnchor)
+				return updateHighlight(AnchorLast)
 
 			const offset = emToPx(2)
 			if (window.scrollY <= 10
 			 || Entry[0].section.getBoundingClientRect().top > offset)
-				return updateHighlight(TopAnchor)
+				return updateHighlight(AnchorFirst)
 
 			for (let i=Entry.length-1; i>=0; i--) {
 				const rect = Entry[i].section.getBoundingClientRect()
@@ -161,28 +166,41 @@ $(()=> {// ナビゲーション
 
 	// 見出し位置へスクロール
 	$(NavHeader).on('click', 'a[href^="#"]', e=> {
-		const a = /**@type {?HTMLAnchorElement}*/(e.target)
-		const h = (a && $(a.hash).get(0)) ?? null
-		if (a && h) {
+		const anchor  = /**@type {?A}*/(e.target)
+		const heading = (anchor && $(anchor.hash).get(0)) ?? null
+		if (anchor && heading) {
 			e.preventDefault()
-			history.replaceState(null, '', a.hash);
-			h.scrollIntoView()
+			history.replaceState(null, '', anchor.hash);
+			heading.scrollIntoView()
 		}
 	})
 
 	// 見出しへのリンクをコピー
-	$('a[href^="#"].fragment').on('click', e=> {
-		const a = /**@type {?HTMLAnchorElement}*/(e.target)
-		if (!a || !document.execCommand)
-			return
+	$(':is(h1,h2,h3,h4) a[href^="#"].fragment').on('click', e=> {
+		const anchor = /**@type {?A}*/(e.target)
+		if (!anchor || !document.execCommand) return
 		e.preventDefault()
 		e.target.scrollIntoView()
-		const href  = a.href
-		const style = 'style="position:absolute;left:-1000px;top:-1000px"'
+
+		const href  = anchor.href
+		const style = 'style="position:fixed;top:-1000px;left:-1000px;"'
 		const input = /**@type {HTMLInputElement}*/
 			($(`<input type="text" value="${href}" ${style}>`)[0])
+
 		document.body.append(input)
-		input.select();document.execCommand('copy')
+		!navigator.userAgent.match(/ipad|iphone/i)
+			? input.select()
+			: function() {
+				const
+				range = document.createRange()
+				range.selectNodeContents(input)
+				const
+				selection = window.getSelection()
+				selection?.removeAllRanges()
+				selection?.addRange(range)
+				input.setSelectionRange(0, 999999)
+			}()
+  		document.execCommand('copy')
 		input.remove()
 	})
 })
