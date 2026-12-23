@@ -190,7 +190,6 @@
 		--border-color: #666057;
 	}
 
-	/* Ghost colors (暗い背景でもキャラの色味が分かりやすく、黒文字が読める明度を維持) */
 	.bg-Akabei {
 		color: #111;
 		background-color: #e66768;
