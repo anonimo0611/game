@@ -326,8 +326,10 @@ nav.rel {
 
 /* Current page / section */
 nav {
-	--color: #35b3a2;
+	--color:  #35b3a2;
 	--bgline: #95db6f;
+	--bg-hover:  #e3f2db;
+	--has-current: rgb(245, 70, 172);
 }
 
 nav li:not(:only-child) {
@@ -341,12 +343,16 @@ nav li:not(:only-child) {
 		background: linear-gradient(transparent 70%, var(--bgline) 100%);
 
 		&:not(:active):hover {
-			background: #e3f2db !important;
+			background: var(--bg-hover) !important;
 		}
 
 		&:focus-visible {
 			background: var(--focused-bgcolor);
 		}
+	}
+
+	&:has(ul a.current) > a[href]:not(.current) {
+		color: var(--has-current)
 	}
 }
 
@@ -355,7 +361,7 @@ a[href].fragment {
 	text-decoration-color: transparent !important;
 
 	&:hover {
-		text-decoration-color: #b398c0 !important
+		text-decoration-color: currentColor !important
 	}
 }
 

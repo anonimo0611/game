@@ -270,15 +270,12 @@ nav.rel {
 /* Current page / section */
 
 nav li:not(:only-child) {
-	> span.current {
+	> span.current,
+	a[href].current,
+	&:has(a.current) > a[href] {
 		font-weight: bolder;
 	}
 
-	a[href].current {
-		font-weight: bolder;
-	}
-
-	/* Anchor */
 	a[href].current {
 		text-decoration: none;
 	}
@@ -306,7 +303,7 @@ a[href].fragment {
 
 	&:hover {
 		text-decoration: underline;
-		text-decoration-thickness: 0.1em;
+		text-decoration-thickness: 0.1rem;
 		text-underline-offset: 0.2em;
 	}
 }

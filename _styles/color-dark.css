@@ -318,28 +318,10 @@
 
 	/* Current page / section */
 	nav {
-		--color: #5ce0cf;
-		--bgline: #59b62e;
-		/*2d5918*/
-	}
-
-	nav li:not(:only-child) {
-		a[href].current {
-			color: var(--color);
-
-			&:not(:active):hover {
-				background: #3c5a2f !important;
-			}
-		}
-	}
-
-	/* Heading anchor */
-	a[href].fragment {
-		&:hover {
-			text-decoration-color: currentColor !important;
-		}
-
-		/*9c7aa8*/
+		--color:       #5ce0cf;
+		--bgline:      #59b62e;
+		--has-current: #ffbcbc;
+		--bg-hover:    #3c5a2f;
 	}
 
 	:is(h2, h3, h4, h5, h6) > a[href].fragment::after {
