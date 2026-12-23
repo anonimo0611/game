@@ -23,16 +23,15 @@ dl.glossary {
 		margin: 1em 0 .5em 0;
 	}
 	dd {
-		line-height: 1.4;
-		margin: 0 0 0 2em;
-		padding: 0;
+		margin: 1em 0 .5em 3em;
 	}
 	.note {
 		color: gray;
 	}
+	aside.note,
 	dd.note {
 		color: var(--color);
-		margin-top: .5em;
+		margin-top: 1.5em;
 	}
 }
 
@@ -74,13 +73,14 @@ dl.faq {
 		content: 'Ａ：';
 		color: var(--A-color);
 	}
-	> dd {
-		line-height: 1.45;
+
+	aside.note {
+		padding-inline: 1.5em;
 	}
 }
 
 .note#development-team {
-	display: table;
+	width: fit-content;
 	p {
 		margin: .5em 0;
 	}
