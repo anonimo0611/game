@@ -182,10 +182,9 @@ $(()=> {// ナビゲーション
 		e.preventDefault()
 		e.target.scrollIntoView()
 
-		const href  = anchor.href
 		const style = 'style="position:fixed;top:-1000px;left:-1000px;"'
 		const input = /**@type {HTMLInputElement}*/
-			($(`<input type="text" value="${href}" ${style}>`)[0])
+			($(`<input type="text" value="${anchor.href}" ${style}>`)[0])
 
 		document.body.append(input)
 		!navigator.userAgent.match(/ipad|iphone/i)
