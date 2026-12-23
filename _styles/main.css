@@ -212,6 +212,7 @@ blockquote {
 		display: table;
 
 		cite {
+			font-weight: bolder;
 			font-style: normal;
 		}
 	}
