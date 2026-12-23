@@ -10,16 +10,16 @@
 	!VALUE && (localStorage.colorScheme = CURR)
 
 	$(()=> { // 切り替えボタン
-		const prif   = ['ライトモード','ダークモード']
-		const suff   = 'に切り替える'
+		const prefix = ['ライトモード','ダークモード']
+		const suffix = 'に切り替える'
 		const scheme = dRoot.dataset[NAME] ?? '0'
 		const
 		Toggle = document.createElement('button')
 		Toggle.id = 'light-dark-btn'
-		Toggle.title = Toggle.textContent = prif[+scheme^1]+suff
+		Toggle.title = Toggle.textContent = prefix[+scheme^1]+suffix
 		Toggle.addEventListener('click', ()=> {
 			const scheme = +(dRoot.dataset[NAME] ?? '0')
-			Toggle.title = Toggle.textContent = prif[scheme]+suff
+			Toggle.title = Toggle.textContent = prefix[scheme]+suffix
 			dRoot.dataset[NAME] = `${scheme^1}`
 			localStorage.setItem(NAME, `${scheme^1}`)
 		})
@@ -128,8 +128,10 @@ $(()=> {// ナビゲーション
 		function updateHighlight(anchor) {
 			if (!anchor || anchor === currentA) return
 			currentA?.classList.remove('current')
+			currentA?.removeAttribute('aria-current')
 			currentA = anchor
 			anchor.classList.add('current')
+			anchor.setAttribute('aria-current','location')
 			anchor.scrollIntoView({behavior:'auto', block:'nearest'})
 		}
 
