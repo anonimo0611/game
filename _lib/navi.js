@@ -49,7 +49,7 @@ $(()=> {// ナビゲーション
 		Btn.id    = 'nav-toggle'
 		Btn.title = prif+suff[1]
 		Btn.textContent = Btn.title
-		Btn.setAttribute('aria-controls','toc')
+		Btn.setAttribute('aria-controls','global-header')
 		Btn.setAttribute('aria-expanded','false')
 		Btn.addEventListener('click', ()=> {
 			const data   = NavHeader.dataset.hidden
@@ -58,13 +58,14 @@ $(()=> {// ナビゲーション
 			Btn.title = prif+suff[+!hidden]
 			Btn.classList.add('opened')
 			NavHeader.dataset.hidden = String(!hidden)
-			Btn.setAttribute('aria-expanded', NavHeader.dataset.hidden)
+			Btn.setAttribute('aria-expanded', 'true')
 		})
 		addEventListener('click', e=> {
 			const target = e.target
 			if (target instanceof HTMLElement) {
 				e.stopPropagation()
 				;(target != Btn) && !target.closest('header > nav')
+					&& Btn.setAttribute('aria-expanded', 'false')
 					&& (NavHeader.dataset.hidden = 'true')
 					&& (Btn.title = prif+suff[1])
 					&& (Btn.classList.toggle('opened',false))
