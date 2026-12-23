@@ -27,8 +27,8 @@
 
 <a href="#main-content" id="skip-nav">本文へジャンプ</a>
 <header>
-	<nav>
-		<div class="nav" aria-label="ナビゲーション">
+	<nav id="chaptor-list" aria-label="各章へ">
+		<div class="nav">
 			<ul>
 				<li><a href="00.html">はじめに</a> &amp; <a href="00.html#toc" rel="contents" title="資料の総目次">総目次</a></li>
 				<li><a href="01.html">1.マシンへようこそ</a></li>
@@ -42,7 +42,9 @@
 				<li><a href="07.html" rel="glossary">用語集&amp;FAQ</a></li>
 			</ul>
 		</div>
-		<ul id="toc-list" class="toc" aria-label="目次">
+	</nav>
+	<nav id="toc-list" class="toc" aria-label="ページ内目次">
+		<ul>
 			<li class="to-top"><a href="#main-content">ページの先頭</a></li>
 			<li><a href="#basics">基礎</a></li>
 			<li><a href="#modus-operandi">お決まりの手口</a></li>
@@ -584,7 +586,7 @@
 			ピンクゾーンは両端でつながっている、２つに分割されたトンネルを示しています。前述のようにゴーストはトンネルに入ると即座に速度ペナルティを受け、これらのゾーンを抜けるまで速度が遅くなります。この減速ルールは常にゴーストのみに適用され、パックマンに適用されることはありません。
 			</p>
 		</section>
-		<nav id="rel-bottom" class="rel">
+		<nav id="rel-bottom" class="rel" aria-label="前後ページと総合目次">
 			<ul>
 				<li><a href="index.html" rel="about" title="邦訳概説"><kbd>A</kbd>bout</a></li>
 				<li><a href="01.html" rel="prev" title="前へ - 第１章：マシンへようこそ"><kbd>P</kbd>rev</a></li>

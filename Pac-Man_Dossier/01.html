@@ -23,8 +23,8 @@
 
 <a href="#main-content" id="skip-nav">本文へジャンプ</a>
 <header>
-	<nav>
-		<div class="nav" aria-label="ナビゲーション">
+	<nav id="chaptor-list" aria-label="各章へ">
+		<div class="nav">
 			<ul>
 				<li><a href="00.html">はじめに</a> &amp; <a href="00.html#toc" rel="contents" title="資料の総目次">総目次</a></li>
 				<li><span class="current">1.マシンへようこそ</span></li>
@@ -38,13 +38,15 @@
 				<li><a href="07.html" rel="glossary">用語集&amp;FAQ</a></li>
 			</ul>
 		</div>
-		<ul id="toc-list" class="toc" aria-label="目次">
+	</nav>
+	<nav id="toc-list" class="toc" aria-label="ページ内目次">
+		<ul>
 			<li class="to-top"><a href="#main-content">ページの先頭</a></li>
 		</ul>
 	</nav>
 </header>
 <main id="main">
-	<nav id="rel-top" class="rel">
+	<nav id="rel-top" class="rel" aria-label="前後ページと総合目次">
 		<ul>
 			<li><a href="index.html" rel="about" accesskey="a" title="邦訳概説"><kbd>A</kbd>bout</a></li>
 			<li><a href="00.html" accesskey="p" rel="prev" title="前へ - はじめに"><kbd>P</kbd>rev</a></li>
@@ -197,7 +199,7 @@
 		href="http://en.wikipedia.org/wiki/Pacman" class="ref-block br">Pac-Man - Wikipedia</a><span class="no-print">や</span><a
 		href="http://www.klov.com/game_detail.php?game_id=10816" class="ref-block br">Killer List Of Video Games</a>などで見つけられます。
 		</p>
-		<nav id="rel-bottom" class="rel">
+		<nav id="rel-bottom" class="rel" aria-label="前後ページと総合目次">
 			<ul>
 				<li><a href="index.html" rel="about" title="邦訳概説"><kbd>A</kbd>bout</a></li>
 				<li><a href="00.html" rel="prev" title="前へ - はじめに"><kbd>P</kbd>rev</a></li>

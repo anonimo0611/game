@@ -23,22 +23,22 @@
 
 <a href="#main-content" id="skip-nav">本文へジャンプ</a>
 <header>
-	<nav>
-		<div class="nav" aria-label="ナビゲーション">
-			<ul>
-				<li><span class="current">はじめに &amp; 総目次</span></li>
-				<li><a href="01.html">1.マシンへようこそ</a></li>
-				<li><a href="02.html">2.ゲームプレイ詳細</a></li>
-				<li><a href="03.html">3.迷路ロジック</a></li>
-				<li><a href="04.html">4.ゴーストとの対面</a></li>
-				<li><a href="05.html">5.キルスクリーン</a></li>
-			</ul>
-			<ul class="flex">
-				<li><a href="06.html" rel="appendix" title="付録：参照表、イースターエッグなど">付録</a></li>
-				<li><a href="07.html" rel="glossary">用語集&amp;FAQ</a></li>
-			</ul>
-		</div>
-		<ul id="toc-list" class="toc" aria-label="目次">
+	<nav id="chaptor-list" aria-label="各章へ">
+		<ul>
+			<li><span class="current">はじめに &amp; 総目次</span></li>
+			<li><a href="01.html">1.マシンへようこそ</a></li>
+			<li><a href="02.html">2.ゲームプレイ詳細</a></li>
+			<li><a href="03.html">3.迷路ロジック</a></li>
+			<li><a href="04.html">4.ゴーストとの対面</a></li>
+			<li><a href="05.html">5.キルスクリーン</a></li>
+		</ul>
+		<ul class="flex">
+			<li><a href="06.html" rel="appendix" title="付録：参照表、イースターエッグなど">付録</a></li>
+			<li><a href="07.html" rel="glossary">用語集&amp;FAQ</a></li>
+		</ul>
+	</nav>
+	<nav id="toc-list" class="toc" aria-label="ページ内目次">
+		<ul>
 			<li class="to-top"><a href="#main-content">ページの先頭</a></li>
 			<li><a href="#about-orginal-author">原典の著者について</a></li>
 		</ul>
@@ -50,7 +50,7 @@
 	</nav>
 </header>
 <main id="main">
-	<nav id="rel-top" class="rel">
+	<nav id="rel-top" class="rel" aria-label="前後ページと総合目次">
 		<ul>
 			<li><a href="index.html" rel="about" accesskey="a" title="邦訳概説"><kbd>A</kbd>bout</a></li>
 			<li class="none prev"><kbd>P</kbd>rev</li>
@@ -202,7 +202,7 @@
 			このガイドへの貴重な貢献がすべての章にある <a href="http://donhodges.com/" title="donhodges.com" class="ref">Don Hodges</a> に深く感謝いたします。
 			</p>
 		</section>
-		<nav id="rel-bottom" class="rel">
+		<nav id="rel-bottom" class="rel" aria-label="前後ページと総合目次">
 			<ul>
 				<li><a href="index.html" rel="about" title="邦訳概説"><kbd>A</kbd>bout</a></li>
 				<li class="none prev"><kbd>P</kbd>rev</li>
