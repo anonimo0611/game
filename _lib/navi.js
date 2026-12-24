@@ -23,68 +23,75 @@
 			dRoot.dataset[NAME] = `${scheme^1}`
 			localStorage.setItem(NAME, `${scheme^1}`)
 		})
-		$('#global-header').before(Toggle).get(0)
+		$('body > header').before(Toggle).get(0)
 			?? document.body.prepend(Toggle)
 	})
 }
 
 $(()=> {// ナビゲーション
 	/** @typedef {HTMLAnchorElement} A */
-	const NavHeader = $('#global-header').get(0)
+	const HEADER_ID = 'global-header'
+	const dRoot     = document.documentElement
+	const NavHeader = document.getElementById(HEADER_ID)
 	if (!NavHeader) return
 
-	const dRoot  = document.documentElement
-	const Toggle = document.createElement('button')
-	const LightDarkBtn = $('#light-dark-btn').get(0)
+	const NavMenu = function() {
+		const prefix = 'ナビゲーションを'
+		const suffix = ['隠す','表示']
+		const Toggle = $('<button>', {
+			id:   'nav-toggle',
+			type: 'button',
+			'aria-controls': HEADER_ID
+		}).insertBefore(NavHeader)[0]
 
-	// ビューポートの高さに応じてヘッダーの高さを調整
-	$(window).on('resize', ()=> {
-		if (Toggle.offsetHeight) {
-			NavHeader.style.height = ''
-			return
+		const autoHeight = ()=> {
+			const offsetTop = document.body.offsetTop
+			NavHeader.style.height = `calc(${innerHeight-offsetTop}px - 3em)`
 		}
-		const offsetTop = document.body.offsetTop
-		NavHeader.style.height = `calc(${innerHeight - offsetTop}px - 3em)`
-	}).trigger('resize')
 
-	{// ナビゲーションのトグルボタン
-		const prif = 'ナビゲーションを'
-		const suff = ['隠す','表示']
+		const isOpen = ()=>
+			NavHeader.dataset.hidden == 'false'
 
-		$(Toggle)
-		.attr('id', 'nav-toggle')
-		.attr('title', prif+suff[1])
-		.attr('aria-expanded', 'false')
-		.attr('aria-controls', 'global-header')
-		.text(Toggle.title)
-		.on('click', ()=> {
-			const data   = NavHeader.dataset.hidden
-			const hidden = !data || data == 'true'
+		/** @param {boolean} isOpen */
+		const setOpen = isOpen=> {
+			const label = prefix + suffix[+!isOpen]
 			$(Toggle)
-				.attr('title', prif+suff[+!hidden])
-				.attr('aria-expanded', 'true')
-				.addClass('opened')
-				.text(Toggle.title)
-			NavHeader.dataset.hidden = `${!hidden}`
+				.attr('title', label)
+				.attr('aria-expanded', String(isOpen))
+				.toggleClass('opened', isOpen)
+				.text(label)
+			NavHeader.dataset.hidden = String(!isOpen)
+			isOpen && autoHeight()
+		}
+
+		$(Toggle).on('click', e=> {
+			e.stopPropagation()
+			const isCurrentlyHidden = !isOpen()
+			setOpen(isCurrentlyHidden)
 		})
 
-		addEventListener('click', e=> {
-			const target = e.target
-			if (target instanceof HTMLElement) {
-				e.stopPropagation()
-				if (target != Toggle && !target.closest('header > nav')) {
-					$(Toggle)
-					.attr('title', prif+suff[1])
-					.attr('aria-expanded','false')
-					.removeClass('opened')
-					.text(Toggle.title)
-					NavHeader.dataset.hidden = 'true'
-				}
+		$(document)
+		.on('keydown', e=> {
+			if (isOpen() && e.key == 'Escape')
+				setOpen(false)
+		})
+		.on('click', e=> {
+			if (NavHeader.dataset.hidden == 'true')
+				return
+			if (!$(e.target).closest(`#${HEADER_ID}, #nav-toggle`).length)
+				setOpen(false)
+		})
+
+		setOpen(false)
+		$(window).on('resize', autoHeight).trigger('resize')
+
+		return {
+			autoHide() {
+				if (Toggle.offsetHeight && isOpen())
+					setOpen(false)
 			}
-		})
-
-		;(LightDarkBtn ?? NavHeader).before(Toggle)
-	}
+		}
+	}()
 
 	;(()=> {// スクロールに応じて目次のアンカーを強調
 		const Entry  = /**@type {{section:HTMLElement,anchor:A}[]}*/([])
@@ -168,18 +175,19 @@ $(()=> {// ナビゲーション
 
 	// 見出し位置へスクロール
 	$(NavHeader).on('click', 'a[href^="#"]', e=> {
-		const anchor  = /**@type {?A}*/(e.target)
+		const anchor  = /**@type {?A}*/(e.currentTarget )
 		const heading = (anchor && $(anchor.hash).get(0)) ?? null
 		if (anchor && heading) {
 			e.preventDefault()
-			history.replaceState(null, '', anchor.hash);
+			history.replaceState(null, '', anchor.hash)
+			NavMenu.autoHide()
 			heading.scrollIntoView()
 		}
 	})
 
 	// 見出しへのリンクをコピー
 	$(':is(h1,h2,h3,h4) a[href^="#"].fragment').on('click', e=> {
-		const anchor = /**@type {?A}*/(e.target)
+		const anchor = /**@type {?A}*/(e.currentTarget )
 		if (!anchor || !document.execCommand) return
 		e.preventDefault()
 		e.target.scrollIntoView()
