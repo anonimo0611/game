@@ -18,8 +18,7 @@
 
 	nav {
 		border: solid 1px;
-		border-color: var(--border-l-color) var(--border-color) var(--border-color)
-			var(--border-l-color);
+		border-color: var(--border-l-color) var(--border-color) var(--border-color) var(--border-l-color);
 		margin: 0 auto;
 		padding: 0.4em 0.4em 0.6em 0.5em;
 		position: relative;

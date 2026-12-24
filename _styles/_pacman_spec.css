@@ -1,5 +1,4 @@
 h1:has(small) {
-
 	&::before,
 	&::after {
 		align-self: flex-start;
@@ -19,28 +18,31 @@ h1:has(small) {
 	}
 }
 
-table {
+:is(h1, h2, h3, h4) {
+	margin-block: 2.5rem 1.5rem;
+}
 
+table {
 	th,
 	td {
-		padding: .2em;
+		padding: 0.2em;
 	}
 }
 
 /* Buttons */
 img.button {
 	background: gray;
-	margin: 0 .2em;
+	margin: 0 0.2em;
 	width: 1.2em;
 	height: 1.2em;
 	line-height: 0;
-	vertical-align: -.2em;
+	vertical-align: -0.2em;
 	box-sizing: border-box;
-	border-radius: .2em;
+	border-radius: 0.2em;
 	display: inline-block;
 
 	+ img.button {
-		margin-left: -.1em
+		margin-left: -0.1em;
 	}
 }
 
@@ -48,7 +50,7 @@ img.button {
 #cfg-tbl {
 	text-align: left;
 	display: table;
-	padding: .4em .5em;
+	padding: 0.4em 0.5em;
 	border: solid 1px var(--border-color);
 	border-collapse: collapse;
 
@@ -71,7 +73,7 @@ img.button {
 	.cfg-desc {
 		text-align: left;
 		font-size: inherit;
-		padding: .4em .5em;
+		padding: 0.4em 0.5em;
 		display: table-cell;
 		vertical-align: middle;
 	}
@@ -90,20 +92,20 @@ img.button {
 	.cfg-desc {
 		color: var(--td-color);
 		background: var(--td-bgcolor);
-		padding: .4em .7em;
+		padding: 0.4em 0.7em;
 	}
 }
 
 /* Config: tables */
 #cfg-tbl {
 	table {
-		margin: .3em 0 0 .2em;
+		margin: 0.3em 0 0 0.2em;
 	}
 
 	th,
 	td {
 		line-height: 1.4;
-		padding: 0;
+		padding: 0.1em 0;
 	}
 
 	th {
@@ -113,12 +115,12 @@ img.button {
 	table.keys th {
 		text-align: center;
 		font-weight: normal;
-		padding: .05em 0;
+		padding: 0.05em 0;
 	}
 
 	td {
 		text-align: left;
-		padding-left: .5em;
+		padding-left: 0.5em;
 	}
 
 	/* Config: kbd */
@@ -129,7 +131,7 @@ img.button {
 	th kbd:not(.arrow) {
 		text-align: center;
 		min-width: 2.5rem;
-		padding: 0 .2em;
+		padding: 0 0.2em;
 	}
 
 	th.arrow kbd {
@@ -140,30 +142,29 @@ img.button {
 	}
 
 	th.arrow .↑ {
-		vertical-align: 1.3rem
+		vertical-align: 1.3rem;
 	}
 
 	th.arrow .↓ {
 		vertical-align: middle;
-		margin-left: -1.2rem
+		margin-left: -1.2rem;
 	}
 
 	th.arrow .→ {
-		margin-left: .1em
+		margin-left: 0.1em;
 	}
 
 	th.arrow .← {
-		margin-right: .1em
+		margin-right: 0.1em;
 	}
 }
 
 /* Scatter and chase modes */
 #scatter-chase {
-
 	th,
 	td {
 		line-height: 1;
-		padding: .5em;
+		padding: 0.5em;
 	}
 
 	tbody:nth-child(even) {
@@ -209,12 +210,11 @@ img.button {
 
 		td {
 			text-align: right;
-			padding-right: .7em;
+			padding-right: 0.7em;
 		}
 	}
 
 	@media screen {
-
 		th:not(:last-child),
 		tbody td:not(:last-child) {
 			border-right: hidden;
@@ -237,14 +237,14 @@ img.button {
 /* Speed */
 #relative-speed {
 	display: flex;
-	gap: .7em;
+	gap: 0.7em;
 	margin: -1em 0;
 
 	> dl {
 		display: table;
 		background: var(--table-bgcolor);
-		border-radius: .5em;
-		padding: .2em .5em;
+		border-radius: 0.5em;
+		padding: 0.2em 0.5em;
 
 		> dt {
 			text-align: center;
@@ -282,19 +282,18 @@ img.button {
 }
 
 @media screen {
-
 	/* Fruit icon */
 	th {
-		--fruits-url: url('../_imgs/fruits.png')
+		--fruits-url: url("../_imgs/fruits.png");
 	}
 
 	th.fruit::before {
 		--size: 1em;
-		content: '';
+		content: "";
 		background: no-repeat center/calc(var(--size) * 8) 100% var(--fruits-url);
 		display: inline-block;
-		margin-right: .1em;
-		vertical-align: -.1em;
+		margin-right: 0.1em;
+		vertical-align: -0.1em;
 		width: var(--size);
 		height: var(--size);
 	}
@@ -302,7 +301,7 @@ img.button {
 	#frightened-mode {
 		thead th {
 			line-height: 1;
-			padding: .1em .2em .2em;
+			padding: 0.1em 0.2em 0.2em;
 		}
 
 		thead th::before {
@@ -319,7 +318,7 @@ img.button {
 		th,
 		td {
 			text-align: center;
-			padding: .2em;
+			padding: 0.2em;
 		}
 
 		th sub {
@@ -331,7 +330,7 @@ img.button {
 
 @media screen and (min-width: 50em) {
 	h1 {
-		margin: 1rem 0 .7em 0;
+		margin: 1rem 0 0.7em 0;
 		display: flex;
 		align-items: center;
 		justify-content: center;
@@ -343,13 +342,13 @@ img.button {
 
 	h1::before,
 	h1::after {
-		content: '';
-		background: no-repeat center/100% url('../_imgs/pac-icon.png');
+		content: "";
+		background: no-repeat center/100% url("../_imgs/pac-icon.png");
 		display: inline-block;
 		width: 1em;
 		height: 1em;
 		position: relative;
-		top: .1em;
+		top: 0.1em;
 	}
 
 	h1::before {
@@ -357,7 +356,7 @@ img.button {
 	}
 
 	h2 {
-		margin-left: -.5em;
+		margin-left: -0.5em;
 	}
 }
 
@@ -369,13 +368,13 @@ img.button {
 
 		h3 {
 			margin: 0;
-			padding: .2em .6em;
+			padding: 0.2em 0.6em;
 			display: block;
 		}
 
 		.cfg-desc {
 			margin: 0;
-			padding: .4em 1em;
+			padding: 0.4em 1em;
 			display: block;
 		}
 

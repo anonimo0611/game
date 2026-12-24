@@ -39,12 +39,11 @@
 		padding-top: 0;
 	}
 
-	dl {
-		font-size: 120%;
-		margin: 1.5rem 0 2rem;
+	dl ul {
+		margin-block: .5em !important;
 	}
 
-	dd {
-		padding-left: .5em;
+	dl p {
+		margin-left: -1.5em;
 	}
 }
