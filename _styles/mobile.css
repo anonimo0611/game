@@ -19,6 +19,7 @@
 	body > #nav-toggle {
 		top: .25em;
 		left: .25em;
+		z-index: 1100;
 	}
 
 	body > header {
@@ -26,7 +27,6 @@
 		left: 0;
 		box-sizing: border-box;
 		border-radius: .3em;
-		padding: .4em;
 		display: none;
 
 		&[data-hidden=false] {
@@ -34,7 +34,6 @@
 			height: auto;
 			min-height: 2em;
 			display: block;
-			overflow: hidden;
 		}
 	}
 
