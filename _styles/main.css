@@ -160,15 +160,15 @@ main ul {
 	}
 }
 
-#main-content ul {
+#main-content :is(ul, ol) {
 	margin-block: 1.2em 1.5em;
 }
 
-#main-content ul > li {
-	margin: .4em 0;
+#main-content :is(ul, ol) :is(ul, ol) {
+	margin-block: 0;
 }
 
-#main-content ul > li a {
+#main-content :is(ul, ol) > li a {
 	line-height: 1.4;
 }
 

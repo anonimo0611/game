@@ -60,6 +60,10 @@ li {
 	margin: .3em 0;
 }
 
+#main-content ul > li {
+	margin: .4em 0;
+}
+
 blockquote {
 	font-size: 90%;
 	padding: .5em .7em;
