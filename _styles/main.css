@@ -427,8 +427,9 @@ p.cite cite {
 /* Abbreviation */
 abbr[title] {
 	cursor: help;
-	text-decoration: underline dashed 0.2em var(--border-color);
-	text-underline-offset: 0.2em;
+	text-decoration: none;
+	text-decoration: underline dotted .2em var(--border-color);
+	text-underline-offset: 0.05em;
 	margin: 0 0.1em;
 }
 

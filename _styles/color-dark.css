@@ -171,17 +171,17 @@
 	}
 
 	dfn {
-		color: #f5b3b3;
-		background: linear-gradient(transparent 70%, #c56697 100%);
+		color: #e7b3b3;
+		background: linear-gradient(transparent 65%, #ac5984 100%);
 	}
 
 	cite {
-		color: #9be876;
-		background: linear-gradient(transparent 70%, #22c7b9 95%);
+		color: #aad895;
+		background: linear-gradient(transparent 65%, #3e9790 95%);
 	}
 
 	abbr[title] {
-		--border-color: #f58fc7;
+		--border-color: #fc42a8;
 	}
 
 	kbd {
