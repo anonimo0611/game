@@ -7,7 +7,7 @@ body {
 html {
 	text-spacing-trim: trim-start;
 	font: 100%/1.2 sans-serif;
-	font-feature-settings: 'palt';
+	font-feature-settings: "palt";
 	scrollbar-width: thin;
 }
 
@@ -25,8 +25,8 @@ body {
 }
 
 #main-content {
-	margin: 0 .5em 0 .25em;
-	padding: .5em 2em 10em;
+	margin: 0 0.5em 0 0.25em;
+	padding: 0.5em 2em 10em;
 	border-radius: 1.5em 1.5em 1.5em 1em;
 	border: solid 1px var(--border-color);
 	box-sizing: border-box;
@@ -53,20 +53,19 @@ footer {
 	padding-bottom: 1em;
 
 	address {
-		margin: .6em 0 0
+		margin: 0.6em 0 0;
 	}
 }
 
 /* Headings */
 :is(h1, h2, h3, h4, h5, h6) {
-	margin-left: -.7rem;
+	margin-left: -0.7rem;
 	padding-right: 1em;
 }
 
 :is(h1, h2, h3, h4) {
-
 	margin-top: 1rem;
-	margin-bottom: .7em;
+	margin-bottom: 0.7em;
 }
 
 :is(h2, h3, h4, h5, div.quote) + section > :is(h2, h3, h4, h5) {
@@ -74,7 +73,7 @@ footer {
 }
 
 h1 + section > h2 {
-	margin-top: .5em;
+	margin-top: 0.5em;
 }
 
 h1 {
@@ -85,19 +84,19 @@ h1 {
 }
 
 h2 {
-	font-size: 180%
+	font-size: 180%;
 }
 
 h3 {
-	font-size: 160%
+	font-size: 160%;
 }
 
 h4 {
-	font-size: 140%
+	font-size: 140%;
 }
 
 h5 {
-	font-size: 130%
+	font-size: 130%;
 }
 
 /* Paragraph */
@@ -108,7 +107,7 @@ p {
 	margin: 1.8em 0;
 
 	&.clear {
-		clear: both
+		clear: both;
 	}
 }
 
@@ -119,7 +118,7 @@ p:lang(en) {
 /* Unordered list */
 ul {
 	line-height: 1.3;
-	margin: 0 0 0 -.5em;
+	margin: 0 0 0 -0.5em;
 	padding: 0 0 0 1.5em;
 }
 main ul {
@@ -128,7 +127,7 @@ main ul {
 
 :not(.rel) > ul:not(.simple) > li {
 	line-height: 1.2;
-	padding: .05em 0 .05em .5em;
+	padding: 0.05em 0 0.05em 0.5em;
 	box-sizing: border-box;
 	display: list-item;
 }
@@ -141,10 +140,10 @@ main ul {
 
 	:not(.rel) > ul:not(.simple) {
 		> li::before {
-			--h: .6rem;
-			content: '';
+			--h: 0.6rem;
+			content: "";
 			line-height: 1;
-			margin-left: -.71rem;
+			margin-left: -0.71rem;
 			width: 1.5rem;
 			height: var(--h);
 			position: absolute;
@@ -154,22 +153,22 @@ main ul {
 		}
 
 		> li:has(ul)::before {
-			top: .25em;
+			top: 0.25em;
 			transform: scale(1.3, 1);
 		}
 	}
 }
 
-#main-content :is(ul, ol) {
-	margin-block: 1.2em 1.5em;
-}
-
-#main-content :is(ul, ol) :is(ul, ol) {
-	margin-block: 0;
-}
-
-#main-content :is(ul, ol) > li a {
-	line-height: 1.4;
+#main-content {
+	:is(ul, ol) {
+		margin-block: 1.2em 1.5em;
+		> li a {
+			line-height: 1.4;
+		}
+		&:is(ul, ol) {
+			margin-block: 0;
+		}
+	}
 }
 
 /* Definition list */
@@ -185,20 +184,20 @@ dl {
 
 		em {
 			font-size: 120%;
-			margin: .2em !important;
+			margin: 0.2em !important;
 			display: block;
 		}
 	}
 
 	dd + dt {
-		margin-top: .3em;
+		margin-top: 0.3em;
 	}
 
 	dd {
 		line-height: 1.6;
 		text-align: justify;
 		margin: 0 0 0 1.5em;
-		padding: .1em 0;
+		padding: 0.1em 0;
 
 		ul {
 			text-align: justify;
@@ -209,22 +208,21 @@ dl {
 	}
 }
 
-
 /* Long quotation */
 blockquote {
 	margin: 1em 1em 1em 2em;
-	padding: .4em .5em .4em 1em;
-	border-left: solid .4em var(--border-color, #000);
-	border-radius: 0 .7em .7em 0;
+	padding: 0.4em 0.5em 0.4em 1em;
+	border-left: solid 0.4em var(--border-color, #000);
+	border-radius: 0 0.7em 0.7em 0;
 
 	p {
-		margin: .5em 0
+		margin: 0.5em 0;
 	}
 
 	+ p.cite {
 		margin: -1.7em 1.5em 1em auto;
-		padding: 0 .2em;
-		border-radius: .2em;
+		padding: 0 0.2em;
+		border-radius: 0.2em;
 		display: table;
 
 		cite {
@@ -239,7 +237,7 @@ section > :first-child + .quote {
 }
 
 .quote + section {
-	margin-top: -.5em;
+	margin-top: -0.5em;
 }
 
 /* Tables */
@@ -250,18 +248,18 @@ table {
 	caption {
 		text-align: left;
 		font-weight: bold;
-		padding: 0 .2em .2em;
+		padding: 0 0.2em 0.2em;
 	}
 
 	th {
-		padding: .5em;
+		padding: 0.5em;
 	}
 
 	th,
 	td {
 		background-color: transparent;
 		border: solid 1px var(--border-color, #000);
-		padding: .5em;
+		padding: 0.5em;
 	}
 
 	thead td {
@@ -282,15 +280,15 @@ aside.note {
 	display: block;
 	border-style: solid;
 	border-color: var(--border-color, #000);
-	border-width: 0 0 0 .22em;
-	border-radius: 0 .7em .7em 0;
-	margin: -.7em 1em 1.5em;
-	padding: .5em .8em;
+	border-width: 0 0 0 0.22em;
+	border-radius: 0 0.7em 0.7em 0;
+	margin: -0.7em 1em 1.5em;
+	padding: 0.5em 0.8em;
 }
 
 p.note {
 	color: var(--color);
-	padding: .3em .3em .3em 3em;
+	padding: 0.3em 0.3em 0.3em 3em;
 }
 
 span.note {
@@ -299,22 +297,22 @@ span.note {
 }
 
 section > p + p.note {
-	margin: -.5em .5em;
+	margin: -0.5em 0.5em;
 }
 
 aside.note p {
-	margin: 0
+	margin: 0;
 }
 
 dd aside.note {
-	margin: .5em 0
+	margin: 0.5em 0;
 }
 
 /* Note section */
 section.note {
-	border-radius: .9em;
+	border-radius: 0.9em;
 	margin: 0 0 1.5em auto;
-	padding: .2rem .7rem 1rem .7rem;
+	padding: 0.2rem 0.7rem 1rem 0.7rem;
 	border: none;
 	display: table;
 	overflow: hidden;
@@ -322,23 +320,23 @@ section.note {
 	h2,
 	h3 {
 		display: block;
-		border-bottom: double .2em var(--border-color, #000);
-		margin: -.2rem -.7rem .6rem -.7rem;
-		padding: .3rem 1rem .2rem;
+		border-bottom: double 0.2em var(--border-color, #000);
+		margin: -0.2rem -0.7rem 0.6rem -0.7rem;
+		padding: 0.3rem 1rem 0.2rem;
 	}
 
 	ul {
-		border-radius: .5em;
-		margin: 0 .3em;
-		padding: .5em 1em;
+		border-radius: 0.5em;
+		margin: 0 0.3em;
+		padding: 0.5em 1em;
 	}
 
 	ul + ul {
-		margin-top: .7em;
+		margin-top: 0.7em;
 	}
 
 	li {
-		margin-bottom: .4em;
+		margin-bottom: 0.4em;
 		padding: 0;
 	}
 }
@@ -350,19 +348,18 @@ section.note {
 
 .left {
 	float: left;
-	margin: 0 1em .7em 0;
+	margin: 0 1em 0.7em 0;
 	padding: 0;
 }
 
 .right {
 	float: right;
-	margin: 0 0 .7em 1em;
+	margin: 0 0 0.7em 1em;
 	padding: 0;
 }
 
 /* Figure */
 figure {
-
 	&.left,
 	&.right {
 		text-align: center;
@@ -430,9 +427,9 @@ p.cite cite {
 /* Abbreviation */
 abbr[title] {
 	cursor: help;
-	text-decoration: underline dashed .2em var(--border-color);
-	text-underline-offset: .2em;
-	margin: 0 .1em;
+	text-decoration: underline dashed 0.2em var(--border-color);
+	text-underline-offset: 0.2em;
+	margin: 0 0.1em;
 }
 
 /* Anchor */
@@ -440,8 +437,8 @@ a[href] {
 	text-decoration-line: underline;
 	text-underline-offset: 2px;
 	text-decoration-thickness: 2px;
-	border-radius: .2em;
-	padding: 0 .1em;
+	border-radius: 0.2em;
+	padding: 0 0.1em;
 
 	&:hover {
 		text-decoration: none;
@@ -462,8 +459,8 @@ span.ghs-name {
 	white-space: nowrap;
 	text-align: justify;
 	text-align-last: justify;
-	border-radius: .3em;
-	padding: .15em .1em;
+	border-radius: 0.3em;
+	padding: 0.15em 0.1em;
 	width: 4em;
 	line-height: 1;
 	display: inline-block;
@@ -471,7 +468,7 @@ span.ghs-name {
 
 li.ghs a[href] {
 	display: inline-flex;
-	transform: scale(.9, 1);
+	transform: scale(0.9, 1);
 	transform-origin: 0 0;
 
 	> .name {
