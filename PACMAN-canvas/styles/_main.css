@@ -163,7 +163,7 @@ body{
 		li:not(.checked)::before{color:transparent}
 		li::before{
 			color:inherit;margin-right:.2em;
-			scale:1.2;translate:0 -.25em;
+			scale:1.3;translate:0 -.25em;
 		}
 	}
 }

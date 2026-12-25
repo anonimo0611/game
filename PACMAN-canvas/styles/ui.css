@@ -94,7 +94,7 @@ input[type=checkbox]:checked::before, .check-sheet > li::before{
 	content:'';
 	color:#000;border:solid currentColor;border-width:0 0 .1rem .1rem;
 	display:inline-block;box-sizing:border-box;
-	width:.6em;height:.40em;translate:-0.01em -0.1em;rotate:-45deg;
+	width:.58em;height:.4em;translate:-0.01em -0.1em;rotate:-45deg;
 }
 
 input[type=range]{
