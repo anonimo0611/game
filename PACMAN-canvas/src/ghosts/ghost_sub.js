@@ -39,7 +39,7 @@ class Pinky extends Ghost {
 
 class Aosuke extends Ghost {
 	constructor() {
-		super(GhostType.Aosuke, {dir:DirU, tile:[11.5, 15], align:-1})
+		super(GhostType.Aosuke, {dir:DirU, tile:[11.5, 15]})
 	}
 	get chaseOffset() {return 2*TS}
 	get chasePos() {
@@ -51,7 +51,7 @@ class Aosuke extends Ghost {
 
 class Guzuta extends Ghost {
 	constructor() {
-		super(GhostType.Guzuta, {dir:DirU, tile:[15.5, 15], align:+1})
+		super(GhostType.Guzuta, {dir:DirU, tile:[15.5, 15]})
 	}
 	get chasePos() {
 		const {center,pos}= player

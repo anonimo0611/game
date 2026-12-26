@@ -28,14 +28,12 @@ export class Ghost extends Actor {
 	/** @param {GhostType} type */
 	is(type) {return this.type == type}
 
-	/**
-	 * @param {GhostType} type
-	 * @param {GhostData} data
-	 */
-	constructor(type=0, {dir=L,tile:[col,row]=[0,0],align=0}={}) {
+	/** @param {GhostType} type */
+	constructor(type=0, {dir=DirL,tile:[col,row]=[0,0]}={}) {
 		super(col,row,dir)
+		const homeSide = sign(ceil(col) - COLS/2)
+		this.init  = freeze({homeSide, x:col*TS})
 		this.type  = type
-		this.init  = freeze({align,x:col*TS})
 		this.state = Sys.createState(this)
 		$(this).on({
 		 [Events.Ready]:    ()=> this.fadeIn(),
@@ -126,7 +124,7 @@ export class Ghost extends Actor {
 	#goingOut({init,speed,y,center:{x:cx}}=this) {
 		if (cx > BW/2+speed
 		 || cx < BW/2-speed)
-			return this.move(init.align<0 ? R:L)
+			return this.move(init.homeSide<0 ? R:L)
 
 		if (cx != BW/2)
 			return this.centering()
@@ -142,7 +140,7 @@ export class Ghost extends Actor {
 		this.centering()
 		this.state.setEntering()
 	}
-	#enteringToHome({init,speed,x,y}=this) {
+	#enteringToHome({init,init:{homeSide},speed,x,y}=this) {
 		const {House}= Maze
 		if (y+speed < House.MID_Y)
 			return this.move()
@@ -150,13 +148,13 @@ export class Ghost extends Actor {
 		if (y != House.MID_Y)
 			return this.pos.setY(House.MID_Y).void()
 
-		if (!init.align || abs(x-init.x) <= speed) {
+		if (!homeSide || abs(x-init.x) <= speed) {
 			this.x   = init.x
-			this.dir = init.align? (init.align<0 ? R:L) : U
+			this.dir = homeSide? (homeSide<0 ? R:L) : U
 			this.#arrivedAtHome()
 			return
 		}
-		this.move(init.align<0 ? L:R)
+		this.move(homeSide<0 ? L:R)
 	}
 	#arrivedAtHome() {
 		this.sprite.setResurrect()
