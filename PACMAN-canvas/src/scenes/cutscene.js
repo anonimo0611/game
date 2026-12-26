@@ -7,20 +7,20 @@ import * as Snag from '@/sprites/snag.js'
 import {PacMan,Ghosts,Ghost} from '@actors'
 
 const ACTORS_Y = BH/2
-const sceneNum = (lv=0)=>
-	!Env.isPractice && ({2:0, 5:1, 9:2}[lv]) || -1
+const sceneIdx = (lv=0)=>
+	!Env.isPractice && ({2:1, 5:2, 9:3}[lv]) || -1
 
 export class Cutscene {
 	static {State.on({Cutscene:(_,n)=> this.#begin(n)})}
 	static #scene = /**@type {?Scene1|Scene2|Scene3}*/(null)
-	static draw()   {this.#scene?.draw()}
-	static update() {this.#scene?.update()}
-	static getNum() {return sceneNum(Game.level)}
+	static draw()    {this.#scene?.draw()}
+	static update()  {this.#scene?.update()}
+	static get num() {return sceneIdx(Game.level)}
 	static #begin(/**@type {unknown}*/n) {
-		const sn = n ?? this.getNum()
+		const sn = n ?? this.num
 		if (typeof sn != 'number' || !Number.isInteger(sn))
 			throw TypeError(`Invalid scene integer: ${sn}`)
-		this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,0,2)]
+		this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,1,3)-1]
 	}
 	pacvx  = -BW/180
 	akavx  = -BW/180

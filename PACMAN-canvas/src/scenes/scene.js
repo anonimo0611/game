@@ -3,13 +3,13 @@ import {PtsMgr}   from '@/points.js'
 import {Message}  from '@/message.js'
 import {Cutscene} from './cutscene.js'
 
-import Main from './main.js'
-import Demo from './demo.js'
+import Main  from './main.js'
+import Demo  from './demo.js'
 const Scenes = freeze([Main,Demo])
 
 export const Scene = {
 	get shouldPlayCutscene() {
-		return Cutscene.getNum() > 0
+		return Cutscene.num > 0
 	},
 	update() {
 		Demo.updateTimer()
