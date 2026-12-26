@@ -123,7 +123,7 @@ export const Maze = freeze({
 	hasPow:  (/**@type {Tile}*/t)=> PowSet .has(t.y*COLS+t.x),
 	hasWall: (/**@type {Tile}*/t)=> WallSet.has(t.y*COLS+t.x),
 
-	CLEAR_DOTS: 0, // for debug
+	CLEAR_DOTS: 0, // Set to 244 to trigger an instant clear for debugging
 	get dotsLeft() {return DotSet.size},
 
 	/**
@@ -158,7 +158,7 @@ export const Maze = freeze({
 	clearDot(col, row) {
 		DotSet.delete(row*COLS+col)
 		PowSet.delete(row*COLS+col)
-		Bg.clearRect(col*TS, row*TS, TS,TS)
+		Bg.fillCircle(col*TS+TS/2, row*TS+TS/2, DOT_RADIUS+1, '#000')
 		return DotSet.size
 	},
 
