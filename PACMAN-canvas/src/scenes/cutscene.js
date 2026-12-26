@@ -7,7 +7,7 @@ import * as Snag from '@/sprites/snag.js'
 import {PacMan,Ghosts,Ghost} from '@actors'
 
 const ACTORS_Y = BH/2
-const sceneIdx = (lv=0)=>
+const sceneNum = (lv=0)=>
 	!Env.isPractice && ({2:1, 5:2, 9:3}[lv]) || -1
 
 export class Cutscene {
@@ -15,7 +15,7 @@ export class Cutscene {
 	static #scene = /**@type {?Scene1|Scene2|Scene3}*/(null)
 	static draw()    {this.#scene?.draw()}
 	static update()  {this.#scene?.update()}
-	static get num() {return sceneIdx(Game.level)}
+	static get num() {return sceneNum(Game.level)}
 	static #begin(/**@type {unknown}*/n) {
 		const sn = n ?? this.num
 		if (typeof sn != 'number' || !Number.isInteger(sn))
