@@ -1,6 +1,6 @@
 'use strict'
 const {fromEntries:toObj,defineProperty,freeze,hasOwn}= Object
-const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}= Math
+const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sign,sqrt,trunc:int}= Math
 
 //---- Typing / Biding ------
 
