@@ -101,6 +101,13 @@ const {abs,asin,atan2,ceil,cos,floor,max,min,PI,random,round,sin,sqrt,trunc:int}
  @param {number} max
 */const inRange = (n,min,max)=> (n >= min && n <= max)
 
+/**
+ @param {number} n
+ @param {number} min
+ @param {number} max
+*/const inRangeInt = (n,min,max)=>
+	Number.isInteger(n) && (n >= min && n <= max)
+
 //---- Number / Math ------
 
 /**
