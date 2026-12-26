@@ -11,16 +11,16 @@ const sceneNum = (lv=0)=>
 	!Env.isPractice && ({2:1, 5:2, 9:3}[lv]) || -1
 
 export class Cutscene {
-	static {State.on({Cutscene:(_,n)=> this.#begin(n)})}
+	static {State.on({Cutscene:(_,n)=> this.#play(n)})}
 	static #scene = /**@type {?Scene1|Scene2|Scene3}*/(null)
 	static draw()    {this.#scene?.draw()}
 	static update()  {this.#scene?.update()}
 	static get num() {return sceneNum(Game.level)}
-	static #begin(/**@type {unknown}*/n) {
+	static #play(/**@type {unknown}*/n) {
 		const sn = n ?? this.num
-		if (typeof sn != 'number' || !Number.isInteger(sn))
+		if (typeof sn != 'number' || !inRangeInt(sn,1,3))
 			throw TypeError(`Invalid scene integer: ${sn}`)
-		this.#scene = new [Scene1,Scene2,Scene3][clamp(sn,1,3)-1]
+		this.#scene = new [Scene1,Scene2,Scene3][sn-1]
 	}
 	pacvx  = -BW/180
 	akavx  = -BW/180
@@ -56,7 +56,7 @@ export class Cutscene {
 	draw() {
 		State.wasFlashing && Fruits.drawLevelCounter()
 	}
-	end() {
+	finish() {
 		Cutscene.#scene = null
 		State.wasTitle
 			? State.setTitle()
@@ -88,7 +88,7 @@ class Scene1 extends Cutscene {
 	}
 	moveRight() {
 		this.akabei.x > TS*7.5  && this.updatePac()
-		this.akabei.x > TS*9+BW && this.end()
+		this.akabei.x > TS*9+BW && this.finish()
 	}
 	draw() {
 		const isFrightened = (this.akavx > 0)
@@ -123,7 +123,7 @@ class Scene2 extends Cutscene {
 			this.akaEyes = Dazed
 			break
 		case 270:
-			this.end()
+			this.finish()
 			break
 		}
 	}
@@ -159,7 +159,7 @@ class Scene3 extends Cutscene {
 		super.updateAka()
 		aka.dir == DirL
 			? aka.x < -TS*10 && (aka.dir = DirR) && (this.akavx *= -1)
-			: aka.x > (TS*13+BW) && this.end()
+			: aka.x > (TS*13+BW) && this.finish()
 	}
 	draw() {
 		this.drawPac()
