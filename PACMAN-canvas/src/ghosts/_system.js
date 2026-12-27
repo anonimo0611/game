@@ -84,7 +84,7 @@ export const Ghosts = new class GhostGroup {
 		Cfg.alwaysChase && Ghosts.#setReleaseTimer()
 	}
 	#setReleaseTimer() {
-		const lv = (Game.pacDied? 0 : Game.clampedLv)
+		const lv = (Game.pacDied? 0 : Game.lvClamped)
 		Timer.sequence(...
 			ghosts.slice(1).map((g,i)=> /**@type {TimerSeq}*/
 			([StandbyDelays[lv][i]/Game.speed, g.leaveHouse]))
@@ -239,7 +239,7 @@ const CruiseElroy = function() {
 	}
 	onPlayerDotEaten(()=> {
 		const rate = [1.5, 1.0, 0.5][currentPart]
-		if (Maze.dotsLeft <= DotsLeftTable[Game.clampedLv-1]*rate)
+		if (Maze.dotsLeft <= DotsLeftTable[Game.lvClamped-1]*rate)
 			++currentPart && Sound.playSiren()
 	})
 	State.on({_NewLevel(){currentPart = 0}})
@@ -260,7 +260,7 @@ const Fright = function() {
 		function trigger(isOn=true) {
 			!isOn && (session = null)
 			$(ghosts)
-				.trigger(Events[`Fright${isOn?'On':'Off'}`])
+				.trigger(Events[`Fright${isOn? 'On':'Off'}`])
 				.offon(StateType.Bitten, ()=> caught++, isOn)
 			Sound.toggleFrightMode(isOn)
 		}
@@ -280,7 +280,7 @@ const Fright = function() {
 	State.on({_Ready(){session = null}})
 	return {
 		frighten()     {session = frighten(this.duration)},
-		get duration() {return DurList[Game.clampedLv-1]},
+		get duration() {return DurList[Game.lvClamped-1]},
 		get session()  {return session},
 		get ptsValue() {return session?.points ?? PtsList[0]},
 	}

@@ -21,7 +21,7 @@ export function createMover(actor) {
 		    && !actor.collidesWithWall(nextDir)
 	}
 	const getSpeed = ()=>
-		Game.moveSpeed * Spd.levelFactor(Game.level) * (
+		Game.moveSpeed * Spd.levelFactor(Game) * (
 			Maze.hasDot(actor.tile)
 			? (Ghosts.isFrightened? Spd.EneEating : Spd.Eating)
 			: (Ghosts.isFrightened? Spd.Energized : Spd.Base)
