@@ -9,6 +9,10 @@ import {Cfg}    from '@/env.js'
 import {Wall}   from '@/sprites/wall.js'
 import {Maze}   from '@/maze.js'
 
+/** Lv.1-13 scale in difficulty, with Lv.13+ being the highest */
+const LEVEL_CAP = 13
+const MOVE_SPD_RATE = 0.01
+
 export const Game = new class GameCore {
 	static {$(this.setup)}
 	static setup() {
@@ -31,15 +35,17 @@ export const Game = new class GameCore {
 	#started = false
 	#pacDied = false
 
-	get level()     {return Game.#level}
-	get started()   {return Game.#started}
-	get pacDied()   {return Game.#pacDied}
+	/** @readonly */
+	LEVEL_CAP = LEVEL_CAP
 
-	/** Lv.1-13 scale in difficulty, with Lv.13+ being the highest */
-	get clampedLv() {return clamp(Game.level, 1, 13)}
-	get stepPerLv() {return 1-(13-Game.clampedLv) * 0.01}
+	get level()     {return Game.#level}
+	get pacDied()   {return Game.#pacDied}
+	get started()   {return Game.#started}
+
 	get speed()     {return State.isInGame ? Cfg.speed:1}
-	get moveSpeed() {return Game.speed * Game.stepPerLv}
+	get lvClamped() {return clamp(Game.level, 1, LEVEL_CAP)}
+	get lvSpeed()   {return 1 - (LEVEL_CAP - Game.lvClamped)*MOVE_SPD_RATE}
+	get moveSpeed() {return Game.speed * Game.lvSpeed}
 	get interval()  {return Game.speed * Ticker.Interval}
 
 	#setLevel(n=1) {
