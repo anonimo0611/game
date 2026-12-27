@@ -29,10 +29,10 @@ export class Cutscene {
 
 	/** @protected */
 	constructor() {
-		const num = +this.constructor.name.slice(-1)
-		this.pacman.y = this.akabei.y = ACTORS_Y - TS/2
+		const isScene2 = this instanceof Scene2
+		this.pacman.y  = this.akabei.y = ACTORS_Y - TS/2
 		Ghosts.initialize()
-		Sound.playCutscene({loop:(num == 2) ? 0:1})
+		Sound.playCutscene({loop:isScene2 ? 0:1})
 	}
 	update() {
 		this.updatePac()
