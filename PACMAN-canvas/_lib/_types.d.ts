@@ -1,3 +1,8 @@
+//---- Level ----
+
+type LevelContext  = {level:number, LEVEL_CAP:number}
+type LevelFactorFn = ({level,LEVEL_CAP}:LevelContext)=> number
+
 //---- Dictionary ----
 
 type Scene = {update():void, draw():void}
