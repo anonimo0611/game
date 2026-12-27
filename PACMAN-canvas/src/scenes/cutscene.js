@@ -27,8 +27,9 @@ export class Cutscene {
 	pacman = new PacMan
 	akabei = new Ghost
 
-	/** @protected @param {number} num */
-	constructor(num) {
+	/** @protected */
+	constructor() {
+		const num = +this.constructor.name.slice(-1)
 		this.pacman.y = this.akabei.y = ACTORS_Y - TS/2
 		Ghosts.initialize()
 		Sound.playCutscene({loop:(num == 2) ? 0:1})
@@ -67,7 +68,7 @@ export class Cutscene {
 class Scene1 extends Cutscene {
 	akavx = -BW/156.4
 	constructor() {
-		super(0)
+		super()
 		this.pacman.x = BW + TS*1
 		this.akabei.x = BW + TS*3
 	}
@@ -105,7 +106,7 @@ class Scene2 extends Cutscene {
 	snag     = new Snag.SnagSprite(Fg)
 	akaEyes  = /**@type {GhostGaze}*/(DirL)
 	constructor() {
-		super(1)
+		super()
 		this.pacman.x = BW + TS*3
 		this.akabei.x = BW + TS*16
 	}
@@ -150,7 +151,7 @@ class Scene2 extends Cutscene {
 
 class Scene3 extends Cutscene {
 	constructor() {
-		super(2)
+		super()
 		this.pacman.x = BW + TS*6
 		this.akabei.x = BW + TS*13
 	}
