@@ -37,13 +37,13 @@ export const Game = new class GameCore {
 	/** @readonly */
 	LEVEL_CAP = LEVEL_CAP
 
-	get level()     {return Game.#level}
-	get pacDied()   {return Game.#pacDied}
-	get started()   {return Game.#started}
+	get level()   {return Game.#level}
+	get pacDied() {return Game.#pacDied}
+	get started() {return Game.#started}
 
 	/** Lv.1-13 scale in difficulty, with Lv.13+ being the highest. */
 	get lvClamped() {return clamp(Game.level, 1, LEVEL_CAP)}
-	get lvSpeed()   {return 1-(LEVEL_CAP-Game.lvClamped)*Speed.PER_LEVEL}
+	get lvSpeed()   {return 1 - (LEVEL_CAP - Game.lvClamped)*Speed.PER_LEVEL}
 	get speed()     {return State.isInGame? Cfg.speed:1}
 	get moveSpeed() {return Game.speed * Game.lvSpeed}
 	get interval()  {return Game.speed * Ticker.Interval}
