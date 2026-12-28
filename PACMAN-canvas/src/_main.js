@@ -1,5 +1,6 @@
 import {Cursor} from '@lib/mouse.js'
 import {Sound}  from '@snd/sound.js'
+import {Speed}  from '@/speed.js'
 import {player} from '@actors'
 import {Menu}   from '@/ui.js'
 import {Scene}  from '@/scenes/scene.js'
@@ -8,10 +9,6 @@ import {Lives}  from '@/lives.js'
 import {Cfg}    from '@/env.js'
 import {Wall}   from '@/sprites/wall.js'
 import {Maze}   from '@/maze.js'
-
-/** Lv.1-13 scale in difficulty, with Lv.13+ being the highest */
-const LEVEL_CAP = 13
-const MOVE_SPD_RATE = 0.01
 
 export const Game = new class GameCore {
 	static {$(this.setup)}
@@ -36,15 +33,16 @@ export const Game = new class GameCore {
 	#pacDied = false
 
 	/** @readonly */
-	LEVEL_CAP = LEVEL_CAP
+	LEVEL_CAP = 13
 
 	get level()     {return Game.#level}
 	get pacDied()   {return Game.#pacDied}
 	get started()   {return Game.#started}
 
+	/** Lv.1-13 scale in difficulty, with Lv.13+ being the highest. */
+	get lvClamped() {return clamp(Game.level, 1, Game.LEVEL_CAP)}
+	get lvSpeed()   {return 1 - (Game.LEVEL_CAP - Game.lvClamped)*Speed.PER_LEVEL}
 	get speed()     {return State.isInGame ? Cfg.speed:1}
-	get lvClamped() {return clamp(Game.level, 1, LEVEL_CAP)}
-	get lvSpeed()   {return 1 - (LEVEL_CAP - Game.lvClamped)*MOVE_SPD_RATE}
 	get moveSpeed() {return Game.speed * Game.lvSpeed}
 	get interval()  {return Game.speed * Ticker.Interval}
 

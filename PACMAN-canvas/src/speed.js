@@ -2,6 +2,7 @@ const P_SPD = TILE_SIZE / 4.5
 const G_SPD = P_SPD * 1.07
 
 export const Speed = /**@type {const}*/({
+	PER_LEVEL: 0.01,
 	Pacman: {
 		Base:      P_SPD,
 		Eating:    P_SPD * 0.88,
