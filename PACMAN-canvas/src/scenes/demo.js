@@ -5,8 +5,7 @@ import {Cutscene} from './cutscene.js'
 
 {// Reset counter on any title screen interaction
 	const eventTypes =
-		`blur focus resize scroll keydown `+
-		`pointerdown mousemove wheel`
+		`blur focus resize scroll keydown click mousemove wheel`
 	State.onChange(()=> {
 		const handlers = {[eventTypes]:Ticker.resetCount}
 		$win.onNS('ResetDemoTimer', handlers, State.isTitle)
