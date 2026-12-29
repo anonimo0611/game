@@ -5,10 +5,9 @@ type LevelFactorFn = ({level,LEVEL_CAP}:LevelContext)=> number
 
 //---- Dictionary ----
 
-type Scene = {update():void, draw():void}
+interface Scene {update():void, draw():void}
 type Dict<T>     = {readonly [key:string]: T}
 type IndexMap<T> = {readonly [key:number]: T}
-type SceneDict   = {readonly [key:string]: Scene}
 
 //---- Timer ----
 
