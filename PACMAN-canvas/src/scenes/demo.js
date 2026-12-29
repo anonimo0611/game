@@ -4,22 +4,23 @@ import {Attract}  from './attract.js'
 import {Cutscene} from './cutscene.js'
 
 {// Reset counter on any title screen interaction
-	const EV = `blur focus resize scroll keydown pointerdown mousemove wheel`
+	const eventTypes =
+		`blur focus resize scroll keydown `+
+		`pointerdown mousemove wheel`
 	State.onChange(()=> {
-		const handlers = {[EV]:Ticker.resetCount}
+		const handlers = {[eventTypes]:Ticker.resetCount}
 		$win.onNS('ResetDemoTimer', handlers, State.isTitle)
 	})
 }
 
-/** @type {SceneDict} */
+$('button.demo').on('click', e=> {
+	const i = $(e.target).index()
+	i? State.setCutscene({data:i})
+	 : State.setAttract()
+})
+
+/** @type {Dict<Scene>} */
 const SceneDict = {Attract,Cutscene}
-
-/** @param {JQEvent<HTMLButtonElement>} e */
-const onCutsceneBtnClick =
-	e=> State.setCutscene({data:+e.target.value})
-
-$('button.at').on({click:State.setAttract})
-$('button.cs').on({click:onCutsceneBtnClick})
 
 export default {
 	update() {
