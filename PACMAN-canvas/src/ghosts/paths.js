@@ -9,8 +9,6 @@ const LINE_WIDTH  = TS/5
 const PathOffsets = freeze([-2,-1,+1,+2])
 
 export class Paths {
-	#nodeList = /**@type {PathNode[]}*/([])
-
 	static get isActive() {
 		return Cfg.showPaths && State.isInGame
 	}
@@ -26,6 +24,8 @@ export class Paths {
 		if (!this.isActive) return
 		ghosts.toReversed().forEach(g=> g.path.#draw(g))
 	}
+
+	#nodeList = /**@type {PathNode[]}*/([])
 
 	/** @param {Ghost} g */
 	#hasFixedTarget(g) {

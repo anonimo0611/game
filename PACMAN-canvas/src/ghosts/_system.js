@@ -12,7 +12,7 @@ import {Ghost,player,onPlayerDotEaten} from '@actors'
 export {ScatterTiles} from './ghost_sub.js'
 export {Paths,PtsMgr,GhsSpd as Spd}
 
-const ghosts = /**@type {Ghost[]}*/([])
+const GhostList  = /**@type {Ghost[]}*/([])
 
 /** The fleeing time(ms) from the player when Frightened Time is 0. */
 export const FLEE_TIME = 500
@@ -65,19 +65,19 @@ export const Ghosts = new class GhostGroup {
 	get isFrightened()  {return Fright.session != null}
 	get isChasing()     {return PhaseManager.mode == CHASING}
 	get isScattering()  {return PhaseManager.mode == SCATTER}
-	get isAnyEscaping() {return ghosts.some(g=> g.isEscaping)}
+	get isAnyEscaping() {return GhostList.some(g=> g.isEscaping)}
 
 	/** @param {GhostType} type */
-	of = type=> ghosts[type]
+	of = type=> GhostList[type]
 
 	/** @param {Ghost[]} [list] */
 	initialize(list) {
-		Ghosts.#animIdx = ghosts.length = 0
-		list?.forEach((g,i)=> ghosts[i] = g)
+		Ghosts.#animIdx = GhostList.length = 0
+		list?.forEach((g,i)=> GhostList[i] = g)
 	}
 	#dispatchState() {
 		hasOwn(Events,State.current)
-			&& $(ghosts).trigger(State.current)
+			&& $(GhostList).trigger(State.current)
 	}
 	#onInGame() {
 		Sound.playSiren()
@@ -86,13 +86,13 @@ export const Ghosts = new class GhostGroup {
 	#setReleaseTimer() {
 		const lv = (Game.pacDied? 0 : Game.lvClamped)
 		Timer.sequence(...
-			ghosts.slice(1).map((g,i)=> /**@type {TimerSeq}*/
+			GhostList.slice(1).map((g,i)=> /**@type {TimerSeq}*/
 			([StandbyDelays[lv][i]/Game.speed, g.leaveHouse]))
 		)
 	}
 	#startFlee() {
 		if (!State.isInGame) return
-		$(ghosts).trigger(Events.StartFlee)
+		$(GhostList).trigger(Events.StartFlee)
 	}
 	frighten() {
 		signalDirectionReversal()
@@ -114,21 +114,21 @@ export const Ghosts = new class GhostGroup {
 			Ghosts.#animIdx ^= +(Ticker.count % 6 == 0)
 	}
 	#updateGhosts() {
-		ghosts.toReversed().forEach(g=> g.update())
-		Paths.update(ghosts)
+		GhostList.toReversed().forEach(g=> g.update())
+		Paths.update(GhostList)
 	}
 
 	drawBehind() {
 		Ghosts.#draw(false)
 	}
 	drawFront() {
-		Targets.draw(ghosts)
-		Paths.draw(ghosts)
+		Targets.draw(GhostList)
+		Paths.draw(GhostList)
 		Ghosts.#draw(true)
 		PtsMgr.drawGhostPts()
 	}
 	#draw(onFront=true) {
-		ghosts.toReversed().forEach(
+		GhostList.toReversed().forEach(
 			g=> g.isFrightened != onFront && g.draw()
 		)
 	}
@@ -158,7 +158,7 @@ export const [StateType,createState] = function() {
 const SCATTER = Symbol()
 const CHASING = Symbol()
 const signalDirectionReversal = ()=> {
-	$(ghosts).trigger(Events.Reverse)
+	$(GhostList).trigger(Events.Reverse)
 }
 const PhaseManager = function() {
 	function create(lv=1) {
@@ -196,7 +196,7 @@ const PhaseManager = function() {
 export const DotCounter = function() {
 	let   gCounter  = -1
 	const pCounters = new Uint8Array(GhostType.Max)
-	const preferred = ()=> ghosts.find(g=> g.state.isIdle)
+	const preferred = ()=> GhostList.find(g=> g.state.isIdle)
 	const LimitTbl  = /**@type {const}*/
 		(// global,lv1,lv2,lv3+
 			[[ 7,  0,  0, 0], // Pinky
@@ -234,8 +234,8 @@ const CruiseElroy = function() {
 	function angry() {
 		return State.isInGame
 			&& currentPart > 1
-			&& ghosts[GhostType.Akabei]?.isFrightened == false
-			&& ghosts[GhostType.Guzuta]?.isStarted == true
+			&& GhostList[GhostType.Akabei]?.isFrightened == false
+			&& GhostList[GhostType.Guzuta]?.isStarted == true
 	}
 	onPlayerDotEaten(()=> {
 		const rate = [1.5, 1.0, 0.5][currentPart]
@@ -259,7 +259,7 @@ const Fright = function() {
 		const interval = (sec == 1 ? 12:14)/Game.speed|0
 		function trigger(isOn=true) {
 			!isOn && (session = null)
-			$(ghosts)
+			$(GhostList)
 				.trigger(Events[`Fright${isOn? 'On':'Off'}`])
 				.offon(StateType.Bitten, ()=> caught++, isOn)
 			Sound.toggleFrightMode(isOn)

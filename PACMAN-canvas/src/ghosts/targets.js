@@ -4,26 +4,7 @@ import {Maze}  from '@/maze.js'
 import {GUZUTA_THRESHOLD}    from './ghost_sub.js'
 import {Ghosts,Ghost,player} from '@actors'
 
-export const Targets = new class TargetVisualizer {
-	/** @param {readonly Ghost[]} ghosts */
-	draw(ghosts) {
-		if (!State.isInGame)  return
-		if (!Cfg.showTargets) return
-		Fg.save()
-		Fg.setAlpha(0.7)
-		Fg.setStyle('#FFF')
-		for (const g of ghosts) this.#strokeLines(g)
-		for (const g of ghosts) this.#drawMarker(g)
-		Fg.restore()
-	}
-
-	/** @param {Ghost} g */
-	#markerDisabled = g=>
-		  (g.isFrightened
-		|| g.state.isIdle
-		|| g.state.isBitten
-		|| (Timer.frozen && !g.isEscaping))
-
+export const Targets = new class TargetView {
 	/** @param {Ghost} g */
 	#getTargetPos = g=>
 		(g.state.isGoingOut || g.isEscaping)
@@ -32,20 +13,24 @@ export const Targets = new class TargetVisualizer {
 				? vec2(g.baseTargetTile).add(.5).mul(TS)
 				: g.chasePos
 
-	/** @param {Ghost} g */
-	#strokeLines(g) {
-		if (Timer.frozen
-		 || g.is(GhostType.Akabei)
-		 || g.isChasing == false)
-			return
-		g.is(GhostType.Guzuta)
-			? this.#guzutaCircle(g)
-			: this.#auxLines(g, g.chaseOffset)
+	/** @param {readonly Ghost[]} ghosts */
+	draw(ghosts) {
+		if (!State.isInGame)  return
+		if (!Cfg.showTargets) return
+		Fg.save()
+		Fg.setAlpha(0.7)
+		Fg.setStyle('#FFF')
+		for (const g of ghosts) this.#drawLines (g)
+		for (const g of ghosts) this.#drawMarker(g)
+		Fg.restore()
 	}
 
 	/** @param {Ghost} g */
 	#drawMarker(g) {
-		if (this.#markerDisabled(g))
+		if (g.isFrightened
+		|| g.state.isIdle
+		|| g.state.isBitten
+		|| (Timer.frozen && !g.isEscaping))
 			return
 		const size = TS*0.6
 		const {x,y}= this.#getTargetPos(g).sub(size/2)
@@ -55,11 +40,15 @@ export const Targets = new class TargetVisualizer {
 		Fg.strokeRect(x,y, size,size)
 	}
 
-	/** @param {Ghost}  g */
-	#auxLines(g, ofst=TS*2) {
+	/** @param {Ghost} g */
+	#drawLines(g) {
+		if (Timer.frozen
+		 || g.is(GhostType.Akabei)
+		 || g.isChasing == false)
+			return
 		const {center:{x,y},dir,inTunSide}= player
-		const {x:fx,y:fy}= player.forward(dir, ofst)
-		const {x:ox,y:oy}= player.offsetTarget(ofst)
+		const {x:fx,y:fy}= player.forward(dir, g.chaseOffset)
+		const {x:ox,y:oy}= player.offsetTarget(g.chaseOffset)
 		Fg.lineWidth = TS*0.2
 		if (g.is(GhostType.Pinky) && !inTunSide
 		 || g.is(GhostType.Aosuke)) {
@@ -74,15 +63,13 @@ export const Targets = new class TargetVisualizer {
 			Fg.newLinePath(ax,ay, ox,oy, x,y).stroke()
 			Fg.fillCircle(ox,oy, TS*0.26|0)
 		}
-	}
-
-	/** @param {Ghost} g */
-	#guzutaCircle(g) {
-		const th = TS*GUZUTA_THRESHOLD
-		Fg.save()
-		Fg.translate(player.center)
-		Fg.setAlpha(Vec2.sqrMag(g,player) < th**2 ? 0.8 : 0.4)
-		Fg.strokeCircle(0,0, th, undefined, TS*0.15)
-		Fg.restore()
+		if (g.is(GhostType.Guzuta)) {
+			const th = TS*GUZUTA_THRESHOLD
+			Fg.save()
+			Fg.translate(player.center)
+			Fg.setAlpha(Vec2.sqrMag(g,player) < th**2 ? 0.8 : 0.4)
+			Fg.strokeCircle(0,0, th, undefined, TS*0.15)
+			Fg.restore()
+		}
 	}
 }
