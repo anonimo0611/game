@@ -41,13 +41,13 @@ export class Paths {
 		const path = [{dir,tile,stopped:false}]
 		for (let i=1; i<PATH_STEPS-1; i++) {
 			const {dir:lstDir,tile:t}= path[i-1]
-			const tgt  = g.getTargetTile(t)
-			const dir  = g.getNextDir(lstDir,t,tgt)
-			const tile = g.getAdjTile(dir,t)
-			path.push({tile,dir,stopped:
-				g.isChasingPac && tile.eq(p.tile) ||
-				this.#hasFixedTarget(g) && tile.eq(tgt)
-			})
+			const target  = g.getTargetTile(t)
+			const nextDir = g.getNextDir(lstDir,t,target)
+			const adjTile = g.getAdjTile(nextDir,t)
+			const stopped = g.isChasingPac
+				&& adjTile.eq(p.tile) || this.#hasFixedTarget(g)
+				&& adjTile.eq(target)
+			path.push({tile:adjTile,dir:nextDir,stopped})
 			if (path[i].stopped) break
 		} this.#nodeList = path
 	}
