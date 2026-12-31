@@ -57,7 +57,7 @@ Color = /**@type {const}*/({
 		'#FB0', // Guzuta
 		'#36A','#FFF' // Frightened
 	],
-	toggle:      ['#888','#F9E'], // off, on
+	Toggle:      ['#888','#F9E'], // off, on
 	FrightFaces: ['#F9F','#F00'], // normal, flashed
 	MazeWalls:   ['#58E','#FFF'], // normal, flashed
 	PointTexts:  ['#FAF','#3CF'], // fruit, ghost
@@ -65,6 +65,6 @@ Color = /**@type {const}*/({
 
 $root.css({
 	'--tile-size': `${TILE_SIZE}px`,
-	'--color-toggle0': Color.toggle[0],
-	'--color-toggle1': Color.toggle[1],
+	'--color-toggle0': Color.Toggle[0],
+	'--color-toggle1': Color.Toggle[1],
 })

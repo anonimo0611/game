@@ -5,7 +5,7 @@ import {State}    from '@/state.js'
 import {drawText} from '@/maze.js'
 import {Form,Menu,Btns} from '@/ui.js'
 
-const {toggle:palette}= Color
+const {Toggle:Palette}= Color
 const SETTINGS_KEY = 'anopacman'
 
 export const Cfg = readOnly({
@@ -123,14 +123,14 @@ export const Env = new class Environment {
 		HUD.translate(TS*0.1, TS*17.25)
 		HUD.clearRect(0, 0, BW, TS*3)
 		if (spd != 'x1.0' || Cfg.invincible || Cfg.showTargets) {
-			drawText(HUD, 0, lh*0, palette[+(spd != 'x1.0')], 'Speed'+spd, opt)
-			drawText(HUD, 0, lh*1, palette[+Cfg.invincible ], 'Invincible',opt)
-			drawText(HUD, 0, lh*2, palette[+Cfg.showTargets], 'Show Tgts', opt)
+			drawText(HUD, 0, lh*0, Palette[+(spd != 'x1.0')], 'Speed'+spd, opt)
+			drawText(HUD, 0, lh*1, Palette[+Cfg.invincible ], 'Invincible',opt)
+			drawText(HUD, 0, lh*2, Palette[+Cfg.showTargets], 'Show Tgts', opt)
 		}
 		if (Cfg.showPaths || Cfg.unrestricted) {
 			HUD.translate(TS*(COLS-5), 0)
-			drawText(HUD, 0,  0, palette[+Cfg.showPaths],   'Show Paths', opt)
-			drawText(HUD, 0, lh, palette[+Cfg.unrestricted],'Ghosts Un-\nrestricted', opt)
+			drawText(HUD, 0,  0, Palette[+Cfg.showPaths],   'Show Paths', opt)
+			drawText(HUD, 0, lh, Palette[+Cfg.unrestricted],'Ghosts Un-\nrestricted', opt)
 		}
 		HUD.restore()
 	}
