@@ -38,9 +38,15 @@ nav {
 	}
 
 	li {
+		line-height: 1;
 		list-style-type: none;
-		margin: 0 0 0.3em 0;
+		margin: 0.3em 0;
 	}
+}
+
+#toc ul.toc li {
+		line-height: 1 !important;
+		margin: .3em 0;
 }
 
 header nav {

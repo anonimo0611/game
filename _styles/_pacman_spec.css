@@ -188,6 +188,12 @@ img.button {
 
 /* Release time */
 #release-ghosts {
+	ul {
+		margin-left: -1.5em;
+	}
+	ul li::before {
+		display: none;
+	}
 	table {
 		font-size: 120%;
 
