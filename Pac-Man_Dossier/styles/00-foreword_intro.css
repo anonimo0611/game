@@ -41,9 +41,6 @@
 			column-gap: 1.5em;
 			column-rule: 2px dashed var(--border-color);
 		}
-		li {
-			padding-bottom: .2em;
-		}
 		li a {
 			padding: 0;
 		}
