@@ -37,7 +37,7 @@ type RectTuple = readonly [x:number,y:number,w:number,h:number]
 
 //---- Points ----
 
-type PointType = ValueOf<typeof PointType>
+type PointType = (typeof PointType)[keyof typeof PointType]
 type PointVal  = 100|200|300|400|500|700|800|1000|1600|2000|3000|5000
 type FloatingPtsData = {
 	pts: {type:PointType, value:PointVal};
