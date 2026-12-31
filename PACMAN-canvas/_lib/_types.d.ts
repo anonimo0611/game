@@ -1,3 +1,6 @@
+type ValueOf<T> = T[keyof T]
+type ValueOfExcept<T, K extends keyof T> = T[Exclude<keyof T, K>]
+
 //---- Level ----
 
 type LevelContext  = {level:number, LEVEL_CAP:number}
@@ -37,7 +40,7 @@ type RectTuple = readonly [x:number,y:number,w:number,h:number]
 
 //---- Points ----
 
-type PointType = (typeof PointType)[keyof typeof PointType]
+type PointType = ValueOf<typeof PointType>
 type PointVal  = 100|200|300|400|500|700|800|1000|1600|2000|3000|5000
 type FloatingPtsData = {
 	pts: {type:PointType, value:PointVal};
@@ -54,18 +57,18 @@ type Up    = 'Up'
 type Right = 'Right'
 type Down  = 'Down'
 type Left  = 'Left'
-type Vertical   = Up|Down
-type Horizontal = Left|Right
-type Direction  = Up|Right|Down|Left
+type Vertical   = Up | Down
+type Horizontal = Left | Right
+type Direction  = Up | Right | Down | Left
 type Directions = Direction[]
 
 //---- Ghosts ----
 
-type GhostType = (typeof GhostType)[Exclude<keyof typeof GhostType,'Max'>]
+type GhostType = ValueOfExcept<typeof GhostType, 'Max'>
 
 /** Represents Akabei's dazed eyes in intermissions scene part 2. */
 type Dazed = 'Dazed'
-type GhostGaze = Direction|Dazed
+type GhostGaze = Direction | Dazed
 
 //---- Canvas API ----
 
@@ -79,7 +82,7 @@ type KeyboardEventLike = KeyboardEvent | JQuery.KeyboardEventBase
 //---- jQuery ----
 
 type Global = Window & typeof globalThis
-type JQData = any[]|JQuery.PlainObject|string|number|boolean
+type JQData = any[] | JQuery.PlainObject | string | number | boolean
 
 type JQEvent<T extends HTMLElement = HTMLElement> = JQuery.TriggeredEvent<T,undefined,T,T>
 type JQKeyboardEvent   = JQuery.KeyboardEventBase
