@@ -12,10 +12,11 @@ import {Cutscene} from './cutscene.js'
 	})
 }
 
-$('button.demo').on('click', e=> {
-	const i = $(e.target).index()
-	i? State.setCutscene({data:i})
-	 : State.setAttract()
+$('button.demo').each((i,btn)=> {
+	const callback = (i == 0)
+		? ()=> State.setAttract()
+		: ()=> State.setCutscene({data:i})
+	$(btn).on({click:callback})
 })
 
 /** @type {Dict<Scene>} */
