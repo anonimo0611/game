@@ -12,7 +12,7 @@ const sceneNum = (lv=0)=>
 
 export class Cutscene {
 	static {State.on({Cutscene:(_,n)=> this.#play(n)})}
-	static #scene = /**@type {?Scene1|Scene2|Scene3}*/(null)
+	static #scene = /**@type {?(Scene1|Scene2|Scene3)}*/(null)
 	static draw()    {this.#scene?.draw()}
 	static update()  {this.#scene?.update()}
 	static get num() {return sceneNum(Game.level)}
